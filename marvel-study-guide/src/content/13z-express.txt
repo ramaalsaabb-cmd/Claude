@@ -1,0 +1,1134 @@
+id: express
+kind: express
+badge: EXPRESS REVISION • NO SLIDES NEEDED
+short: Express
+en: Express Revision — Theory Without the Slides
+ar: المراجعة السريعة — النظري بدون الرجوع للشرائح
+file: كل المحاضرات النظرية (1–7)
+hero: CM
+c1: #0b1630
+c2: #ffc61a
+tag: إذا ما عندك وقت تذاكر المحاضرات: هنا كل محاضرة مكثّفة في بطاقات — كل تعريف، كل قاعدة، كل وسم ودالة، كل جدول مقارنة، الأمثلة البرمجية الأساسية، فخاخ الاختبار، واختبار سريع بإجابات مخفية. كل المعلومات مأخوذة من الشرائح نفسها (بدون إضافة)، ورقم الشريحة بين قوسين (S12) إن أردت التوسع.
+---
+>CM كابتن مارفل هنا: هذه **طريقة الطوارئ**. اقرأ كل بطاقة من الأعلى للأسفل، ثم أجب على "اختبر نفسك" قبل أن تفتح الحل. إذا أخطأت في شيء، فقط حينها افتح الشريحة المذكورة.
+- كل بطاقة = جزء من محاضرة. علّمها "تمت الدراسة" عندما تنتهي.
+- الرموز: (S12) = رقم الشريحة في المحاضرة الأصلية، ⚠️ = فخ اختبار، 🧠 = احفظها حرفياً.
+- المحتوى مكثّف من الشرائح نفسها؛ لا معلومات جديدة. الأمثلة البرمجية منقولة من الشرائح كما هي.
+
+@S 1.1|L1 HTML — Basics, document & tags|SM
+@H المفاهيم الأساسية (S3 إلى S7)
+= W3C :: World Wide Web Consortium — مجتمع دولي يطوّر **المعايير المفتوحة** للويب، يقوده **Tim Berners-Lee** مخترع الـ WWW. (S3)
+= HTML :: HyperText Markup Language — **لغة توصيف** (markup language) تحدد **محتوى وبنية** صفحات الويب. ليست لغة برمجة. (S5)
+= Markup Language :: "تعليم" النص بوسوم (tags) تخبر المتصفح كيف ينظّمه ويعرضه. (S5)
+= Hypertext :: طريقة ربط صفحات الويب ببعضها. (S5)
+- لإنشاء موقع تحتاج: **محرر نصوص** (Sublime Text, Notepad++, Brackets, PSpad, ConTEXT) + **متصفح** (Chrome, Firefox, IE 9, Edge, Opera, Safari… ولا تنسَ متصفحات iPhone و Android). (S4)
+@H تاريخ الإصدارات 🧠 (S6)
+| السنة | الحدث |
+| 1989 | Tim Berners-Lee اخترع الـ www |
+| 1991 | Tim Berners-Lee اخترع HTML |
+| 1993 | Dave Raggett صاغ HTML+ |
+| 1995 | HTML 2.0 (HTML Working Group) |
+| 1997 | HTML 3.2 — توصية W3C |
+| 1999 | HTML 4.01 — توصية W3C |
+| 2008 | أول مسودة عامة لـ HTML5 |
+| 2014 | HTML5 — توصية W3C |
+| 2016 / 2017 | HTML5.1، ثم HTML5.1 2nd Edition و HTML5.2 |
+| منذ 2019 | إصدار واحد فقط من HTML |
+@H الوسوم (Tags) (S7)
+- معظم العناصر لها **وسم بداية** `<html>` و**وسم نهاية** `</html>`، داخل أقواس زاوية `< >`.
+- **Void elements** (عناصر فارغة) بلا وسم نهاية: مثل `<br>` و `<hr>` و `<img>` و `<meta>` و `<input>`.
+- أسماء العناصر والخصائص في HTML5 **غير حساسة لحالة الأحرف** (case insensitive).
+XX ⚠️ HTML5 غير حساسة لحالة الأحرف، لكن XML (المحاضرة 7) **حساسة**.
+@H هيكل المستند 🧠 (S8 إلى S9)
+```html hello world.html
+<!DOCTYPE html>
+<html>
+<head>
+<title>This is document title</title>
+</head>
+<body>
+<h1>This is a heading</h1>
+<p>Document content goes here.....</p>
+</body>
+</html>
+```
+| الوسم | وظيفته |
+| `<!DOCTYPE html>` | نوع المستند وإصدار HTML (الحالي 5) |
+| `<html>` | يحيط بالمستند كله: `<head>` + `<body>` |
+| `<head>` | رأس المستند: `<title>`، `<link>`، `<meta>`… |
+| `<title>` | عنوان المستند (يظهر في التبويب)، داخل head |
+| `<body>` | جسم المستند: `<h1>`، `<div>`، `<p>`… |
+| `<h1>`…`<h6>` | العناوين، 6 أحجام |
+| `<p>` | فقرة |
+- `<br>` ينقل ما بعده إلى **السطر التالي**، و `<hr>` يرسم **خطاً أفقياً**. (S10)
+{{sol اختبر نفسك (1.1)
+- س: هل HTML لغة برمجة؟ ← لا، لغة **توصيف** (markup).
+- س: من يقود W3C؟ ← Tim Berners-Lee.
+- س: متى أصبحت HTML5 توصية W3C؟ ← 2014 (أول مسودة 2008).
+- س: اذكر 3 عناصر void. ← `<br>`، `<hr>`، `<img>` (وأيضاً meta و input).
+- س: أين يوضع `<title>`؟ ← داخل `<head>`.
+}}
+REF: lec1-s5=S5 HTML, lec1-s7=S7 Tags, lec1-s8=S8 Document, lec1-s9=S9 Tags table
+
+@S 1.2|L1 HTML — Attributes, formatting, grouping, meta|SM
+@H الخصائص (Attributes) (S11 إلى S13)
+- تعرّف صفات العنصر، وتُكتب **داخل وسم البداية**: `name="value"`. القيمة بين علامتي تنصيص (ضرورية إن فيها مسافات).
+- مثال: `<p align="right">This is right aligned</p>`
+@H الخصائص الأساسية الأربع (Core Attributes) 🧠 (S12)
+= id :: يميّز العنصر بشكل **فريد** في الصفحة.
+= title :: عنوان مقترح يظهر كـ **تلميح** (tooltip) عند مرور المؤشر.
+= class :: يربط العنصر بورقة أنماط CSS.
+= style :: قواعد CSS **داخل العنصر** نفسه.
+```html
+<h3 title="Hello HTML!" id="title3">Titled Heading Tag Example</h3>
+<p style="font-family: arial; color:#FF0000;">Some text...</p>
+```
+@H الألوان (S14)
+| اللون | HEX | اللون | HEX |
+| Black | `#000000` | White | `#FFFFFF` |
+| Red | `#FF0000` | Yellow | `#FFFF00` |
+| Green | `#00FF00` | Aqua | `#00FFFF` |
+| Blue | `#0000FF` | Fuchsia | `#FF00FF` |
+| Silver | `#C0C0C0` | — | — |
+@H التداخل والتنسيق والتعليقات (S15 إلى S16)
+- يُسمح بوضع عنصر داخل آخر (nesting): `<h1> This is <i>italic</i> heading </h1>`.
+- التنسيق: `<b>` عريض، `<i>` مائل، `<u>` تحته خط.
+- التعليق: `<!-- this is a comment -->` — لا يظهر في الصفحة.
+XX ⚠️ نسيان `-->` يُخفي كل ما بعد التعليق.
+@H التجميع: div مقابل span 🧠 (S17 إلى S18)
+| المقارنة | `<div>` | `<span>` |
+| النوع | block-level (كتلي) | inline (سطري) |
+| يبدأ سطراً جديداً؟ | نعم | لا |
+| العرض | كامل العرض المتاح | بقدر المحتوى |
+| الاستخدام | أقسام وكتل كبيرة | أجزاء صغيرة من النص |
+@H وسوم Meta 🧠 (S19 إلى S21)
+- `<meta>` تحمل **البيانات الوصفية** (metadata)، **بلا وسم إغلاق**، وتوضع داخل `<head>`.
+| الخاصية | القيم / الوظيفة |
+| `charset` | ترميز الأحرف، مثل `utf-8` |
+| `name` | application-name, author, description, generator, keywords, viewport |
+| `content` | القيمة المرتبطة بـ name أو http-equiv |
+| `http-equiv` | content-security-policy (تقلل خطر XSS)، content-type، default-style، refresh |
+```html
+<meta name="keywords" content="HTML, Meta Tags, Metadata" />
+<meta name="description" content="Learning about Meta Tags." />
+<meta http-equiv="refresh" content="5" />
+```
+- keywords تستخدمها محركات البحث مثل Google. و `refresh` بقيمة 5 = تحديث الصفحة **كل 5 ثوانٍ** (القيمة بالثواني).
+{{sol اختبر نفسك (1.2)
+- س: أين تُكتب الخاصية؟ ← داخل **وسم البداية**.
+- س: الفرق بين id و class؟ ← id فريد لعنصر واحد، class لربط العنصر بأنماط CSS (لعدة عناصر).
+- س: أي خاصية تُظهر تلميحاً عند مرور الفأرة؟ ← `title`.
+- س: div أم span لا يبدأ سطراً جديداً؟ ← `span` (inline).
+- س: اكتب meta تحدّث الصفحة كل 10 ثوانٍ. ← `<meta http-equiv="refresh" content="10" />`
+}}
+REF: lec1-s11=S11 Attributes, lec1-s12=S12 Core, lec1-s17=S17 Grouping, lec1-s20=S20 Meta
+
+@S 1.3|L1 HTML — Images, tables, lists, links|SM
+@H الصور (S22)
+```html
+<img src="images/test.png" alt="Test Image" width="150" height="100" />
+<img src="test.png" alt="Test Image" border="3" align="right"/>
+```
+= src :: مسار الصورة.
+= alt :: نص بديل — **إلزامي** (mandatory) — يظهر إن تعذّر عرض الصورة.
+= width / height :: بالبكسل. و border للحد و align للمحاذاة.
+@H الجداول 🧠 (S23 إلى S24)
+- `<table>` الجدول، `<tr>` صف، `<td>` خلية بيانات، `<th>` خلية عنوان.
+= colspan :: دمج عمودين أو أكثر (الخلية تمتد **أفقياً**).
+= rowspan :: دمج صفين أو أكثر (الخلية تمتد **عمودياً**).
+```html
+<table border="2">
+<tr><th>Column 1</th><th>Column 2</th><th>Column 3</th></tr>
+<tr><td rowspan="2">Row 1 Cell 1</td><td>Row 1 Cell 2</td><td>Row 1 Cell 3</td></tr>
+<tr><td>Row 2 Cell 2</td><td>Row 2 Cell 3</td></tr>
+<tr><td colspan="3">Row 3 Cell 1</td></tr>
+</table>
+```
+XX ⚠️ الصف الذي تحت خلية rowspan يحتوي خلايا **أقل** (الخلية المدموجة تشغل مكانها).
+@H القوائم 🧠 (S25 إلى S27)
+= <ul> :: غير مرتبة — نقاط. النوع: `type="disc"` (الافتراضي)، `square`، `circle`.
+= <ol> :: مرتبة — ترقيم يبدأ من 1.
+= <dl> :: قائمة تعريفات مثل القاموس.
+| الكود | النتيجة |
+| `<ol type="1">` | 1, 2, 3 (الافتراضي) |
+| `<ol type="I">` | I, II, III |
+| `<ol type="i">` | i, ii, iii |
+| `<ol type="a">` | a, b, c |
+| `<ol type="A">` | A, B, C |
+| `<ol type="A" start="4">` | يبدأ من D |
+- كل عنصر داخل القائمة يُكتب في `<li>`.
+@H الروابط (S28 إلى S30)
+- `<a>` وسم المرساة (anchor): `<a href="Document URL">Link Text</a>`.
+- رابط لقسم في الصفحة: باستخدام الخاصية `name` (والوصول بـ `#`).
+- رابط صورة: ضع `<img>` داخل `<a>`.
+= target="_self" :: يفتح الرابط في **نفس** النافذة.
+= target="_blank" :: يفتح في نافذة/تبويب **جديد**.
+XX ⚠️ الشريحة تكتب `_blanck` (خطأ إملائي)؛ الصحيح `_blank`.
+{{sol اختبر نفسك (1.3)
+- س: أي خاصية للصورة إلزامية؟ ← `alt`.
+- س: خلية تمتد على 3 أعمدة؟ ← `colspan="3"`.
+- س: النوع الافتراضي لنقاط ul؟ ← `disc`.
+- س: `<ol type="A" start="4">` يبدأ من؟ ← D.
+- س: كيف تفتح رابطاً في تبويب جديد؟ ← `target="_blank"`.
+}}
+REF: lec1-s22=S22 Images, lec1-s24=S24 Colspan, lec1-s27=S27 Ordered, lec1-s30=S30 Image links
+
+@S 1.4|L1 HTML — Forms & HTML5|SM
+@H النموذج (S31 إلى S32)
+```html
+<form action="Script URL" method="GET|POST">
+  form elements like input, textarea etc.
+</form>
+```
+= action :: السكربت الخلفي الذي يعالج البيانات المُرسلة.
+= method :: طريقة الإرسال — الأشهر GET و POST.
+- عناصر التحكم: text input، checkbox، radio، select، file select، clickable buttons، submit و reset.
+@H حقل النص (S33 إلى S34) 🧠
+| الخاصية | وظيفتها |
+| `type` | نوع الحقل: text (أو password لكلمة المرور) |
+| `name` | الاسم الذي يُرسل للخادم ليأخذ قيمته |
+| `value` | قيمة ابتدائية |
+| `size` | عرض الحقل بعدد الأحرف |
+| `maxlength` | أقصى عدد أحرف يمكن إدخاله |
+XX ⚠️ **فقط** الحقول التي لها `name` تُرسل قيمها. حقل بلا name = قيمته لا تصل للخادم.
+@H textarea و checkbox و radio و select (S35 إلى S37)
+```html
+<textarea rows="5" cols="50" name="description">Enter description here...</textarea>
+<input type="checkbox" name="Second_Subject" value="physics" checked> Physics
+<input type="radio" name="subject" value="maths"> Maths
+<select name="dropdown">
+  <option value="1" selected>Maths</option>
+  <option value="2">Physics</option>
+</select>
+```
+| المقارنة | checkbox | radio | select |
+| الاختيارات | عدة مربعات | واحد فقط من المجموعة | خيار من قائمة منسدلة |
+| سر المجموعة | أسماء مختلفة | **نفس** `name` | عناصر `<option>` |
+| الافتراضي | `checked` | `checked` | `selected` |
+- `rows` / `cols` في textarea = عدد الأسطر وعرض المربع بالأحرف.
+@H رفع الملفات والأزرار (S38 إلى S39)
+```html
+<input type="file" name="myCV" accept=".pdf" />
+<input type="file" name="fileupload" accept="image/*" />
+<input type="submit" name="submitData" value="Send" />
+<input type="reset" name="reset" value="Reset" />
+```
+= accept :: أنواع الملفات المقبولة.
+= submit :: زر **يرسل** النموذج.
+= reset :: زر **يعيد** الحقول لقيمها الابتدائية.
+@H HTML5 🧠 (S40 إلى S44)
+- **عناصر دلالية** (semantic): `<header>`، `<footer>`، `<article>`، `<section>` (اسم العنصر يصف دوره).
+- **أنواع إدخال جديدة**: number، date، time، range… مثل `<input type=date>`.
+- **وسائط**: `<audio>` و `<video>` — قبل HTML5 كانت تحتاج إضافة (plug-in) مثل flash.
+- `<figure>` مع `<figcaption>` لصورة مع تعليق.
+- في HTML5 يمكن **عدم وضع التنصيص** حول قيم الخصائص (`height=150`) — لكن لا يعمل مع القيم التي فيها مسافات.
+```html
+<video width="320" height="240" controls><source src="movie.mp4" type="video/mp4"></video>
+<audio controls><source src="horse.mp3" type="audio/mpeg"></audio>
+```
+= controls :: يُظهر أزرار التشغيل والإيقاف والصوت.
+{{sol اختبر نفسك (1.4)
+- س: ما وظيفة action؟ ← تحديد السكربت الخلفي الذي يعالج البيانات.
+- س: الفرق بين size و maxlength؟ ← size عرض الحقل، maxlength أقصى عدد أحرف.
+- س: كيف تجعل أزرار radio مجموعة واحدة؟ ← نفس قيمة `name`.
+- س: الخيار الافتراضي في select؟ ← `selected`.
+- س: اذكر 3 ميزات HTML5. ← عناصر دلالية، أنواع input جديدة، audio/video.
+}}
+REF: lec1-s31=S31 Forms, lec1-s33=S33 Text input, lec1-s37=S37 Checkbox/radio, lec1-s40=S40 HTML5
+
+@S 2.1|L2 CSS — Syntax, colors, selectors|ST
+@H ما هي CSS؟ (S3 إلى S4)
+= CSS :: Cascading Style Sheets — **لغة تصميم** (design language) تجعل الصفحات جذابة: لون النص، الخطوط، المسافات بين الفقرات، الخلفيات. تُدمج غالباً مع HTML.
+- القاعدة (style rule) = **3 أجزاء** 🧠: **Selector** (العنصر المستهدف) + **Property** (الصفة، مثل color) + **Value** (القيمة).
+```css
+table { border: 1px solid blue; }
+```
+@H الألوان (S5 إلى S6)
+- أكفأ طريقتين: **hexadecimal** و **named colors**. والـ hex نوعان: **RGB triplets** و **shorthand**.
+- الاختصار: إذا كان كل زوج حرفين متماثلين نكتب حرفاً واحداً: `#ffcc00` ← `#fc0`، و `#ff6600` ← `#f60`.
+@H المحددات (Selectors) 🧠 (S7 إلى S17)
+| المحدد | مثال | يختار |
+| Type (نوع العنصر) | `h1 { }` | **كل** عناصر h1 |
+| Descendant (أحفاد) | `p em { }` | em **فقط داخل** p |
+| Class | `.red { }` | كل عنصر `class="red"` |
+| ID | `#red { }` | العنصر `id="red"` |
+| Attribute | `input[type="text"] { }` | العناصر التي لها الخاصية بهذه القيمة |
+| Grouping (تجميع) | `#content, .footer, img { }` | كل المذكورين (بالفاصلة) |
+- عنصر واحد يأخذ **أكثر من class** بالفصل بمسافة: `<p class="red bold">`.
+- عدة خصائص في كتلة واحدة (Multiple style rules): `h1 { color:#36C; font-weight:normal; text-transform:lowercase; }`.
+| الصيغة | المعنى 🧠 |
+| `h1 #red` (مسافة) | عنصر id=red **داخل** h1 |
+| `h1#red` (بلا مسافة) | عنصر h1 **نفسه** الذي id=red |
+| `h1.class2` | h1 نفسه الذي class=class2 |
+| `h1, p` (فاصلة) | h1 **و** p |
+XX ⚠️ في CSS تُسبق الفئة بنقطة `.red` والمعرّف بـ `#red`، أما في HTML فبدونهما: `class="red"` و `id="red"`.
+@H تمرين الشريحة (S13 إلى S14)
+- `#red h2 { color: red; }` ← كل عناوين h2 **داخل** عنصر id=red تصبح حمراء (h2 خارجه لا يتأثر).
+{{sol اختبر نفسك (2.1)
+- س: ما الأجزاء الثلاثة لقاعدة CSS؟ ← selector و property و value.
+- س: اختصر `#33aa77`. ← `#3a7`.
+- س: ماذا يختار `div p`؟ ← كل p داخل div.
+- س: الفرق بين `h1 #x` و `h1#x`؟ ← الأول عنصر x داخل h1، الثاني h1 نفسه id=x.
+- س: محدد لكل input نوعه password؟ ← `input[type="password"]`.
+}}
+REF: lec2-s4=S4 Syntax, lec2-s6=S6 Shorthand, lec2-s7=S7 Selectors, lec2-s12=S12 ID, lec2-s15=S15 Attribute
+
+@S 2.2|L2 CSS — Inclusion, box model, units, priority|ST
+@H طرق التضمين الثلاث 🧠 (S18 إلى S26)
+| الطريقة | كيف | يُطبق على |
+| **Inline** | الخاصية `style` في العنصر: `<h1 style="color:#36C;">` | ذلك العنصر فقط |
+| **Embedded** | العنصر `<style>` داخل `<head>` | كل عناصر المستند |
+| **External** | ملف `.css` منفصل + `<link>` في head | كل مستند يربطه |
+```html
+<head>
+  <style type="text/css" media="all">
+    body { background-color: linen; }
+    h1 { color: maroon; margin-left: 40px; border: 3px solid; }
+  </style>
+  <link rel="stylesheet" type="text/css" href="mystyle.css">
+</head>
+```
+- في `<style>` الخاصيتان `type` و `media` **اختياريتان**.
+| خاصية `<link>` | |
+| `rel` | **إلزامية** — العلاقة (stylesheet) |
+| `href` | **إلزامية** — موقع الملف |
+| `type` | نوع الوسائط (text/css) |
+| `media` | **اختيارية** — all, print, screen, speech |
+- التعليق في CSS: `/* ... */` (مختلف عن `<!-- -->` في HTML).
+@H الأولوية (Overriding) 🧠 (S29)
+>> **Inline** — أعلى أولوية، تتجاوز كل شيء.
+>> **Embedded** (`<style>`) — تتجاوز الملف الخارجي.
+>> **External** — أدنى أولوية؛ تُطبق فقط إن لم تنطبق السابقتان.
+- للحفظ: **I > E > E** — أقرب نمط للعنصر يفوز.
+@H Box model (S21)
+- من الداخل للخارج: **content** ← **padding** ← **border** ← **margin**.
+@H الوحدات (S27 إلى S28)
+| الوحدة | المعنى |
+| `cm` / `mm` | سنتيمتر / مليمتر |
+| `in` | بوصة — `1in = 96px = 2.54cm` |
+| `px` | بكسل — `1px = 1/96 in` |
+| `pt` | نقطة — `1pt = 1/72 in` |
+| `em` | **نسبي** لحجم خط العنصر: `2em` = ضعف الخط الحالي |
+- مثال الشريحة: div حجم خطه 30px وبداخله span بـ `0.5em` ← 0.5 × 30 = **15px**.
+{{sol اختبر نفسك (2.2)
+- س: أي طريقة أعلى أولوية؟ ← inline.
+- س: ما الخاصيتان الإلزاميتان في `<link>`؟ ← rel و href.
+- س: أين يوضع `<style>`؟ ← داخل `<head>`.
+- س: خط الأب 20px والابن 1.5em؟ ← 30px.
+- س: كم بكسل في البوصة؟ ← 96px.
+}}
+REF: lec2-s18=S18 Inclusion, lec2-s24=S24 link, lec2-s27=S27 Units, lec2-s29=S29 Overriding
+
+@S 2.3|L2 CSS — Fonts & links|ST
+@H خصائص الخط 🧠 (S30 إلى S35)
+| الخاصية | الوظيفة | القيم |
+| `font-family` | نوع الخط (قائمة بدائل) | `georgia, garamond, serif` |
+| `font-style` | مائل | normal, italic, oblique |
+| `font-variant` | أحرف كبيرة صغيرة | normal, small-caps, inherit, initial |
+| `font-size` | الحجم | xx-small … xx-large, smaller, larger, px, % |
+| `font-weight` | السماكة | bold, normal, bolder, lighter |
+| `font` | **اختصار** للكل | — |
+- في `font-family` يُستخدم أول خط متوفر من القائمة، وإلا الخط الافتراضي (serif).
+- ترتيب الاختصار `font`: font-style, font-variant, font-weight, font-size, font-family — و**size و family إلزاميتان**.
+```html
+<p style="font:italic small-caps bold 15px georgia;">Applying all the properties at once.</p>
+```
+@H حالات الروابط 🧠 (S36 إلى S37)
+= :link :: رابط **لم يُزر**.
+= :visited :: رابط **تمت زيارته**.
+= :hover :: الفأرة فوقه الآن.
+= :active :: يُنقر عليه الآن.
+```css
+a:link {color: red}
+a:visited {color: green}
+a:hover {color: blue}
+a:active {color: pink}
+```
+XX ⚠️ الترتيب **إلزامي**: `a:hover` بعد link و visited، و `a:active` بعد hover — وإلا لا يعمل التأثير.
+{{sol اختبر نفسك (2.3)
+- س: ما الخاصيتان الإلزاميتان في `font`؟ ← font-size و font-family.
+- س: قيمة font-variant للأحرف الكبيرة الصغيرة؟ ← `small-caps`.
+- س: قيم font-style؟ ← normal و italic و oblique.
+- س: الترتيب الصحيح لحالات الرابط؟ ← link، visited، hover، active.
+}}
+REF: lec2-s30=S30 Fonts, lec2-s35=S35 Shorthand, lec2-s37=S37 Links
+
+@S 3.1|L3 JS — Basics, placement, output, types|MM
+@H ما هي JavaScript؟ (S3 إلى S4)
+= JavaScript :: لغة برمجة **مفتوحة** و**متعددة المنصات**، **مفسَّرة** (interpreted) ذات قدرات **كائنية**؛ تعمل في جهة العميل لجعل الصفحات **ديناميكية** وتفاعلية.
+| المزايا الثلاث 🧠 | المعنى |
+| Less server interaction | التحقق من الإدخال **قبل** الإرسال للخادم ← حمل أقل عليه |
+| Immediate feedback | الزائر يعرف فوراً أنه نسي شيئاً بلا إعادة تحميل |
+| Increased interactivity | واجهات تتفاعل مع النقر ولوحة المفاتيح |
+@H أين أضع السكربت؟ (S5 إلى S11)
+- داخل `<script>...</script>` في **أي مكان**: في `<head>`، أو في `<body>`، أو في **ملف خارجي** `.js` يُضمّن بـ `src`.
+```html
+<script src="myScript.js"></script>
+<script src="myScript2.js"></script>   <!-- عدة ملفات = عدة وسوم -->
+```
+- الملف الخارجي يتصرف كأنه مكتوب مكان الوسم تماماً. مزاياه: يفصل HTML عن الكود، وأسهل في القراءة والصيانة.
+XX ⚠️ ملف `.js` الخارجي يحتوي كود JavaScript فقط — **بلا** وسمي `<script>`.
+@H المخرجات (S12) 🧠
+= innerHTML :: الكتابة **داخل عنصر** HTML.
+= document.write() :: الكتابة في **الصفحة** نفسها.
+= window.alert() :: نافذة **تنبيه** (مثل alert).
+@H أنواع البيانات (S13 إلى S15) 🧠
+- **أولية** (primitive) ثلاثة: **Numbers** (123، 120.50)، **Strings** ("text" — التنصيص إلزامي)، **Boolean** (true/false). و**مركّب**: **object**.
+- الأنواع **ديناميكية**: المتغير نفسه يحمل أنواعاً مختلفة.
+```js
+var x;            // undefined
+x = 5;            // Number
+x = "Nourah";     // String
+var cars = ["Saab", "Volvo", "BMW"];
+typeof cars;      // "object" — وليس array!
+```
+XX ⚠️ `typeof` لمصفوفة = "object".
+{{sol اختبر نفسك (3.1)
+- س: اذكر مزايا JS الثلاث. ← تفاعل أقل مع الخادم، تغذية راجعة فورية، تفاعلية أكبر.
+- س: ما الخاصية لتضمين ملف خارجي؟ ← `src` في `<script>`.
+- س: الطرق الثلاث للمخرجات؟ ← innerHTML، document.write()، window.alert().
+- س: أنواع البيانات الأولية؟ ← Number، String، Boolean (والمركّب object).
+- س: `typeof ["a","b"]`؟ ← "object".
+}}
+REF: lec3-s4=S4 Advantages, lec3-s7=S7 Placement, lec3-s10=S10 External, lec3-s12=S12 Output, lec3-s13=S13 Datatypes
+
+@S 3.2|L3 JS — Scope, operators, functions|MM
+@H نطاق المتغيرات (Scope) 🧠 (S16 إلى S17)
+- مع `var` نطاقان فقط: **عام** (global) — في أي مكان، و**محلي** (local) — داخل الدالة فقط.
+- داخل الدالة: المتغير المحلي **يُخفي** المتغير العام بنفس الاسم، ويُخفي أيضاً **معامل** الدالة.
+```js
+var myVar = "global";
+function checkscope(myVar) {
+  var myVar = "local";
+  document.write(myVar);   // local
+}
+checkscope("parameter");
+```
+@H العوامل (S18 إلى S24, S40)
+| النوع | العوامل |
+| حسابية | `+ - * / % ++ --` (`%` باقي القسمة) |
+| مقارنة | `== != > < >= <=` |
+| منطقية | `&&` و، `\|\|` أو، `!` نفي |
+| إسناد | `= += -= *= /= %=` (`x += y` يعني `x = x + y`) |
+| ثلاثي (ternary) | `C = (a > b) ? 100 : 200;` — إن صح الشرط فالأولى وإلا الثانية |
+| نوع | `typeof` يُرجع النوع، `instanceof` هل الكائن نسخة من نوع معيّن |
+| typeof لـ | يُرجع 🧠 |
+| Number / String / Boolean | "number" / "string" / "boolean" |
+| Object / Function / Undefined | "object" / "function" / "undefined" |
+XX ⚠️ typeof يُرجع **أحرفاً صغيرة**: `typeof "hello" == "String"` تعطي **false**! (فخ تمرين S24: الناتج الفعلي "B is Numeric").
+```js
+var x;
+document.write(typeof x);              // undefined
+document.write(x instanceof Number);   // false
+```
+@H الدوال (S25)
+- كتلة كود لمهمة معيّنة. المعاملات **بلا أنواع وبلا var**، والـ `return` **اختيارية**. تُستدعى باسمها.
+```js
+function myFunction(p1, p2) {
+  return p1 * p2;
+}
+myFunction(1, 10);   // 10
+```
+XX ⚠️ JS حساسة لحالة الأحرف: `myfunction` ≠ `myFunction`.
+{{sol اختبر نفسك (3.2)
+- س: متغير محلي واسم عام بنفس الاسم داخل الدالة — أيهما يُستخدم؟ ← المحلي.
+- س: `10 % 3`؟ ← 1.
+- س: `x *= 2` يعني؟ ← `x = x * 2`.
+- س: `typeof 5 == "Number"`؟ ← false (الصحيح "number").
+- س: هل يجب أن ترجع الدالة قيمة؟ ← لا، return اختيارية.
+}}
+REF: lec3-s16=S16 Scope, lec3-s20=S20 Comparison, lec3-s23=S23 typeof, lec3-s24=S24 Exercise, lec3-s25=S25 Functions
+
+@S 3.3|L3 JS — Events, CSS, validation, let/var|MM
+@H الأحداث (Events) 🧠 (S26 إلى S29)
+- تقع عند تعامل المستخدم أو المتصفح مع الصفحة: انتهاء التحميل، تغيّر حقل، نقر، إغلاق النافذة أو تغيير حجمها. نكتبها كخاصية: `<element event="some JavaScript">`.
+| الحدث | يقع عند |
+| `onchange` | تغيّر عنصر |
+| `onclick` | النقر |
+| `onmouseover` | الفأرة **فوق** العنصر |
+| `onmouseout` | الفأرة تبتعد عنه |
+| `onkeydown` | ضغط مفتاح |
+| `onload` | انتهاء تحميل الصفحة |
+| `onsubmit` | إرسال النموذج |
+```html
+<button onclick="document.getElementById('whatever').innerHTML=Date()">The time is?</button>
+<p id="whatever"></p>
+```
+XX ⚠️ تنصيص خارجي مزدوج `"..."` وداخلي مفرد `'...'`.
+@H تغيير CSS من JS (S30, S34)
+```js
+document.getElementById('demop').style.fontSize = '35px';
+document.getElementById('demop').style.color = 'red';
+```
+- الخاصية المركبة بنمط **camelCase**: `font-size` ← `fontSize`.
+- `this` = العنصر نفسه. و `transition: font-size 10s, color 20s;` يجعل التغيير **تدريجياً**.
+@H التحقق من النموذج 🧠 (S32 إلى S33)
+```html
+<script>
+function validateForm() {
+  var x = document.forms[0][0].value;
+  if (x == "") {
+    alert("Name must be filled out");
+    return false;
+  }
+}
+</script>
+<form action="/action_page.php" onsubmit="return validateForm()" method="post">
+  Name: <input type="text" id="fname">
+  <input type="submit" value="Submit">
+</form>
+```
+XX ⚠️ لازم `return false` في الدالة **و** `return` في `onsubmit` — وإلا يظهر التنبيه ويُرسل النموذج رغم ذلك.
+@H let مقابل var 🧠 (S35 إلى S36)
+- طرق التعريف الأربع: `let`، `const`، `var`، ولا شيء. `let` ظهرت عام **2015**.
+| المقارنة | `var` | `let` |
+| النطاق | الدالة أو عام | الكتلة `{ }` |
+| بعد كتلة if | مرئي | خطأ: not defined |
+```js
+if (true) { var test = "visible"; }
+document.write(test);   // visible
+```
+@H textContent مقابل innerHTML (S37)
+| | `innerHTML` | `textContent` |
+| يفسّر الوسوم؟ | نعم | لا — يعرضها نصاً |
+| مع مدخلات المستخدم | خطر XSS | أكثر أماناً |
+{{sol اختبر نفسك (3.3)
+- س: حدث مرور الفأرة فوق العنصر؟ ← `onmouseover`.
+- س: الحدث عند انتهاء تحميل الصفحة؟ ← `onload`.
+- س: اكتب `background-color` في JS. ← `style.backgroundColor`.
+- س: لماذا يُرسل النموذج رغم التنبيه؟ ← نقص `return false` أو `return` في onsubmit.
+- س: متغير `let` داخل if — هل يُرى بعده؟ ← لا (بعكس var).
+- س: أيهما يمنع تنفيذ السكربت المحقون؟ ← textContent.
+}}
+REF: lec3-s28=S28 Events, lec3-s30=S30 Style, lec3-s32=S32 Validation, lec3-s36=S36 var, lec3-s37=S37 textContent
+
+@S 4.1|L4 DOM — What it is & finding elements|SW
+@H ما هو DOM؟ 🧠 (S3 إلى S10)
+= DOM :: Document Object Model — **واجهة برمجة (API)** لمستندات HTML و XML، تمثّل الصفحة **ككائنات** (تمثيل object-oriented) فتستطيع البرامج تغيير **بنيتها** و**نمطها** و**محتواها**. يعرّفه معيار **W3C**.
+- كل جزء من المستند (المستند كله، head، body، الجداول، الفقرات) جزء من DOM — ويُمثَّل كـ **شجرة** (DOM tree).
+- DOM **مستقل عن اللغة**: يُستخدم من JavaScript أو Python (`xml.dom.minidom`).
+XX ⚠️ DOM **ليس لغة برمجة** — هو **واجهة** (interface). لكن بدونه لا تعرف JavaScript شيئاً عن الصفحة.
+- يعرّف HTML DOM أربعة أشياء: العناصر **ككائنات**، **خصائصها**، **الدوال** للوصول إليها، و**أحداثها**.
+@H الوصول بخصائص document (S11 إلى S12)
+| الخاصية | تُرجع |
+| `document.anchors` | كل `<a>` التي لها **name** |
+| `document.links` | كل `<a>` التي لها **href** |
+| `document.forms` / `images` / `scripts` | كل النماذج / الصور / السكربتات |
+| `document.body` / `head` / `title` | العنصر نفسه |
+| `document.URL` | العنوان الكامل للمستند |
+XX ⚠️ anchors = لها **name**، و links = لها **href**. سؤال كلاسيكي!
+```html
+<a name="plants">Plants</a>
+<script> document.anchors[0].innerHTML = 'Veggies'; </script>
+```
+@H الوصول بالدوال (S13 إلى S15) 🧠
+| الدالة | تبحث بـ | تُرجع |
+| `getElementById(id)` | id | عنصر **واحد** |
+| `getElementsByTagName(name)` | اسم الوسم | HTMLCollection |
+| `getElementsByClassName(name)` | الفئة | HTMLCollection |
+| `getElementsByName(name)` | خاصية name | NodeList |
+| `querySelector(css)` | محدد CSS | **أول** عنصر مطابق |
+| `querySelectorAll(css)` | محدد CSS (افصل المتعدد بفاصلة) | NodeList بكل المطابقات |
+```js
+nodeList = document.querySelectorAll(".example");
+for (let i = 0; i < nodeList.length; i++) {
+  nodeList[i].style.backgroundColor = "lightblue";
+}
+```
+XX ⚠️ لاحظ حرف **s** في getElement**s**ByTagName: تُرجع مجموعة فيلزم `[0]`، بينما `getElementById` عنصر واحد.
+@H NodeList مقابل HTMLCollection 🧠 (S16 إلى S17)
+| | HTMLCollection | NodeList |
+| يحتوي | **عناصر** فقط | **عقد**: عناصر وخصائص ونصوص |
+| الوصول | name أو id أو **index** | **index فقط** |
+| length | نعم | نعم |
+| تُرجعه | getElementsByClassName, getElementsByTagName | querySelectorAll, getElementsByName |
+- الاثنان **شبيهان بالمصفوفة** (array-like).
+{{sol اختبر نفسك (4.1)
+- س: صح أم خطأ: DOM لغة برمجة. ← خطأ، هو واجهة API.
+- س: من يعرّف DOM القياسي؟ ← W3C.
+- س: `document.links` تُرجع أي `<a>`؟ ← التي لها href.
+- س: أي دالة تُرجع أول عنصر يطابق محدد CSS؟ ← `querySelector`.
+- س: ماذا يُرجع `getElementsByName`؟ ← NodeList.
+- س: كيف تصل لعناصر NodeList؟ ← برقم الفهرس فقط.
+}}
+REF: lec4-s3=S3 Overview, lec4-s8=S8 DOM and JS, lec4-s11=S11 Properties, lec4-s13=S13 Methods, lec4-s16=S16 NodeList
+
+@S 4.2|L4 DOM — Changing, creating, forms|SW
+@H تغيير العناصر 🧠 (S18, S28 إلى S29)
+| الطريقة | الوظيفة |
+| `element.innerHTML = ...` | تغيير المحتوى الداخلي |
+| `element.attribute = value` | تغيير خاصية (src, type, id …) |
+| `element.setAttribute(attr, value)` | تغيير خاصية — طريقة ثانية |
+| `element.style.property = ...` | تغيير نمط CSS (بنمط camelCase) |
+```js
+document.getElementById("myImage").src = "landscape.jpg";
+document.images[0].src = "landscape.jpg";
+document.getElementById("myImage").setAttribute("src", "landscape.jpg");
+document.getElementById("p2").style.fontFamily = "Arial";
+```
+@H قراءة قيم النموذج (S19 إلى S22)
+```js
+var x = document.forms["frm1"];          // أو document.forms[0]
+var text = "";
+for (var i = 0; i < x.length; i++) {
+  text += x.elements[i].value + "<br>";   // قيمة كل عنصر
+}
+document.getElementById("demo").innerHTML = text;
+```
+- `x.length` = عدد عناصر النموذج. الناتج مع حقل Donald وزر Submit: **Donald** ثم **Submit** (قيمة الزر تُطبع أيضاً!).
+@H إنشاء عناصر جديدة 🧠 (S23 إلى S27)
+= createElement() :: تنشئ **عقدة عنصر**.
+= createTextNode() :: تنشئ **عقدة نص**.
+= appendChild() :: تُلحق عقدة **كآخر ابن**.
+>> أنشئ العنصر: `node = document.createElement("li");`
+>> أنشئ النص: `textnode = document.createTextNode("Water");`
+>> ألحق النص بالعنصر: `node.appendChild(textnode);`
+>> ألحق العنصر بالقائمة: `document.getElementById("myList").appendChild(node);`
+- إضافة input ديناميكياً: `createElement('input')` ثم اضبط `.type` و `.name` و `.placeholder` ثم `appendChild` للنموذج.
+XX ⚠️ زر داخل form بلا `type="button"` يكون **submit** افتراضياً فيُرسل النموذج.
+{{sol اختبر نفسك (4.2)
+- س: طريقتان لتغيير src صورة؟ ← `.src = ...` و `setAttribute("src", ...)`.
+- س: رتّب: appendChild / createTextNode / createElement. ← createElement ← createTextNode ← appendChild.
+- س: أين تُضاف العقدة بـ appendChild؟ ← كآخر ابن.
+- س: ماذا يُرجع `x.elements[i].value`؟ ← قيمة العنصر رقم i في النموذج.
+- س: `document.forms["frm1"]` تكافئ؟ ← `document.forms[0]` (إن كان أول نموذج).
+}}
+REF: lec4-s18=S18 Changing, lec4-s19=S19 Forms, lec4-s23=S23 Create, lec4-s26=S26 Water, lec4-s27=S27 Add input
+
+@S 4.3|L4 DOM — Events, window, errors|SW
+@H الأحداث (S30 إلى S37)
+- اسم الخاصية = **on** + اسم الحدث: `mouseover` ← `onmouseover`.
+| الحدث | يقع عند |
+| `change` | تغيّر محتوى input أو select أو textarea |
+| `click` / `dblclick` | نقرة / نقرة مزدوجة |
+| `copy` / `paste` | نسخ / لصق |
+| `keydown` / `keyup` | ضغط مفتاح / رفعه |
+| `load` | انتهاء تحميل كائن |
+| `mousedown` / `mouseover` / `mouseout` | ضغط زر الفأرة / فوق / خارج |
+| `play` / `pause` | تشغيل / إيقاف الوسائط |
+| `resize` / `reset` / `submit` | تغيير الحجم / إعادة ضبط نموذج / إرسال نموذج |
+- `<body onload="checkCookies()">` + `navigator.cookieEnabled` لمعرفة هل الكوكيز مفعّلة.
+- `onchange` يُستخدم غالباً مع **التحقق من المدخلات**؛ مثال: `x.value = x.value.toUpperCase();`.
+@H كائن window 🧠 (S38 إلى S46)
+- **window هو جذر DOM**.
+| الخاصية | المعنى |
+| `closed` | هل أُغلقت النافذة (Boolean) |
+| `innerHeight` / `innerWidth` | أبعاد منطقة المحتوى |
+| `outerHeight` / `outerWidth` | الأبعاد **شاملة** الأشرطة |
+| `location` | معلومات URL الحالي |
+| `navigator` | معلومات المتصفح |
+| `screenX` / `screenY` | موضع النافذة بالنسبة للشاشة |
+| الدالة | الوظيفة |
+| `alert()` | رسالة + زر OK |
+| `confirm()` | رسالة + OK و Cancel |
+| `prompt()` | يطلب إدخالاً ويُرجعه **string** |
+| `open()` / `close()` / `print()` / `stop()` | فتح / إغلاق / طباعة / إيقاف التحميل |
+| `moveTo` / `resizeTo` / `scrollTo` | **To** = إلى موضع/حجم **مطلق** |
+| `moveBy` / `resizeBy` / `scrollBy` | **By** = بمقدار **نسبي** للحالي |
+```js
+myWindow = window.open("", "", "width=600,height=600");
+myWindow.close();
+window.scrollBy(100, 0);   // 100px أفقياً كل مرة
+```
+@H الأخطاء (S47 إلى S51) 🧠
+= try :: كتلة الكود للمحاولة.
+= catch :: معالجة الخطأ (`err.name` = اسمه).
+= finally :: تُنفَّذ **دائماً** بغض النظر عن النتيجة.
+= throw :: إنشاء خطأ **مخصص**.
+| الخطأ | السبب | مثال |
+| `ReferenceError` | متغير **غير موجود** | `x = y + 1;` و y غير معرّف |
+| `TypeError` | خطأ نوع | خاصية لـ null، أو `f()` و f رقم، أو تعديل `const` |
+| `SyntaxError` | خطأ صياغة | قوس ناقص |
+| `RangeError` | رقم خارج النطاق | — |
+| `URIError` | خطأ في `encodeURI()` | — |
+XX ⚠️ `getElementById("demo").innerHTML` وليس هناك عنصر demo ← **TypeError** (وليس ReferenceError)، وتعديل `const` ← **TypeError** أيضاً.
+{{sol اختبر نفسك (4.3)
+- س: ما جذر DOM؟ ← window.
+- س: الفرق بين scrollTo و scrollBy؟ ← To إلى موضع مطلق، By بمقدار نسبي.
+- س: ماذا تُرجع prompt عند OK؟ ← المدخل كـ string.
+- س: أي خاصية تشمل أشرطة الأدوات: inner أم outer؟ ← outer.
+- س: `const x=10; x=5;` يرمي؟ ← TypeError.
+- س: استخدام متغير غير معرّف؟ ← ReferenceError.
+- س: أي كتلة تُنفَّذ دائماً؟ ← finally.
+}}
+REF: lec4-s30=S30 Events, lec4-s34=S34 onload, lec4-s36=S36 onchange, lec4-s38=S38 window, lec4-s41=S41 Methods, lec4-s47=S47 try/catch, lec4-s48=S48 Errors
+
+@S 5.1|L5 Security — Ethics & the OWASP list|WS
+@H مبادئ W3C الأخلاقية 🧠 (S3 إلى S4)
+- الويب يجب أن يُمكّن مجتمعاً **عادلاً ومطّلعاً ومترابطاً**.
+| المبدأ | الفكرة |
+| There is one web | ويب **واحد** يتجاوز الحدود؛ أي شخص يفتح أي صفحة من أي مكان |
+| The web is for all people | لأصحاب الشبكات **الضعيفة** والأجهزة **منخفضة المواصفات** وذوي **الإعاقة** |
+| Security and privacy are essential | الميزات الجديدة قد تمسّ قدرة الناس على حماية بياناتهم |
+| Multi-browser, multi-OS, multi-device | لا تقنيات تعمل في متصفح أو عتاد **واحد** فقط |
+@H قضايا ومعضلات أخلاقية (S5 إلى S7)
+- **القضايا الثلاث**: التصميم **الإدماني** (Addictive design)، **ملكية الشركات للبيانات الشخصية** (مع الذكاء الاصطناعي)، و**ضعف الأمن وحماية PII** (كثيراً ما يُعالج الأمن **بعد** الإطلاق).
+= PII :: Personally Identifiable Information — المعلومات الشخصية التي تحدد هوية الشخص.
+- **المعضلات الخمس** 🧠: Privacy (الخصوصية)، Discrimination (التمييز)، Security (الأمن)، Transparency (الشفافية)، Bias (التحيّز).
+- مثال **Cambridge Analytica** (2018): بيانات ملايين مستخدمي Facebook أُخذت **دون موافقتهم** واستُخدمت لإعلانات سياسية في انتخابات أمريكا **2016**.
+@H الهجمات حسب الطبقة 🧠 (S8)
+| الطبقة | الهجمات |
+| Application | SQL Injection، XSS، CSRF |
+| Server | DoS (حجب الخدمة) |
+| Network | Packet-Sniffing، Man-In-The-Middle، DNS Attack |
+| User | Phishing (التصيّد) |
+@H OWASP Top Ten 2025 🧠 (S9 إلى S10)
+= OWASP :: Open Web Application Security Project — مجتمع **غير ربحي**، مصدر المطوّرين لتأمين الويب.
+| الرمز | الخطر |
+| A01 | Broken Access Control |
+| A02 | Security Misconfiguration |
+| A03 | Software Supply Chain Failures |
+| A04 | Cryptographic Failures |
+| A05 | Injection |
+| A06 | Insecure Design |
+| A07 | Authentication Failures |
+| A08 | Software or Data Integrity Failures |
+| A09 | Security Logging and Alerting Failures |
+| A10 | Mishandling of Exceptional Conditions |
+XX ⚠️ في نسخة 2025: Injection صار **A05** وليس الأول — والأول هو **Broken Access Control**.
+{{sol اختبر نفسك (5.1)
+- س: اذكر مبادئ W3C الأربعة. ← one web، for all people، security & privacy، multi-browser/OS/device.
+- س: المعضلات الأخلاقية الخمس؟ ← Privacy، Discrimination، Security، Transparency، Bias.
+- س: في أي طبقة يقع MITM؟ ← Network. و Phishing؟ ← User. و DoS؟ ← Server.
+- س: ما A01:2025؟ ← Broken Access Control.
+- س: OWASP ربحي؟ ← لا، غير ربحي.
+}}
+REF: lec5-s4=S4 W3C principles, lec5-s6=S6 Dilemmas, lec5-s8=S8 Layers, lec5-s10=S10 Top Ten
+
+@S 5.2|L5 Security — A01, A02, A04–A07|WS
+@H A01 Broken Access Control (S11)
+- التحكم في الوصول يمنع المستخدم من التصرف **خارج صلاحياته**. تعطّله ← كشف أو تعديل أو تدمير البيانات، أو تنفيذ وظيفة خارج حدوده.
+@H A02 Security Misconfiguration 🧠 (S12 إلى S13)
+| الجانب | الخطر |
+| Default Settings | إعدادات/كلمات مرور افتراضية لم تُغيَّر |
+| Unnecessary Features | خدمات غير مطلوبة ← **سطح هجوم** أكبر |
+| Outdated Software | بلا ترقيعات أمنية ← ثغرات معروفة |
+| Debugging/Error Messages | رسائل مفصّلة تكشف معلومات حساسة |
+- سيناريو 1: **Directory listing** غير معطّل ← المهاجم يستعرض المجلدات. سيناريو 2: رسائل خطأ مفصّلة تكشف **إصدارات** مكونات ضعيفة.
+@H A04 Cryptographic Failures (S14)
+- احمِ: كلمات المرور، بطاقات الائتمان، السجلات الصحية، أسرار العمل. افحص: هل تُنقل البيانات **plaintext**؟ خوارزميات **قديمة/ضعيفة**؟ مفاتيح **افتراضية أو ضعيفة**؟
+@H A05 Injection — SQL 🧠 (S15 إلى S19)
+- السبب: بيانات المستخدم **لا تُتحقق ولا تُرشَّح ولا تُنظَّف** (validated, filtered, sanitized).
+```sql
+-- input: 1' OR 'a'='a
+SELECT * FROM orders WHERE itemID='1' OR 'a'='a';   -- يُرجع كل الصفوف
+-- input: '; DROP TABLE MyTable; --
+SELECT MyRecord FROM MyTable WHERE MyEmail=''; DROP TABLE MyTable; -- 'AND ...
+```
+- `'a'='a'` **صحيح دائماً**. و `--` = **تعليق** فيُتجاهل ما بعده ← **يُحذف الجدول**.
+- **الوقاية**: Prepared Statements مع Parameterized Queries — معاملات `?` تُملأ لاحقاً وتُعامل **حرفياً** فلا يتغير **قصد** الاستعلام.
+```php
+$q = prepare_query("SELECT * FROM userTable where username = ? and password = ?");
+$q.setString(1, $username)
+$q.setString(2, $password)
+$user = $q.execute();
+```
+@H A06 Insecure Design (S20)
+- عيوب في **التصميم والمعمارية** — تختلف عن **التنفيذ** غير الآمن. أسبابها: غياب ضوابط الأمن، **افتراضات ثقة** مبالغ فيها، غياب **نمذجة التهديدات** (threat modeling)، و**عدم المرونة**.
+@H A07 Authentication Failures (S21)
+- ضعف إذا سمح التطبيق بـ: **credential stuffing** (قائمة أسماء وكلمات مرور صحيحة)، كلمات مرور ضعيفة/افتراضية ("Password1"، "admin/admin")، استعادة ضعيفة (**knowledge-based answers**)، أو تخزين كلمات المرور plaintext أو بتجزئة ضعيفة.
+- سيناريو: **لا session timeout** ← مستخدم في حاسوب عام يغلق التبويب بدل logout، فيجده المهاجم بعد ساعة **ما زال مسجّلاً**.
+{{sol اختبر نفسك (5.2)
+- س: Directory listing مفعّل — أي خطر؟ ← A02 Security Misconfiguration.
+- س: لماذا يُرجع `' OR 'a'='a` كل الصفوف؟ ← الشرط صحيح دائماً.
+- س: ماذا يفعل `--` في SQL؟ ← يبدأ تعليقاً فيُتجاهل الباقي.
+- س: أفضل وقاية من SQL Injection؟ ← Prepared Statements / Parameterized Queries.
+- س: الفرق بين insecure design و insecure implementation؟ ← الأول عيب في التصميم والمعمارية، والثاني خطأ في كتابة الكود.
+- س: غياب session timeout يتبع أي فئة؟ ← A07 Authentication Failures.
+}}
+REF: lec5-s11=S11 A01, lec5-s12=S12 A02, lec5-s14=S14 A04, lec5-s15=S15 Injection, lec5-s18=S18 Prevent SQLi, lec5-s20=S20 A06, lec5-s21=S21 A07
+
+@S 5.3|L5 Security — CSRF & XSS|WS
+@H CSRF 🧠 (S22 إلى S25)
+= CSRF :: Cross-Site Request Forgery — **إجبار** مستخدم **مسجّل الدخول** على تنفيذ إجراء غير مرغوب على حسابه.
+- ينجح لأن الطلب المزوّر يحمل **cookie الجلسة** تلقائياً.
+- يستهدف الطلبات التي **تغيّر الحالة** — **لا سرقة البيانات**، لأن المهاجم **لا يرى الاستجابة**.
+```html
+<a href="https://bank.com/transfer.do?account=Attacker&amount=$100">Click Me!</a>
+```
+- **الوقاية**: Secret Validation Token — رمز **عشوائي آمن تشفيرياً**، **فريد لكل جلسة**، يُرسل كحقل **مخفي** (أو في الرؤوس).
+```html
+<input type="hidden" name="CSRFToken" value="OWY4NmQw...">
+```
+XX ⚠️ CSRF و SSRF (Server-Side Request Forgery) اسمان متشابهان لكن الغرض **مختلف جداً**.
+@H XSS 🧠 (S26 إلى S28)
+= XSS :: Cross-site scripting — سكربت المهاجم يُضمَّن في صفحات **موقع موثوق**؛ المتصفح ينفّذه فيصل إلى **cookies** و**session tokens**.
+| النوع | الحمولة | من يتأثر | دور الخادم |
+| Stored | **مخزّنة** على الخادم (DB، تعليقات، سجل زوار) | **كل** المستخدمين | يخزّن ويعيد |
+| Reflected | في **URL أو الطلب** | من ينقر الرابط | **يعكس** الإدخال فوراً (رسالة خطأ، نتيجة بحث) |
+| DOM-Based | في بيئة DOM بالمتصفح | من يفتح الرابط | **لا تدخّل** — كله في JavaScript |
+@H DOM-Based XSS (S29 إلى S33)
+| المصدر (source) | يُرجع |
+| `location.search` | الاستعلام شاملاً `?` |
+| `location.hash` | المرساة شاملة `#` |
+| `document.cookie` | الكوكيز مفصولة بـ `;` |
+| `localStorage` | أزواج key/value |
+| خطِر (sink) | البديل الآمن |
+| `innerHTML` | `textContent` |
+| `document.write` | `createTextNode` |
+| `eval` | `addEventListener` |
+| `setTimeout(string)` و `onclick` | — |
+```txt url
+http://www.some.site/page.html?default=<script>alert(document.cookie)</script>
+```
+- الصفحة تكتب ما بعد `default=` بـ `document.write` مباشرة ← ينفَّذ السكربت.
+@H الوقاية من XSS (S34)
+- كل XSS يدخل عبر **إدخال المستخدم** ← **لا تثق** بالبيانات الخارجية. مرّرها عبر **مرشِّح** يزيل `<SCRIPT>` وأوامر JS وأنماط CSS والوسوم ذات معالجات الأحداث، واستخدم `textContent`.
+{{sol اختبر نفسك (5.3)
+- س: لماذا لا يستخدم CSRF لسرقة البيانات؟ ← المهاجم لا يرى الاستجابة.
+- س: صفتا رمز CSRF؟ ← عشوائي آمن تشفيرياً، وفريد لكل جلسة.
+- س: سكربت في تعليق يصيب كل الزوار — أي نوع؟ ← Stored XSS.
+- س: أي نوع لا يتدخل فيه الخادم؟ ← DOM-Based.
+- س: بديل innerHTML الآمن؟ ← textContent.
+- س: `location.hash` تُرجع ماذا؟ ← جزء المرساة شاملاً #.
+}}
+REF: lec5-s22=S22 CSRF, lec5-s24=S24 CSRF example, lec5-s25=S25 Token, lec5-s26=S26 XSS, lec5-s28=S28 Types, lec5-s29=S29 DOM XSS, lec5-s30=S30 Sinks, lec5-s34=S34 Filtering
+
+@S 6.1|L6 PHP — Basics, types, operators, arrays|BP
+@H Client-side مقابل Server-side 🧠 (S4)
+| | Client-side (JavaScript) | Server-side (PHP) |
+| أين يُنفَّذ | **المتصفح** على حاسوب العميل | **خادم الويب** |
+| الاستخدام | التفاعلية، التحقق **قبل** الإرسال | معالجة النماذج، الاستعلام عن قاعدة البيانات وتحديثها |
+@H حقائق PHP 🧠 (S6 إلى S9)
+- أنشأها **Rasmus Lerdorf** — **1995** باسم Personal Home Page Tools؛ **1997** صدرت PHP 3 (إعادة كتابة وانفجار في الاستخدام). الإصدار في الشريحة: 8.1 (سبتمبر 2022).
+- **مجانية**، **مفتوحة المصدر**، **مستقلة عن المنصة** (UNIX، Linux، Mac، Windows)، تدعم **MySQL**، و**يفسّرها الخادم** قبل الإرسال. الامتداد **.php**.
+- الكود بين `<?php` و `?>`، في أي مكان من HTML.
+- المتغيرات تبدأ بـ **$**، تُنشأ عند أول ظهور، **حساسة لحالة الأحرف**، و**ضعيفة الأنواع** (loosely typed).
+- الدمج بالنقطة **`.`**. نسيان **`;`** = syntax error.
+- مصدر الصفحة في المتصفح **لا يحتوي أي كود PHP** — كله نُفّذ على الخادم.
+XX ⚠️ `$Name` ≠ `$name`. والدمج `.` وليس `+` كما في JS.
+```php
+<?php $name = "Noha"; ?>
+<h1><?php print("Welcome to PHP, $name! Today is" . date("l jS \of F Y")); ?></h1>
+```
+- داخل `"..."` يُستبدل `$name` بقيمته.
+@H الأنواع والتحويل (S12 إلى S15)
+| النوع | الوصف |
+| integer / float (double) | صحيح / حقيقي |
+| string | بين `' '` أو `" "` |
+| boolean / array / object / NULL | true-false / مجموعة / بيانات ودوال / بلا قيمة |
+| | `settype($x, "double")` | Casting `(double) $x` |
+| يغيّر المتغير؟ | **نعم، دائماً** | **لا** — نسخة مؤقتة |
+| فقدان بيانات؟ | ممكن: "3.5 seconds" ← 3.5 ← 3 ← "3" | لا |
+- **global**: لاستخدام متغير عام داخل دالة: `global $x, $y;` (مثال S15 يطبع **15**).
+@H العوامل (S16 إلى S18) 🧠
+| العامل | المعنى |
+| `**` | الأس (exponent) |
+| `%` | باقي القسمة |
+| `==` | متساويان |
+| `===` | متساويان **ومن نفس النوع** |
+| `!=` و `<>` | غير متساويين |
+| `!==` | غير متساويين **أو** نوع مختلف |
+| `<=>` | Spaceship: عدد **أقل من / يساوي / أكبر من** صفر |
+@H المصفوفات والنصوص (S19 إلى S23)
+- الإسناد لعنصر في مصفوفة غير موجودة **ينشئها**: `$first[0] = "zero";`.
+- أو `$second = array("zero", "one", 2, "three");` و `count()` = عدد العناصر.
+- الهروب بـ `\`: `"\$i"` تطبع `$i` حرفياً.
+- `strcmp(a, b)`: **-1** إذا a تسبق أبجدياً، **0** متساويان، **1** إذا a بعدها. `strcmp("bus","car")` = **-1**.
+{{sol اختبر نفسك (6.1)
+- س: من أنشأ PHP ومتى؟ ← Rasmus Lerdorf، 1995.
+- س: عامل الدمج في PHP؟ ← النقطة `.`.
+- س: هل يظهر كود PHP في مصدر الصفحة؟ ← لا.
+- س: الفرق بين settype والـ casting؟ ← settype يغيّر المتغير دائماً، والـ casting نسخة مؤقتة.
+- س: `5 === "5"`؟ ← false (نوعان مختلفان).
+- س: `2 ** 3`؟ ← 8.
+- س: `strcmp("car","bus")`؟ ← 1.
+}}
+REF: lec6-s4=S4 Client vs server, lec6-s6=S6 Intro, lec6-s8=S8 Syntax, lec6-s13=S13 settype, lec6-s15=S15 global, lec6-s17=S17 Comparison, lec6-s19=S19 Arrays, lec6-s22=S22 strcmp
+
+@S 6.2|L6 PHP — Regular expressions|BP
+@H preg_match 🧠 (S24 إلى S25, S32)
+- `preg_match(pattern, string, [$matches])` تُرجع **1** إن وُجد تطابق، و**0** إن لم يوجد. الوسيط الثالث **اختياري** (مصفوفة المطابقات؛ `$x[0]` = النص المطابق).
+- النمط بين **محدِّدات** `/.../`، والمعدِّل بعدها: **`i`** = غير حساس لحالة الأحرف.
+@H فئات الأحرف (S26 إلى S28)
+| النمط | يطابق **حرفاً واحداً** |
+| `[abc]` | a أو b أو c |
+| `[^abc]` | أي حرف **غير** a و b و c |
+| `[a-z]` / `[A-Z]` / `[0-9]` | صغير / كبير / رقم |
+| `[[:alpha:]]` | حرف أبجدي (يعادل `[a-zA-Z]`) |
+| `[[:digit:]]` / `[[:alnum:]]` / `[[:space:]]` | رقم / حرف أو رقم / مسافة |
+XX ⚠️ `^` **داخل** الأقواس = نفي، و**خارجها** = بداية النص. و `$` = نهاية النص.
+@H محددات التكرار 🧠 (S29 إلى S30)
+| المحدد | العدد |
+| `p+` | واحد أو أكثر |
+| `p*` | صفر أو أكثر |
+| `p?` | صفر أو واحد |
+| `p{2}` | بالضبط 2 |
+| `p{2,3}` | من 2 إلى 3 |
+| `p{2,}` | 2 أو أكثر |
+| `p{,3}` | 3 على الأكثر |
+@H حدود الكلمة `\b` (S35 إلى S38)
+- `/\bcar/` كلمات **تبدأ** بـ car (cart، cartoon — لا oscar). `/car\b/` كلمات **تنتهي** بـ car (scar، oscar — لا cart).
+| النمط | يطابق | لا يطابق |
+| `He?llo` | Hllo، Hello | — |
+| `(He)?llo` | llo، Hello | — |
+| `Hello+` | Hello، Helloooo | Hell |
+| `Abc{2}` | Abcc | — |
+| `gr[^io]s` | gras | gris، gros، graas |
+| `Bla(bla)*` | Bla، Blablabla | — |
+| `/\b(t[[:alpha:]]+)\b/i` | The، tea | t، the5 |
+- `/\b([a-zA-Z]*ow)\b/i` مع "windows is the time" ← **not found** (windows تنتهي بـ ows). و `/[m]/i` مع "My Application" ← المطابقة **M**.
+{{sol اختبر نفسك (6.2)
+- س: ماذا تُرجع preg_match عند التطابق؟ ← 1 (و 0 إن لم يوجد).
+- س: معنى `i` بعد النمط؟ ← غير حساس لحالة الأحرف.
+- س: `p?` يطابق كم؟ ← صفر أو واحد.
+- س: `/^00966[0-9]{9}$/` — كم رقماً بعد 00966؟ ← 9 بالضبط.
+- س: هل `/\bcar/` يطابق oscar؟ ← لا.
+- س: `gr[^io]s` مع graas؟ ← لا (حرف واحد فقط بين gr و s).
+}}
+REF: lec6-s25=S25 preg_match, lec6-s27=S27 Classes, lec6-s30=S30 Quantifiers, lec6-s32=S32 Arguments, lec6-s35=S35 Boundaries, lec6-s37=S37 Examples
+
+@S 6.3|L6 PHP — Forms, cookies, database|BP
+@H Superglobals 🧠 (S39 إلى S41)
+- مصفوفات **ترابطية** (الفهرس نص) معرّفة مسبقاً، متاحة **من أي نطاق**.
+| المصفوفة | تحتوي |
+| `$_SERVER` | بيانات الخادم الحالي |
+| `$_ENV` | بيئة العميل |
+| `$_GET` / `$_POST` | بيانات طلب get / post |
+| `$_COOKIE` | cookies على حاسوب العميل |
+| `$GLOBALS` | كل المتغيرات العامة |
+@H معالجة النماذج (S42 إلى S54, S69)
+```html
+<form method="post" action="form.php">
+  Phone: <input type="text" name="phone" placeholder="00966xxxxxxxxx">
+```
+- `action` = الملف الذي يستقبل البيانات. يُرسل **اسم وقيمة** كل حقل ← في form.php: `$_POST["phone"]`.
+```php
+if (!preg_match("/^00966[0-9]{9}$/", $_POST["phone"]))
+  die("<p>Invalid phone number.</p></body></html>");
+foreach ($_POST as $a => $b) print($a);   // $a الأسماء، $b القيم
+```
+= die() :: تطبع رسالة و**تنهي** السكربت.
+| | GET | POST |
+| البيانات | ملحقة بـ **URL** (مرئية) | في جسم الطلب |
+| PHP | `$_GET` | `$_POST` |
+| الأمان | **أقل** | أكثر |
+@H Cookies 🧠 (S55 إلى S61)
+= Cookie :: معلومة **يخزّنها الخادم** في ملف نصي على **حاسوب العميل** للحفاظ على معلومات عنه خلال الجلسات وبينها.
+- الاستخدامات: **Session management**، **Personalization** (إعلانات)، **Tracking** (سلة التسوق).
+- لا تخزّن فيها **بطاقات ائتمان أو كلمات مرور**. تخضع لأنظمة مثل **GDPR**.
+- الخادم يقرأ **فقط** الكوكيز التي وضعها هو. تُرسل للخادم **مع كل طلب**. لها **تاريخ انتهاء** يحذفها بعده المتصفح.
+```php
+setcookie("user", "John", time() + (86400 * 30));   // 86400 = يوم ← 30 يوماً
+echo $_COOKIE["user"];                              // John
+```
+| | Session cookie | Persistent cookie |
+| تاريخ انتهاء | **غير محدد** | محدد |
+| تبقى حتى | نهاية الجلسة | تاريخ الانتهاء |
+@H قراءة قاعدة البيانات (MySQL) 🧠 (S62 إلى S68)
+>> اتصل: `$database = mysqli_connect("localhost", "root", "")` (host, username, password — كلها اختيارية)
+>> اختر القاعدة: `mysqli_select_db($database, "products")`
+>> نفّذ الاستعلام: `$result = mysqli_query($database, "SELECT * FROM Titles")`
+>> اقرأ الصفوف: `while ($row = mysqli_fetch_row($result)) { foreach ($row as $key => $value) ... }`
+>> عدد الصفوف: `mysqli_num_rows($result)` (5 في المثال)، والخطأ: `mysqli_error($database)`، والإغلاق: `mysqli_close($database)`
+- `*` = كل الأعمدة. **Titles** = الجدول، **products** = قاعدة البيانات.
+{{sol اختبر نفسك (6.3)
+- س: أي superglobal فيها كل المتغيرات العامة؟ ← `$GLOBALS`.
+- س: لماذا GET أقل أماناً؟ ← البيانات تظهر في URL.
+- س: ماذا تفعل `die()`؟ ← تطبع رسالة وتنهي السكربت.
+- س: الوسيط الثالث لـ setcookie؟ ← تاريخ الانتهاء.
+- س: cookie بلا تاريخ انتهاء تسمى؟ ← session cookie.
+- س: هل يقرأ موقع A كوكيز موقع B؟ ← لا.
+- س: الدالة التي تُرجع عدد صفوف النتيجة؟ ← `mysqli_num_rows`.
+}}
+REF: lec6-s40=S40 Superglobals, lec6-s47=S47 action, lec6-s49=S49 GET vs POST, lec6-s50=S50 phone, lec6-s55=S55 Cookies, lec6-s60=S60 Session vs persistent, lec6-s64=S64 Connect, lec6-s66=S66 Fetch
+
+@S 7.1|L7 XML — Basics, well-formed vs valid, syntax rules|JG
+@H ما هي XML؟ 🧠 (S3 إلى S10)
+= XML :: Extensible Markup Language — طوّرتها مجموعة عمل XML في **W3C** عام **1996**؛ تتيح إنشاء **توصيف خاص** (بل لغات توصيف جديدة) لأي نوع من البيانات.
+- تصف البيانات بطريقة **يفهمها البشر وتعالجها الحواسيب**، وتعطي البيانات **معنى** (عنوان الشارع يصبح «عنواناً» لا مجرد نص).
+- **عالية القابلية للنقل**: ملف نصي `.xml` يُفتح بأي محرر نصوص، بلا برمجيات خاصة.
+= XML parser (processor) :: برنامج يقرأ المستند، يتحقق من **قواعد الصياغة**، ويجعل بياناته **متاحة للتطبيقات**.
+@H Well-formed مقابل Valid 🧠🧠 (S11 إلى S16)
+- **Well-formed** إذا: **عنصر جذر واحد**، لكل عنصر وسم بداية ونهاية (إلا الفارغ `<e attr='v' />`)، **تداخل صحيح**، و**احترام حالة الأحرف**.
+- **Valid** إذا التزم بـ **DTD أو schema**.
+| | Well-formed | Valid |
+| الشرط | صياغة XML صحيحة | مطابقة DTD أو schema |
+| يحتاج DTD/schema؟ | لا | نعم |
+| العلاقة | قد يكون **غير** صالح | **دائماً** well-formed |
+| من يتحقق | أي محلّل (حتى non-validating) | **validating** parser |
+- مثال: حذف `lastName` المطلوب في DTD ← **invalid** لكنه ما زال **well-formed**.
+- المحلّلات توفّر الوصول للبيانات **فقط** في المستندات جيدة التكوين.
+@H البنية: Prolog + Body (S17 إلى S21)
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<?xml-stylesheet type="text/css" href="/style/design"?>
+<!-- This is a comment -->
+<customer>
+  <name>Ahmad</name>
+</customer>
+```
+- **Prolog** = كل ما قبل العنصر الجذر (هنا الأسطر الثلاثة الأولى): تصريح XML ثم تعليمات المعالجة والتعليقات.
+- **Body** = **عنصر جذر واحد بالضبط** يحيط بكل العناصر.
+XX ⚠️ أي حرف — حتى **مسافة** — قبل `<?xml ...?>` = خطأ. والتعليقات **لا** تأتي قبل التصريح.
+! الشريحة 20 تقول إن المعيار الحالي هو XML 2.0 — في الواقع الإصدارات هي 1.0 و 1.1؛ في الاختبار اكتب ما في الشريحة إن سُئلت عنه.
+@H قواعد الأسماء والخصائص 🧠 (S22 إلى S28)
+- **تخترع** أسماءك بنفسك. الاسم: أي طول؛ حروف وأرقام و `_` و `-` و `.`؛ يبدأ **بحرف أو `_`**؛ **لا** يبدأ بـ xml (بأي حالة)؛ **لا مسافات**.
+| الاسم | الحكم |
+| `_firstName9` / `First_name` / `First-Name` / `First.Name` | ✓ |
+| `First Name` | ✗ مسافة |
+| `9firstName` | ✗ يبدأ برقم |
+| `xmlData` | ✗ يبدأ بـ xml |
+- **أب/ابن**: العنصر الحاوي = parent، والمتداخل = child.
+- الخصائص أزواج اسم/قيمة في وسم البداية، **أي عدد** منها، بنفس قواعد الأسماء: `<contact type="sender">`.
+XX ⚠️ قيمة الخاصية **بلا تنصيص** = خطأ صياغي (بعكس HTML5). و `<Name>Sara</name>` خطأ (حالة الأحرف).
+- التعليقات `<!-- ... -->` في أي مكان (إلا قبل التصريح)، والأسطر الفارغة يتجاهلها المحلّل.
+{{sol اختبر نفسك (7.1)
+- س: متى ومن طوّر XML؟ ← W3C، 1996.
+- س: شروط well-formed الأربعة؟ ← جذر واحد، وسوم بداية ونهاية، تداخل صحيح، حالة أحرف صحيحة.
+- س: هل كل well-formed صالح؟ ← لا. وهل كل صالح well-formed؟ ← نعم.
+- س: ما الـ prolog؟ ← كل ما قبل العنصر الجذر.
+- س: `<book id=5>` في XML؟ ← خطأ صياغي (القيمة بلا تنصيص).
+- س: هل `9firstName` اسم صحيح؟ ← لا، يبدأ برقم.
+}}
+REF: lec7-s3=S3 Overview, lec7-s10=S10 Parser, lec7-s11=S11 Well-formed, lec7-s13=S13 Valid, lec7-s16=S16 Comparison, lec7-s19=S19 Prolog, lec7-s23=S23 Names, lec7-s26=S26 Attributes, lec7-s28=S28 Notes
+
+@S 7.2|L7 XML — Namespaces & DTD|JG
+@H Namespaces 🧠 (S29 إلى S33)
+- المشكلة: **تضارب الأسماء** (naming collisions) — `<table>` لجدول HTML و `<table>` لطاولة أثاث.
+>> **بادئة** (namespace prefix) ثم `:` قبل الاسم: `<h:table>` و `<f:table>`.
+>> عرّف البادئة بالخاصية المحجوزة **xmlns**: `<element xmlns:name="URI">`.
+```xml
+<h:table xmlns:h="http://www.abc.com/TR/html4/"> ... </h:table>
+<f:table xmlns:f="http://www.xyz.com/furniture"> ... </f:table>
+```
+= URI :: Uniform Resource Identifier — سلسلة أحرف تعرّف مورداً؛ و **URL** أشهر أنواعه.
+XX ⚠️ المحلّل **لا يزور** الـ URI — هو مجرد **نص فريد**؛ حتى `xmlns:image="hgjfkdlsa4556"` صحيح.
+@H DTD 🧠 (S34 إلى S46)
+= DTD :: Document Type Definition — يصف **بنية** XML ليتحقق المحلّل من **صلاحيته**؛ و**ليس مستند XML**.
+```dtd
+<!ELEMENT letter ( contact+, salutation, paragraph+, closing, signature )>
+<!ATTLIST contact type CDATA #IMPLIED>
+<!ELEMENT name ( #PCDATA )>
+<!ELEMENT flag EMPTY>
+<!ATTLIST flag gender (M | F) "M">
+```
+| المؤشر | المعنى |
+| `+` | مرة **أو أكثر** (إلزامي) |
+| `*` | **صفر** أو أكثر (اختياري) |
+| `?` | صفر أو **مرة** (اختياري) |
+| بلا مؤشر | **مرة واحدة بالضبط** |
+- الفاصلة في القائمة = **بهذا الترتيب**.
+| الكلمة | المعنى |
+| `#IMPLIED` | الخاصية **اختيارية**؛ غيابها لا يُبطل المستند |
+| `#REQUIRED` | **يجب** أن توجد |
+| `#FIXED "v"` | إن وُجدت فيجب أن تساوي v؛ وإن غابت يستخدم المحلّل v |
+| `CDATA` | خاصية نصها **لا يُحلَّل** — يُمرَّر كما هو |
+| `#PCDATA` | محتوى عنصر **يُحلَّل** — لا يحوي `<` أو `&` مباشرة |
+| `EMPTY` | عنصر **فارغ** — بياناته في الخصائص |
+| `(M \| F) "M"` | قيم **معدودة** (`\|` = أو)، والافتراضية M |
+- مثال `#FIXED "01757"`: `zip="01757"` صالح، بلا zip صالح، `zip="01111"` **غير** صالح.
+| الحرف في #PCDATA | اكتبه |
+| `<` | `&lt;` |
+| `>` | `&gt;` |
+| `&` | `&amp;` |
+XX ⚠️ DTD **لا يصف أنواع البيانات**: `<quantity>hello</quantity>` يعتبره **صالحاً**!
+{{sol اختبر نفسك (7.2)
+- س: لماذا نحتاج namespaces؟ ← لتجنّب تضارب أسماء العناصر.
+- س: هل يزور المحلّل عنوان xmlns؟ ← لا، مجرد نص فريد.
+- س: `paragraph+` يعني؟ ← مرة أو أكثر.
+- س: `?` في DTD؟ ← صفر أو مرة واحدة.
+- س: خاصية #IMPLIED غائبة — هل المستند صالح؟ ← نعم.
+- س: كيف تكتب & داخل #PCDATA؟ ← `&amp;`.
+- س: هل DTD مستند XML؟ ← لا.
+}}
+REF: lec7-s29=S29 Collisions, lec7-s31=S31 xmlns, lec7-s33=S33 URI strings, lec7-s34=S34 DTD, lec7-s38=S38 Indicators, lec7-s41=S41 FIXED, lec7-s42=S42 Valid or not, lec7-s44=S44 PCDATA, lec7-s46=S46 EMPTY
+
+@S 7.3|L7 XML — Schema, MathML, XSL|JG
+@H XML Schema 🧠 (S47 إلى S53)
+- عيوب DTD: **لا أنواع بيانات** + **ليس XML** (صياغة ثانية ومحلّلات أخرى) ← فجاءت **Schemas**.
+| | DTD | XML Schema |
+| مستند XML؟ | لا | **نعم** |
+| أنواع البيانات؟ | لا (5 و hello صالحان) | **نعم** |
+| يستخدمه | validating parsers | validating parsers |
+- المطابق للمخطط **schema valid**، وغيره **schema invalid**.
+```xml
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+<xs:element name="note">
+  <xs:complexType>
+    <xs:sequence>
+      <xs:element name="to" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:element>
+</xs:schema>
+```
+| النوع | مثال |
+| `string` / `boolean` | "hello" / true |
+| `decimal` | 5، -45.78 |
+| `float` / `double` | 0، -109.375، NaN |
+| `long` / `int` / `short` | صحيحة؛ short من -32768 إلى 32767 |
+| `date` | 2005-05-10 (yyyy-mm-dd) |
+| `time` | 16:30:25-05:00 (hh:mm:ss) |
+@H MathML 🧠 (S54 إلى S60)
+= MathML :: لغة XML من W3C لوصف التعابير الرياضية **للعرض**. الجذر `<math>` بفضاء الاسم `http://www.w3.org/1998/Math/MathML`.
+| العنصر | يمثّل |
+| `mn` | رقم |
+| `mo` | عامل (+، −، =) |
+| `mi` | معرّف/متغير مثل x |
+| `msup` / `msub` | أس (base ثم exponent) / منخفض |
+| `msubsup` | منخفض **و** مرفوع معاً (حدود التكامل) |
+| `mfrac` | كسر (بسط ثم مقام) |
+| `mrow` | يجمع أكثر من عنصر في بسط أو مقام |
+| `msqrt` | جذر تربيعي |
+| `&InvisibleTimes;` / `&int;` | ضرب غير ظاهر / رمز التكامل |
+```xml
+<mn>3</mn><mo>&InvisibleTimes;</mo><msup><mi>x</mi><mn>2</mn></msup>   <!-- 3x² -->
+```
+@H عرض XML (S61)
+- XML **بيانات فقط**؛ التطبيق يقرر طريقة العرض.
+= XSL :: Extensible Stylesheet Language — تعليمات **العرض** لمنصات مختلفة.
+= XSLT :: XSL Transformations — **تحويل** XML إلى مستندات أخرى. ومعها أيضاً **XPath**.
+{{sol اختبر نفسك (7.3)
+- س: ميزتا Schema على DTD؟ ← أنواع بيانات، وهو مستند XML.
+- س: هل `<quantity>hello</quantity>` صالح مع schema نوعه integer؟ ← لا (schema invalid).
+- س: عنصر MathML للأس؟ ← `msup`.
+- س: لكسر بسطه أكثر من عنصر؟ ← ضع البسط في `mrow` داخل `mfrac`.
+- س: `mi` مقابل `mn`؟ ← mi متغير/معرّف، mn رقم.
+- س: أي تقنية تحوّل XML لمستند آخر؟ ← XSLT.
+}}
+REF: lec7-s47=S47 Schemas, lec7-s49=S49 Schema valid, lec7-s51=S51 XSD example, lec7-s52=S52 Types, lec7-s54=S54 MathML, lec7-s57=S57 mn mo, lec7-s59=S59 mfrac, lec7-s61=S61 XSL
+
+@S 99|Last-minute checklist — the 40 traps|CM
+@H قبل الاختبار بعشر دقائق ⚡
+| # | الفخ | الصحيح |
+| 1 | HTML لغة برمجة؟ | لا — لغة **توصيف** |
+| 2 | `<br>` يحتاج إغلاق؟ | لا — عنصر فارغ |
+| 3 | قيمة الخاصية بلا تنصيص | مسموح في HTML5، **خطأ** في XML |
+| 4 | أولوية CSS | Inline ثم Internal/External (الأخير يفوز) |
+| 5 | ترتيب حالات الروابط | link ثم visited ثم hover ثم active |
+| 6 | em | نسبة لخط **العنصر نفسه** |
+| 7 | `typeof` لمصفوفة | "object" |
+| 8 | `typeof` يُرجع | أحرفاً **صغيرة** ("number") |
+| 9 | var مقابل let | let نطاق **كتلة** |
+| 10 | onsubmit | `return validateForm()` + `return false` |
+| 11 | DOM لغة؟ | لا — **واجهة API** |
+| 12 | anchors مقابل links | name مقابل href |
+| 13 | NodeList | index فقط |
+| 14 | جذر DOM | window |
+| 15 | To مقابل By | مطلق مقابل نسبي |
+| 16 | تعديل const | TypeError |
+| 17 | A01:2025 | Broken Access Control |
+| 18 | CSRF | لا يسرق بيانات — يغيّر حالة |
+| 19 | Stored XSS | يصيب **كل** المستخدمين |
+| 20 | DOM XSS | **لا** خادم |
+| 21 | بديل innerHTML | textContent |
+| 22 | الوقاية من SQLi | Prepared statements |
+| 23 | دمج PHP | النقطة `.` |
+| 24 | `$a` و `$A` | مختلفان |
+| 25 | settype مقابل cast | دائم مقابل مؤقت |
+| 26 | `===` | قيمة **ونوع** |
+| 27 | strcmp | -1 / 0 / 1 |
+| 28 | preg_match | 1 أو 0 |
+| 29 | `^` داخل [] | نفي |
+| 30 | GET | في URL — أقل أماناً |
+| 31 | cookie بلا انتهاء | session cookie |
+| 32 | `die()` | تطبع وتنهي |
+| 33 | valid ⇒ ؟ | well-formed دائماً |
+| 34 | مسافة قبل `<?xml` | خطأ |
+| 35 | اسم يبدأ برقم أو xml | ممنوع |
+| 36 | URI في xmlns | نص فقط، لا يُزار |
+| 37 | `+ * ?` في DTD | 1+ / 0+ / 0-1 |
+| 38 | #IMPLIED غائبة | ما زال صالحاً |
+| 39 | DTD والأنواع | لا يدعمها (Schema يدعم) |
+| 40 | msup / mfrac | أس / كسر |

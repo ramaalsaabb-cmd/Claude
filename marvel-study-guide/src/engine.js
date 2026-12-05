@@ -280,7 +280,7 @@ const duoArt = (st, big) => `<div class="duo ${st.motif}${big ? ' big' : ''}">${
 const unitById = id => { for (const c of CHS) for (const u of c.units) if (u.id === id) return u; return null; };
 function refLabel(id) {
   const u = unitById(id); if (!u) return id;
-  const ch = u.ch; return `${ch.short} — ${u.type === 'q' ? 'Q' : 'Slide '}${u.n}`;
+  const ch = u.ch; return `${ch.short} — ${u.type === 'q' ? 'Q' : ch.kind === 'express' ? 'Card ' : 'Slide '}${u.n}`;
 }
 const countable = ch => ch.units.filter(u => u.type !== 'intro');
 const prog = ch => { const us = countable(ch); return us.length ? Math.round(100 * us.filter(u => S.done[u.id]).length / us.length) : 0; };
@@ -322,15 +322,16 @@ function quizHTML(list) {
 
 /* ================= views ================= */
 const LECS = CHS.filter(c => c.kind === 'lecture'), LABS = CHS.filter(c => c.kind === 'lab');
-const card = ch => `<a class="card" href="#${ch.id}" style="--c1:${ch.c1};--c2:${ch.c2}"><span class="lab">${esc(ch.badge)}</span><div class="top">${ST(ch) ? duoArt(ST(ch)) : heroSVG(ch.hero)}</div><div class="cb">${ST(ch) ? `<div class="ctitle">${esc(ST(ch).title)}</div><div class="cduo">${esc(ST(ch).duo)}</div>` : ''}<h3>${esc(ch.ar)}</h3><p>${esc(ch.en)}</p><div class="meter"><i style="width:${prog(ch)}%"></i></div><small>${prog(ch)}% — ${countable(ch).length} ${ch.kind === 'lab' ? 'سؤال/قسم' : 'شريحة'}</small></div></a>`;
+const card = ch => `<a class="card" href="#${ch.id}" style="--c1:${ch.c1};--c2:${ch.c2}"><span class="lab">${esc(ch.badge)}</span><div class="top">${ST(ch) ? duoArt(ST(ch)) : heroSVG(ch.hero)}</div><div class="cb">${ST(ch) ? `<div class="ctitle">${esc(ST(ch).title)}</div><div class="cduo">${esc(ST(ch).duo)}</div>` : ''}<h3>${esc(ch.ar)}</h3><p>${esc(ch.en)}</p><div class="meter"><i style="width:${prog(ch)}%"></i></div><small>${prog(ch)}% — ${countable(ch).length} ${ch.kind === 'lab' ? 'سؤال/قسم' : ch.kind === 'express' ? 'بطاقة مراجعة' : 'شريحة'}</small></div></a>`;
 
 function home() {
   const all = CHS.filter(c => c.kind === 'lecture' || c.kind === 'lab').flatMap(countable);
   const done = all.filter(u => S.done[u.id]).length;
   return `<section class="cover"><div class="in"><div class="tbox"><span class="issue">IT 481 T • ISSUE #1</span><h1>WEB SYSTEMS &amp; TECHNOLOGIES</h1><div class="art">أكاديمية الأبطال لتقنيات الويب — مدرسة إكزافيير × برج المنتقمين</div>
 <div class="blurb">دليل دراسة كامل لكل محاضرات ومعامل المقرر: ${LECS.length} محاضرات (${LECS.flatMap(countable).length} شريحة) و${LABS.length} معامل بحلولها الرسمية. كل شريحة مترجمة إلى العربية مع إبقاء المصطلحات والأكواد بالإنجليزية، ومرجع لكل شريحة ورقم سؤال من الملف الأصلي. أنجزت <b>${done}</b> من <b>${all.length}</b> وحدة.</div>
-<div class="toolbar" style="margin-top:14px">${bmLink('fbtn red')}<a class="fbtn" href="#lec1">ابدأ من المحاضرة 1</a><a class="fbtn red" href="#battle">المعركة النهائية</a><a class="fbtn alt" href="#cards">البطاقات</a></div></div>
+<div class="toolbar" style="margin-top:14px">${bmLink('fbtn red')}<a class="fbtn" href="#lec1">ابدأ من المحاضرة 1</a><a class="fbtn gold" href="#express">⚡ مراجعة سريعة بدون شرائح</a><a class="fbtn red" href="#battle">المعركة النهائية</a><a class="fbtn alt" href="#cards">البطاقات</a></div></div>
 <div class="heroes">${['BC', 'SM', 'GM', 'RG', 'BW', 'WS', 'SW'].map(k => heroSVG(k)).join('')}</div></div></section>
+${CHS.filter(c => c.kind === 'express').map(c => `<a class="xpress" href="#${c.id}"><div class="xi">${heroSVG(c.hero)}</div><div class="xb"><span class="issue">${esc(c.badge)}</span><b>ما عندك وقت للنظري؟</b><p>${esc(c.ar)} — كل المحاضرات السبع مكثّفة في ${countable(c).length} بطاقة: التعريفات، الجداول، الأكواد، الفخاخ، واختبار ذاتي. لا حاجة لفتح الشرائح.</p><div class="meter"><i style="width:${prog(c)}%"></i></div><small>${prog(c)}% أنجزت</small></div></a>`).join('')}
 <h2 class="sec-title">المحاضرات <span class="en">XAVIER'S SCHOOL &amp; AVENGERS ACADEMY</span></h2><div class="grid">${LECS.map(card).join('')}</div>
 <h2 class="sec-title">المعامل <span class="en">STARK LABS &amp; DANGER ROOM</span></h2><div class="grid">${LABS.map(card).join('')}</div>
 <h2 class="sec-title">الربط والمراجعة <span class="en">AVENGERS TOWER</span></h2><div class="grid">${CHS.filter(c => c.kind === 'links' || c.kind === 'battle').map(card).join('')}<a class="card" href="#cards" style="--c1:#4b1d6e;--c2:#6c3a99"><span class="lab">FLASHCARDS</span><div class="top">${heroSVG('DP')}</div><div class="cb"><h3>البطاقات التفاعلية</h3><p>${FC.length} cards</p><div class="meter"><i style="width:${FC.length ? Math.round(100 * FC.filter(f => S.known[f.id]).length / FC.length) : 0}%"></i></div><small>ما تعرفه منها</small></div></a></div>
@@ -358,10 +359,10 @@ function navFoot(ch) {
 }
 function unitHTML(u) {
   const ch = u.ch;
-  const num = u.type === 'q' ? `Q ${u.n}` : u.type === 'slide' ? `SLIDE ${u.n}` : 'BRIEFING';
-  const src = u.src || (u.type === 'slide' ? `${ch.file} • Slide ${u.n}` : u.type === 'q' ? `${ch.file}` : '');
+  const num = u.type === 'q' ? `Q ${u.n}` : ch.kind === 'express' && u.type === 'slide' ? (u.n === '99' ? 'FINAL' : `CARD ${u.n}`) : u.type === 'slide' ? `SLIDE ${u.n}` : 'BRIEFING';
+  const src = u.src || (ch.kind === 'express' ? '' : u.type === 'slide' ? `${ch.file} • Slide ${u.n}` : u.type === 'q' ? `${ch.file}` : '');
   const d = !!S.done[u.id], b = !!(S.bm && S.bm.id === u.id);
-  return `<section class="panel unit slide-${u.type}${d ? ' studied' : ''}${b ? ' bmk' : ''}" id="${u.id}"><div class="ph"><span class="num">${esc(num)}</span>${u.hero ? `<span style="width:44px;height:44px;border:3px solid #141414;border-radius:50%;background:#fff;overflow:hidden;display:inline-block">${heroSVG(u.hero)}</span>` : ''}<h2>${fmt(u.title || ch.en)}</h2>${src ? `<span class="src">${esc(src)}</span>` : ''}${u.type !== 'intro' && (ch.kind === 'lecture' || ch.kind === 'lab') ? `<button class="bm-btn${b ? ' on' : ''}" data-bm="${u.id}" type="button" title="وصلت هنا" aria-label="ضع علامة: وصلت هنا">${b ? '📌 وصلت هنا' : '📌'}</button>` : ''}${u.type !== 'intro' ? `<button class="done-btn${d ? ' on' : ''}" data-id="${u.id}" type="button">${d ? '✓ تمت الدراسة' : 'تحديد كمدروس'}</button>` : ''}</div><div class="pb">${ST(ch) && ST(ch).beats && ST(ch).beats[u.n] ? panelHTML(ST(ch).beats[u.n], 'beat') : ''}${blocksHTML(u.blocks)}</div></section>`;
+  return `<section class="panel unit slide-${u.type}${d ? ' studied' : ''}${b ? ' bmk' : ''}" id="${u.id}"><div class="ph"><span class="num">${esc(num)}</span>${u.hero ? `<span style="width:44px;height:44px;border:3px solid #141414;border-radius:50%;background:#fff;overflow:hidden;display:inline-block">${heroSVG(u.hero)}</span>` : ''}<h2>${fmt(u.title || ch.en)}</h2>${src ? `<span class="src">${esc(src)}</span>` : ''}${u.type !== 'intro' && (ch.kind === 'lecture' || ch.kind === 'lab' || ch.kind === 'express') ? `<button class="bm-btn${b ? ' on' : ''}" data-bm="${u.id}" type="button" title="وصلت هنا" aria-label="ضع علامة: وصلت هنا">${b ? '📌 وصلت هنا' : '📌'}</button>` : ''}${u.type !== 'intro' ? `<button class="done-btn${d ? ' on' : ''}" data-id="${u.id}" type="button">${d ? '✓ تمت الدراسة' : 'تحديد كمدروس'}</button>` : ''}</div><div class="pb">${ST(ch) && ST(ch).beats && ST(ch).beats[u.n] ? panelHTML(ST(ch).beats[u.n], 'beat') : ''}${blocksHTML(u.blocks)}</div></section>`;
 }
 
 function battleView(ch) {
@@ -411,9 +412,9 @@ function fcDraw() {
 
 /* ================= TOC & router ================= */
 function tocHTML(cur, curCh) {
-  const link = (c) => `<a href="#${c.id}" class="${curCh === c ? 'on' : ''}"><span>${esc(c.ar)}</span><span class="pc">${c.kind === 'lecture' || c.kind === 'lab' ? prog(c) + '%' : ''}</span></a>${curCh === c ? `<div class="sub">${c.units.filter(u => u.type !== 'intro').map(u => `<a href="#${u.id}" class="${S.done[u.id] ? 'done' : ''}"><span>${u.type === 'q' ? 'Q' : ''}${esc(u.n)}. <span class="en">${esc(plain(u.title).slice(0, 34))}</span></span></a>`).join('')}</div>` : ''}`;
+  const link = (c) => `<a href="#${c.id}" class="${curCh === c ? 'on' : ''}"><span>${esc(c.ar)}</span><span class="pc">${c.kind === 'lecture' || c.kind === 'lab' || c.kind === 'express' ? prog(c) + '%' : ''}</span></a>${curCh === c ? `<div class="sub">${c.units.filter(u => u.type !== 'intro').map(u => `<a href="#${u.id}" class="${S.done[u.id] ? 'done' : ''}"><span>${u.type === 'q' ? 'Q' : ''}${esc(u.n)}. <span class="en">${esc(plain(u.title).slice(0, 34))}</span></span></a>`).join('')}</div>` : ''}`;
   return `<a href="#home" class="${cur === 'home' ? 'on' : ''}"><span>الغلاف والفهرس</span></a>
-<h3>المحاضرات</h3>${LECS.map(link).join('')}<h3>المعامل</h3>${LABS.map(link).join('')}
+<h3>مراجعة سريعة</h3>${CHS.filter(c => c.kind === 'express').map(link).join('')}<h3>المحاضرات</h3>${LECS.map(link).join('')}<h3>المعامل</h3>${LABS.map(link).join('')}
 <h3>الربط والمراجعة</h3>${CHS.filter(c => c.kind === 'links' || c.kind === 'battle').map(link).join('')}<a href="#cards" class="${cur === 'cards' ? 'on' : ''}"><span>البطاقات التفاعلية</span></a>`;
 }
 function updateMast() {
