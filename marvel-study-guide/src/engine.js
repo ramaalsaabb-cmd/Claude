@@ -822,6 +822,10 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && document.body.classList.contains('nb-full')) closeNotebook();
 });
 
+/* optional night mode, remembered on this device */
+function paintTheme() { const n = document.documentElement.dataset.theme === 'night'; const b = $('#thm'); if (b) { b.textContent = n ? '☀️' : '🌙'; b.title = n ? 'الوضع النهاري' : 'الوضع الليلي'; b.setAttribute('aria-label', b.title); b.setAttribute('aria-pressed', n); } }
+$('#thm').addEventListener('click', () => { const n = document.documentElement.dataset.theme !== 'night'; if (n) document.documentElement.dataset.theme = 'night'; else delete document.documentElement.dataset.theme; try { localStorage.setItem('it481-theme', n ? 'night' : 'day'); } catch (e) {} paintTheme(); });
+paintTheme();
 window.addEventListener('hashchange', route);
 window.addEventListener('hashchange', nbFollow);
 route();

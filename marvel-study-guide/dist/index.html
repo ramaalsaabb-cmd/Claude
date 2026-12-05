@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Lalezar&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("it481-theme")==="night")document.documentElement.dataset.theme="night"}catch(e){}</script>
 <style>
 /* VOICE everyday study, loud like a comic but every panel stays readable
    IDEA a Marvel comic issue: covers per chapter, panels per slide, Stark terminals for code, Danger Room for labs
@@ -461,6 +462,53 @@ body[data-motif=phoenix]{background-image:radial-gradient(circle at 85% 10%,rgba
 .xpress small{color:#ffe28a}
 @media (max-width:560px){.xpress{flex-direction:column;text-align:center}.xpress .xi{flex-basis:auto;width:84px;height:84px}}
 
+/* ===== night mode (optional; toggled from the mast, remembered on this device) ===== */
+.themebtn{font-size:20px;padding:6px 10px 4px}
+html[data-theme=night]{color-scheme:dark;--paper:#1e2335;--paper2:#151a29;--muted:#a9b1c7;--purple:#7b4bb0;--nt:#ebe5d6;--ns:#1b2133;--ns2:#232a40;--nh:#2f3858}
+html[data-theme=night] body{color:var(--nt);background-image:radial-gradient(rgba(255,255,255,.05) 1.1px,transparent 1.5px)}
+html[data-theme=night] body[data-motif]:not([data-motif=""]){background-blend-mode:screen}
+/* surfaces that were white paper */
+html[data-theme=night] :is(.nav a,.tbtn,.srch input,.done-btn,.bm-btn,.chip,.tw,.def,.dg,.card,.legend .it,.qz,.fbtn.alt,.toolbar select,.fc,.sres,.pageinfo,.nbbar button,.castrow,details>summary,.bub){background:var(--ns);color:var(--nt)}
+html[data-theme=night] :is(.toc a,.card,.castrow,.chip){color:var(--nt)}
+html[data-theme=night] .toc a.on{background:var(--gold);color:#141414}
+html[data-theme=night] :is(.toc a:hover,.opt:hover,.sres a:hover){background:var(--nh)}
+html[data-theme=night] .toc h3{color:#c9a7ff}
+html[data-theme=night] details>.inner{background:var(--paper2)}
+html[data-theme=night] tr:nth-child(even) td{background:var(--ns2)}
+html[data-theme=night] th,html[data-theme=night] td{border-color:#3a4260}
+html[data-theme=night] th{background:#0b0e17}
+html[data-theme=night] code.ic{background:#2b2a1c;border-color:#7d6c2c;color:#ffe28a}
+html[data-theme=night] .bub::after{border-inline-end-color:var(--ns)}
+html[data-theme=night] .say.think .bub{background:#241d38}
+html[data-theme=night] .flag{background:#3a3220;color:var(--nt);background-image:linear-gradient(transparent 31px,rgba(255,255,255,.06) 32px)}
+html[data-theme=night] .mist{background:#33291a}
+html[data-theme=night] .orig{background:#1a2440;border-color:#6d86c9}
+html[data-theme=night] .ask{background:#16263f}
+html[data-theme=night] .tree .n{background:#2c3349;color:var(--nt)}
+html[data-theme=night] .flow .st{background:#1a2742}
+html[data-theme=night] .lay div{background:#262d42}
+html[data-theme=night] .meter{background:#2d3449}
+html[data-theme=night] .opt{background:var(--ns2);color:var(--nt)}
+html[data-theme=night] .opt.ok{background:#1e5233}
+html[data-theme=night] .opt.no{background:#5a1f2a}
+html[data-theme=night] .fb{background:#15301f}
+html[data-theme=night] .fb.bad{background:#3a1820}
+html[data-theme=night] .fc.back .fbody{background:#2a2617}
+html[data-theme=night] .fc .ff{border-color:#4a5270}
+html[data-theme=night] .card .cduo{color:#a9b1c7}
+html[data-theme=night] .card .ctitle{filter:brightness(1.5)}
+html[data-theme=night] .sec-title .en{color:#ff5a72}
+html[data-theme=night] .pb a:not(.chip):not(.fbtn){color:#8cc4ff}
+html[data-theme=night] .pb :is(h3,.h3){color:#cfa8ff}
+html[data-theme=night] :is(.nav a,.card,.castrow,.chip,.toc a,.sres a,.fbtn,.xpress){text-decoration:none}
+html[data-theme=night] .fbtn.alt{color:var(--nt)}
+/* comic art stays bright: unit headers, covers and the story strips keep dark ink */
+html[data-theme=night] :is(.ph,.cover,.mist .av,.strip .cpanel .bubble,.nbfab,.fbtn.gold){color:#141414}
+html[data-theme=night] .ph .num{color:#fff}
+html[data-theme=night] .slide-q .ph h2,html[data-theme=night] .slide-q .ph .src{color:#141414;background:#fffdf6}
+html[data-theme=night] .cover a{color:inherit}
+html[data-theme=night] .nbbar button{border-color:#4a5270}
+
 </style>
 </head>
 <body>
@@ -478,6 +526,7 @@ body[data-motif=phoenix]{background-image:radial-gradient(circle at 85% 10%,rgba
   </nav>
   <div class="srch"><input id="q" type="search" placeholder="ابحث في كل المواد… مثل innerHTML أو DTD" aria-label="بحث في المواد"></div>
   <div class="pbar" title="تقدّم الدراسة"><i id="pbi"></i></div><span class="ptxt" id="ptx"></span>
+  <button id="thm" class="tbtn themebtn" type="button" aria-label="الوضع الليلي" title="الوضع الليلي">🌙</button>
 </header>
 <div id="sres" class="sres" role="listbox"></div>
 <div class="wrap">
@@ -1936,6 +1985,10 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && document.body.classList.contains('nb-full')) closeNotebook();
 });
 
+/* optional night mode, remembered on this device */
+function paintTheme() { const n = document.documentElement.dataset.theme === 'night'; const b = $('#thm'); if (b) { b.textContent = n ? '☀️' : '🌙'; b.title = n ? 'الوضع النهاري' : 'الوضع الليلي'; b.setAttribute('aria-label', b.title); b.setAttribute('aria-pressed', n); } }
+$('#thm').addEventListener('click', () => { const n = document.documentElement.dataset.theme !== 'night'; if (n) document.documentElement.dataset.theme = 'night'; else delete document.documentElement.dataset.theme; try { localStorage.setItem('it481-theme', n ? 'night' : 'day'); } catch (e) {} paintTheme(); });
+paintTheme();
 window.addEventListener('hashchange', route);
 window.addEventListener('hashchange', nbFollow);
 route();
