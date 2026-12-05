@@ -275,3 +275,37 @@ body.reading{font-size:19px}
  body.pagemode .unit{display:block}
  .fb{display:block}
 }
+
+/* ===== bookmark ===== */
+.bm-btn{font:15px/1 "Lalezar","Cairo",sans-serif;border:3px solid var(--ink);background:#fff;color:var(--ink);min-height:40px;min-width:44px;padding:6px 9px 4px;box-shadow:2px 2px 0 var(--ink);cursor:pointer;margin-inline-start:auto}
+.bm-btn + .done-btn{margin-inline-start:6px}
+.bm-btn.on{background:var(--gold)}
+.panel.bmk{outline:6px solid var(--gold);outline-offset:3px;position:relative}
+.panel.bmk::before{content:"📌 وصلت هنا";position:absolute;top:-18px;inset-inline-end:18px;z-index:3;background:var(--gold);border:3px solid var(--ink);font:16px/1 "Lalezar",sans-serif;padding:6px 10px 4px;box-shadow:3px 3px 0 var(--ink)}
+.mbm:empty{display:none}
+.mbm .tbtn{background:var(--gold);font-size:15px;white-space:nowrap}
+.sync{font:12.5px/1.2 "Cairo",sans-serif;color:#fff;background:rgba(0,0,0,.28);padding:4px 8px;border-radius:12px;white-space:nowrap}
+.sync:empty{display:none}
+.sync.bad{background:#ffd400;color:#141414}
+/* ===== pen notebook ===== */
+body.nbopen{overflow:hidden}
+.nb{position:fixed;inset:0;z-index:200;background:#cfc6b2;display:flex;flex-direction:column}
+.nb[hidden]{display:none}
+.nbbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;background:var(--navy);color:#fff;border-bottom:4px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.nbt{font:20px/1 "Lalezar",sans-serif;color:var(--gold);margin-inline-end:4px}
+.nbbar .grp{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);padding:4px;border-radius:6px}
+.nbbar button{font:15px/1 "Cairo",sans-serif;font-weight:700;min-width:44px;min-height:44px;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:4px 8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.nbbar button.on{background:var(--gold);box-shadow:inset 0 0 0 2px var(--ink)}
+.nbbar .sw{min-width:36px;width:36px;height:36px;min-height:36px;border-radius:50%;background:var(--c);border:3px solid #fff}
+.nbbar .sw.on{box-shadow:0 0 0 3px var(--gold);background:var(--c)}
+.nbbar #nbsize i{display:block;border-radius:50%;background:var(--ink)}
+.nbbar #nbpi{font:15px "JetBrains Mono",monospace;min-width:52px;text-align:center}
+.nbbar .po{font:14px "Cairo",sans-serif;gap:6px;padding:4px 8px;min-height:44px}
+.nbbar .po input{width:22px;height:22px}
+.nbbar .x{background:var(--red)!important;color:#fff!important}
+.nbscroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px;display:flex;justify-content:center;align-items:flex-start}
+#nbcv{display:block;flex:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);
+ background-color:#fffdf6;background-image:linear-gradient(to bottom,transparent calc(100% - 1px),#9cc3e6 calc(100% - 1px)),linear-gradient(to right,transparent 72px,#e7a0a0 72px,#e7a0a0 74px,transparent 74px);background-repeat:repeat-y,no-repeat;cursor:crosshair}
+@media print{.nb,.bm-btn,.mbm,.sync,#nbk{display:none!important}.panel.bmk{outline:none}.panel.bmk::before{display:none}}
+.panel.unit{scroll-margin-top:120px}
+@media (max-width:1000px){.panel.unit{scroll-margin-top:175px}}

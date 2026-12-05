@@ -286,6 +286,40 @@ body.reading{font-size:19px}
  .fb{display:block}
 }
 
+/* ===== bookmark ===== */
+.bm-btn{font:15px/1 "Lalezar","Cairo",sans-serif;border:3px solid var(--ink);background:#fff;color:var(--ink);min-height:40px;min-width:44px;padding:6px 9px 4px;box-shadow:2px 2px 0 var(--ink);cursor:pointer;margin-inline-start:auto}
+.bm-btn + .done-btn{margin-inline-start:6px}
+.bm-btn.on{background:var(--gold)}
+.panel.bmk{outline:6px solid var(--gold);outline-offset:3px;position:relative}
+.panel.bmk::before{content:"📌 وصلت هنا";position:absolute;top:-18px;inset-inline-end:18px;z-index:3;background:var(--gold);border:3px solid var(--ink);font:16px/1 "Lalezar",sans-serif;padding:6px 10px 4px;box-shadow:3px 3px 0 var(--ink)}
+.mbm:empty{display:none}
+.mbm .tbtn{background:var(--gold);font-size:15px;white-space:nowrap}
+.sync{font:12.5px/1.2 "Cairo",sans-serif;color:#fff;background:rgba(0,0,0,.28);padding:4px 8px;border-radius:12px;white-space:nowrap}
+.sync:empty{display:none}
+.sync.bad{background:#ffd400;color:#141414}
+/* ===== pen notebook ===== */
+body.nbopen{overflow:hidden}
+.nb{position:fixed;inset:0;z-index:200;background:#cfc6b2;display:flex;flex-direction:column}
+.nb[hidden]{display:none}
+.nbbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;background:var(--navy);color:#fff;border-bottom:4px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.nbt{font:20px/1 "Lalezar",sans-serif;color:var(--gold);margin-inline-end:4px}
+.nbbar .grp{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);padding:4px;border-radius:6px}
+.nbbar button{font:15px/1 "Cairo",sans-serif;font-weight:700;min-width:44px;min-height:44px;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:4px 8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.nbbar button.on{background:var(--gold);box-shadow:inset 0 0 0 2px var(--ink)}
+.nbbar .sw{min-width:36px;width:36px;height:36px;min-height:36px;border-radius:50%;background:var(--c);border:3px solid #fff}
+.nbbar .sw.on{box-shadow:0 0 0 3px var(--gold);background:var(--c)}
+.nbbar #nbsize i{display:block;border-radius:50%;background:var(--ink)}
+.nbbar #nbpi{font:15px "JetBrains Mono",monospace;min-width:52px;text-align:center}
+.nbbar .po{font:14px "Cairo",sans-serif;gap:6px;padding:4px 8px;min-height:44px}
+.nbbar .po input{width:22px;height:22px}
+.nbbar .x{background:var(--red)!important;color:#fff!important}
+.nbscroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px;display:flex;justify-content:center;align-items:flex-start}
+#nbcv{display:block;flex:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);
+ background-color:#fffdf6;background-image:linear-gradient(to bottom,transparent calc(100% - 1px),#9cc3e6 calc(100% - 1px)),linear-gradient(to right,transparent 72px,#e7a0a0 72px,#e7a0a0 74px,transparent 74px);background-repeat:repeat-y,no-repeat;cursor:crosshair}
+@media print{.nb,.bm-btn,.mbm,.sync,#nbk{display:none!important}.panel.bmk{outline:none}.panel.bmk::before{display:none}}
+.panel.unit{scroll-margin-top:120px}
+@media (max-width:1000px){.panel.unit{scroll-margin-top:175px}}
+
 </style>
 </head>
 <body>
@@ -532,9 +566,10 @@ const dedent = lines => {
 document.body.insertAdjacentHTML('afterbegin', HERO_DEFS);
 
 /* ================= storage ================= */
-let S = { done: {}, quiz: {}, known: {} };
+let S = { done: {}, quiz: {}, known: {}, bm: null, nb: {}, t: 0 };
 try { const raw = localStorage.getItem('it481-marvel'); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) { }
-const save = () => { try { localStorage.setItem('it481-marvel', JSON.stringify(S)); } catch (e) { } };
+let onSave = null; /* set by the cloud-sync section */
+const save = () => { S.t = Date.now(); try { localStorage.setItem('it481-marvel', JSON.stringify(S)); } catch (e) { } if (onSave) onSave(); };
 
 /* ================= syntax highlight ================= */
 const KW = {
@@ -812,7 +847,7 @@ function home() {
   const done = all.filter(u => S.done[u.id]).length;
   return `<section class="cover"><div class="in"><div class="tbox"><span class="issue">IT 481 T • ISSUE #1</span><h1>WEB SYSTEMS &amp; TECHNOLOGIES</h1><div class="art">أكاديمية الأبطال لتقنيات الويب — مدرسة إكزافيير × برج المنتقمين</div>
 <div class="blurb">دليل دراسة كامل لكل محاضرات ومعامل المقرر: ${LECS.length} محاضرات (${LECS.flatMap(countable).length} شريحة) و${LABS.length} معامل بحلولها الرسمية. كل شريحة مترجمة إلى العربية مع إبقاء المصطلحات والأكواد بالإنجليزية، ومرجع لكل شريحة ورقم سؤال من الملف الأصلي. أنجزت <b>${done}</b> من <b>${all.length}</b> وحدة.</div>
-<div class="toolbar" style="margin-top:14px"><a class="fbtn" href="#lec1">ابدأ من المحاضرة 1</a><a class="fbtn red" href="#battle">المعركة النهائية</a><a class="fbtn alt" href="#cards">البطاقات</a></div></div>
+<div class="toolbar" style="margin-top:14px">${bmLink('fbtn red')}<a class="fbtn" href="#lec1">ابدأ من المحاضرة 1</a><a class="fbtn red" href="#battle">المعركة النهائية</a><a class="fbtn alt" href="#cards">البطاقات</a></div></div>
 <div class="heroes">${['SM', 'X', 'IM', 'WV', 'CA'].map(k => heroSVG(k)).join('')}</div></div></section>
 <h2 class="sec-title">المحاضرات <span class="en">XAVIER'S SCHOOL &amp; AVENGERS ACADEMY</span></h2><div class="grid">${LECS.map(card).join('')}</div>
 <h2 class="sec-title">المعامل <span class="en">STARK LABS &amp; DANGER ROOM</span></h2><div class="grid">${LABS.map(card).join('')}</div>
@@ -825,7 +860,7 @@ function chapterView(ch) {
   const us = ch.units;
   const quiz = QZ.filter(q => q.c === ch.id && (q.t === 'mcq' || q.t === 'tf'));
   return `<section class="cover ch" style="--c1:${ch.c1};--c2:${ch.c2}"><div class="in"><div class="tbox"><span class="issue">${esc(ch.badge)}</span><h1>${esc(ch.en)}</h1><div class="art">${esc(ch.ar)}</div><div class="blurb">${fmt(ch.tag)}<br><small class="en" style="font-family:JetBrains Mono">${esc(ch.file)}</small></div></div><div class="bighero">${heroSVG(ch.hero)}</div></div></section>
-<div class="toolbar noprint"><button class="fbtn alt" id="pm" type="button">وضع الصفحات (لوحة بلوحة)</button><button class="fbtn alt" id="rm" type="button">وضع القراءة / ملء الشاشة</button><button class="fbtn alt" id="pr" type="button">نسخة للطباعة / PDF</button><button class="fbtn alt" id="ex" type="button">افتح كل الشروح</button><span class="score">${prog(ch)}%</span></div>
+<div class="toolbar noprint">${ch.kind === 'lecture' || ch.kind === 'lab' ? `<button class="fbtn" id="nbk" type="button">✍️ دفتر ملاحظات ${esc(ch.short)} (قلم)</button>` : ''}<button class="fbtn alt" id="pm" type="button">وضع الصفحات (لوحة بلوحة)</button><button class="fbtn alt" id="rm" type="button">وضع القراءة / ملء الشاشة</button><button class="fbtn alt" id="pr" type="button">نسخة للطباعة / PDF</button><button class="fbtn alt" id="ex" type="button">افتح كل الشروح</button><span class="score">${prog(ch)}%</span></div>
 ${us.map(u => unitHTML(u)).join('')}
 ${quiz.length ? `<section class="panel unit" id="${ch.id}-check"><div class="ph" style="background:var(--purple);color:#fff"><span class="num">DANGER ROOM</span><h2 style="color:#fff">CHECKPOINT</h2></div><div class="pb"><p>اختبار سريع على هذا الفصل؛ الإجابة تظهر فوراً مع الشرح ورقم الشريحة.</p>${quizHTML(quiz)}</div></section>` : ''}
 <div class="pager noprint" id="pager" style="display:none"><button class="fbtn" id="pv" type="button">السابق</button><span class="pageinfo" id="pi"></span><button class="fbtn" id="nx" type="button">التالي</button></div>
@@ -840,8 +875,8 @@ function unitHTML(u) {
   const ch = u.ch;
   const num = u.type === 'q' ? `Q ${u.n}` : u.type === 'slide' ? `SLIDE ${u.n}` : 'BRIEFING';
   const src = u.src || (u.type === 'slide' ? `${ch.file} • Slide ${u.n}` : u.type === 'q' ? `${ch.file}` : '');
-  const d = !!S.done[u.id];
-  return `<section class="panel unit slide-${u.type}${d ? ' studied' : ''}" id="${u.id}"><div class="ph"><span class="num">${esc(num)}</span>${u.hero ? `<span style="width:44px;height:44px;border:3px solid #141414;border-radius:50%;background:#fff;overflow:hidden;display:inline-block">${heroSVG(u.hero)}</span>` : ''}<h2>${fmt(u.title || ch.en)}</h2>${src ? `<span class="src">${esc(src)}</span>` : ''}${u.type !== 'intro' ? `<button class="done-btn${d ? ' on' : ''}" data-id="${u.id}" type="button">${d ? '✓ تمت الدراسة' : 'تحديد كمدروس'}</button>` : ''}</div><div class="pb">${blocksHTML(u.blocks)}</div></section>`;
+  const d = !!S.done[u.id], b = !!(S.bm && S.bm.id === u.id);
+  return `<section class="panel unit slide-${u.type}${d ? ' studied' : ''}${b ? ' bmk' : ''}" id="${u.id}"><div class="ph"><span class="num">${esc(num)}</span>${u.hero ? `<span style="width:44px;height:44px;border:3px solid #141414;border-radius:50%;background:#fff;overflow:hidden;display:inline-block">${heroSVG(u.hero)}</span>` : ''}<h2>${fmt(u.title || ch.en)}</h2>${src ? `<span class="src">${esc(src)}</span>` : ''}${u.type !== 'intro' && (ch.kind === 'lecture' || ch.kind === 'lab') ? `<button class="bm-btn${b ? ' on' : ''}" data-bm="${u.id}" type="button" title="وصلت هنا" aria-label="ضع علامة: وصلت هنا">${b ? '📌 وصلت هنا' : '📌'}</button>` : ''}${u.type !== 'intro' ? `<button class="done-btn${d ? ' on' : ''}" data-id="${u.id}" type="button">${d ? '✓ تمت الدراسة' : 'تحديد كمدروس'}</button>` : ''}</div><div class="pb">${blocksHTML(u.blocks)}</div></section>`;
 }
 
 function battleView(ch) {
@@ -939,6 +974,7 @@ function bindChapter(ch) {
   const pg = $('#pager');
   $('#pm') && ($('#pm').onclick = () => { pageMode = !pageMode; document.body.classList.toggle('pagemode', pageMode); pg.style.display = pageMode ? 'flex' : 'none'; $('#pm').textContent = pageMode ? 'عرض كل اللوحات' : 'وضع الصفحات (لوحة بلوحة)'; if (pageMode) showPage(0); });
   if (pageMode) { document.body.classList.add('pagemode'); pg.style.display = 'flex'; showPage(0); }
+  $('#nbk') && ($('#nbk').onclick = () => openNotebook(ch));
   $('#pv') && ($('#pv').onclick = () => showPage(pageIdx - 1));
   $('#nx') && ($('#nx').onclick = () => showPage(pageIdx + 1));
   $('#rm') && ($('#rm').onclick = () => { const on = document.body.classList.toggle('reading'); try { if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => { }); else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => { }); } catch (e) { } });
@@ -966,6 +1002,8 @@ document.addEventListener('click', e => {
     try { navigator.clipboard.writeText(txt).then(ok, fallback); } catch (x) { fallback(); }
     return;
   }
+  const bb = e.target.closest('.bm-btn');
+  if (bb) { setBookmark(S.bm && S.bm.id === bb.dataset.bm ? null : bb.dataset.bm); return; }
   const db = e.target.closest('.done-btn');
   if (db) {
     const id = db.dataset.id; S.done[id] = !S.done[id]; if (!S.done[id]) delete S.done[id]; save();
@@ -990,7 +1028,7 @@ document.addEventListener('click', e => {
   if (!e.target.closest('.srch') && !e.target.closest('#sres')) $('#sres').classList.remove('show');
 });
 document.addEventListener('keydown', e => {
-  if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) || document.body.classList.contains('nbopen')) return;
   const fwd = e.key === 'ArrowLeft', back = e.key === 'ArrowRight'; // RTL: left = next
   if ($('#fc')) { if (fwd) $('#fn').click(); if (back) $('#fp').click(); if (e.key === ' ') { e.preventDefault(); $('#ff').click(); } return; }
   if (pageMode && curChapter) { if (fwd) showPage(pageIdx + 1); if (back) showPage(pageIdx - 1); }
@@ -1021,8 +1059,249 @@ $('#q').addEventListener('input', () => {
   }, 160);
 });
 
+/* ================= bookmark ("وصلت هنا") ================= */
+function bmLink(cls) {
+  if (!S.bm || !S.bm.id) return '';
+  const u = CHS.flatMap(c => c.units).find(x => x.id === S.bm.id); if (!u) return '';
+  return `<a class="${cls} bmgo" href="#${u.id}">📌 متابعة من حيث التوقف: ${esc(refLabel(u.id))}</a>`;
+}
+function paintBookmark() {
+  const id = S.bm && S.bm.id;
+  $$('.bm-btn').forEach(b => { const on = b.dataset.bm === id; b.classList.toggle('on', on); b.textContent = on ? '📌 وصلت هنا' : '📌'; b.closest('.panel').classList.toggle('bmk', on); });
+  const m = $('#mbm'); if (m) m.innerHTML = bmLink('tbtn');
+  const hb = $('.cover .bmgo'); if (hb && !id) hb.remove();
+  if (!curChapter && (location.hash === '' || location.hash === '#home')) { const t = $('.cover .toolbar'); if (t && !$('.bmgo', t) && id) t.insertAdjacentHTML('afterbegin', bmLink('fbtn red')); }
+}
+function setBookmark(id) { S.bm = id ? { id, t: Date.now() } : { id: null, t: Date.now() }; save(); paintBookmark(); }
+$('.mast').insertAdjacentHTML('beforeend', '<span id="mbm" class="mbm"></span><span id="sync" class="sync" title="حالة الحفظ"></span>');
+
+/* ================= cloud sync (Claude account) =================
+   Progress, bookmark and pen notes live in the owner-only collection "me".
+   localStorage keeps a copy so the page also works offline / signed out. */
+const dbReady = (window.claude && typeof window.claude.use === 'function')
+  ? Promise.race([window.claude.use('db').catch(() => null), new Promise(r => setTimeout(() => r(null), 12000))])
+  : Promise.resolve(null);
+let DB = null;
+function setSync(txt, cls) { const el = $('#sync'); if (el) { el.textContent = txt; el.className = 'sync ' + (cls || ''); } }
+/* one awaited write at a time per document, debounced, always the latest data */
+const writers = {};
+function queueWrite(path, getData, delay = 1200) {
+  const w = writers[path] || (writers[path] = { timer: null, busy: false, again: false, waiters: [] });
+  w.get = getData; clearTimeout(w.timer);
+  w.run = async () => {
+    w.timer = null;
+    if (!DB) { w.waiters.splice(0).forEach(r => r(false)); return; }
+    if (w.busy) { w.again = true; return; }
+    w.busy = true; setSync('☁️ جارٍ الحفظ…', 'busy');
+    const ws = w.waiters.splice(0); let ok = true;
+    try { await DB.doc(path).set(w.get()); } catch (e) { ok = false; console.warn('save failed', path, e); }
+    w.busy = false;
+    setSync(ok ? '☁️ محفوظ في حسابك' : '⚠️ لم يُحفظ سحابياً (محفوظ على الجهاز)', ok ? 'ok' : 'bad');
+    ws.forEach(r => r(ok));
+    if (w.again) { w.again = false; w.run(); }
+  };
+  const pr = new Promise(r => w.waiters.push(r));
+  w.timer = setTimeout(w.run, delay);
+  return pr;
+}
+const stateData = () => ({ done: S.done, quiz: S.quiz, known: S.known, bm: S.bm, nb: S.nb, t: S.t });
+dbReady.then(async db => {
+  DB = db;
+  if (!DB) { setSync('💾 محفوظ على هذا الجهاز', 'local'); return; }
+  setSync('☁️ مزامنة…', 'busy');
+  try {
+    const snap = await DB.doc('me/state').get();
+    if (snap && snap.exists) {
+      const r = snap.data() || {};
+      if ((r.t || 0) > (S.t || 0) && r.done) { S.done = r.done || {}; S.quiz = r.quiz || {}; S.known = r.known || {}; }
+      if (r.bm && (!S.bm || (r.bm.t || 0) > (S.bm.t || 0))) S.bm = r.bm;
+      S.nb = S.nb || {}; Object.entries(r.nb || {}).forEach(([k, v]) => { S.nb[k] = Math.max(S.nb[k] || 1, v || 1); });
+    }
+    try { localStorage.setItem('it481-marvel', JSON.stringify(S)); } catch (e) { }
+    onSave = () => queueWrite('me/state', stateData);
+    await queueWrite('me/state', stateData, 0);
+    /* repaint with the merged state */
+    const keepY = window.scrollY; curChapter = null; route(); window.scrollTo(0, keepY);
+    paintBookmark();
+  } catch (e) { console.warn(e); setSync('💾 محفوظ على هذا الجهاز', 'local'); }
+});
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') nbFlush(); });
+paintBookmark();
+
+/* ================= pen notebook (one per lecture / lab) ================= */
+const PW = 1000, PH = 1414, LINE = 42; /* logical page size (A4 ratio) and ruled-line spacing */
+const PENS = ['#141414', '#c8102e', '#0a6cff', '#0d8a3a', '#6c2bd9', '#ff7a00'];
+let NB = null; /* {ch, page, strokes, undo, redo, tool, color, size, penOnly, sawPen, cv, ctx, scale, dirty} */
+const nbKey = (ch, p) => `n-${ch}-${p}`;
+/* stroke: {c, w, h(1=highlighter), d:"x,y,p,dx,dy,dp,…"} — x,y in tenths of a logical unit, p 0..100, delta-encoded */
+const enc = pts => { const out = []; let px = 0, py = 0, pp = 0; pts.forEach(([x, y, p], i) => { const X = Math.round(x * 10), Y = Math.round(y * 10), P = Math.round(p * 100); out.push(X - px, Y - py, P - pp); px = X; py = Y; pp = P; }); return out.join(','); };
+const dec = d => { const a = d.split(',').map(Number), pts = []; let x = 0, y = 0, p = 0; for (let i = 0; i + 2 < a.length; i += 3) { x += a[i]; y += a[i + 1]; p += a[i + 2]; pts.push([x / 10, y / 10, p / 100]); } return pts; };
+const nbLocal = (ch, p) => { try { return JSON.parse(localStorage.getItem('it481-' + nbKey(ch, p)) || 'null'); } catch (e) { return null; } };
+
+document.body.insertAdjacentHTML('beforeend', `<div class="nb" id="nb" hidden role="dialog" aria-label="دفتر الملاحظات">
+<div class="nbbar">
+ <b class="nbt" id="nbt"></b>
+ <div class="grp" id="nbpens">${PENS.map((c, i) => `<button type="button" class="sw${i ? '' : ' on'}" data-c="${c}" style="--c:${c}" aria-label="لون ${c}"></button>`).join('')}</div>
+ <div class="grp" id="nbsize"><button type="button" data-s="2" aria-label="رفيع"><i style="width:5px;height:5px"></i></button><button type="button" data-s="3.5" class="on" aria-label="متوسط"><i style="width:9px;height:9px"></i></button><button type="button" data-s="6" aria-label="عريض"><i style="width:14px;height:14px"></i></button></div>
+ <div class="grp" id="nbtool"><button type="button" data-t="pen" class="on">🖊️ قلم</button><button type="button" data-t="hl">🖍️ تظليل</button><button type="button" data-t="er">🧽 ممحاة</button></div>
+ <div class="grp"><button type="button" id="nbu" aria-label="تراجع">↶</button><button type="button" id="nbr" aria-label="إعادة">↷</button></div>
+ <div class="grp"><button type="button" id="nbprev" aria-label="الصفحة السابقة">→</button><span id="nbpi"></span><button type="button" id="nbnext" aria-label="الصفحة التالية">←</button><button type="button" id="nbadd">＋ صفحة</button></div>
+ <label class="grp po"><input type="checkbox" id="nbpo"> القلم فقط (تجاهل لمس اليد)</label>
+ <div class="grp"><button type="button" id="nbclr">مسح الصفحة</button><button type="button" id="nbx" class="x">✕ إغلاق</button></div>
+ <span class="sync" id="nbs"></span>
+</div>
+<div class="nbscroll" id="nbsc"><canvas id="nbcv"></canvas></div></div>`);
+
+function nbStatus(t, cls) { const el = $('#nbs'); el.textContent = t; el.className = 'sync ' + (cls || ''); }
+async function openNotebook(ch) {
+  const box = $('#nb'); box.hidden = false; document.body.classList.add('nbopen');
+  NB = Object.assign(NB || { tool: 'pen', color: PENS[0], size: 3.5, penOnly: false, sawPen: false }, { ch: ch.id, short: ch.short, page: 1, strokes: [], undo: [], redo: [], dirty: false });
+  $('#nbt').textContent = `✍️ ${ch.short}`;
+  NB.cv = $('#nbcv'); NB.ctx = NB.cv.getContext('2d');
+  nbResize(); await nbLoad(1);
+}
+function nbPages() { return Math.max(1, (S.nb && S.nb[NB.ch]) || 1); }
+async function nbLoad(p) {
+  await nbFlush();
+  NB.page = p; NB.undo = []; NB.redo = []; NB.loading = true;
+  const loc = nbLocal(NB.ch, p);
+  NB.strokes = loc ? loc.s : []; NB.t = loc ? loc.t : 0;
+  $('#nbpi').textContent = `${p} / ${nbPages()}`; nbDraw();
+  nbStatus('جارٍ التحميل…', 'busy');
+  const db = await dbReady;
+  if (db) {
+    try {
+      const snap = await db.doc('me/' + nbKey(NB.ch, p)).get();
+      if (NB.page === p && snap && snap.exists) { const r = snap.data(); if ((r.t || 0) > (NB.t || 0)) { NB.strokes = r.s || []; NB.t = r.t; nbDraw(); } }
+      nbStatus('☁️ محفوظ في حسابك', 'ok');
+    } catch (e) { nbStatus('💾 على هذا الجهاز', 'local'); }
+  } else nbStatus('💾 محفوظ على هذا الجهاز', 'local');
+  NB.loading = false;
+}
+function nbResize() {
+  if (!NB) return;
+  const sc = $('#nbsc'); const cssW = Math.min(sc.clientWidth - 24, 1100);
+  NB.scale = cssW / PW; const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  NB.cv.style.width = cssW + 'px'; NB.cv.style.height = PH * NB.scale + 'px';
+  NB.cv.width = Math.round(cssW * dpr); NB.cv.height = Math.round(PH * NB.scale * dpr);
+  NB.cv.style.backgroundSize = `100% ${LINE * NB.scale}px, 100% 100%`;
+  NB.cv.style.backgroundPosition = `0 ${(LINE * 2 - 1) * NB.scale}px, 0 0`;
+  NB.ctx.setTransform(dpr * NB.scale, 0, 0, dpr * NB.scale, 0, 0);
+  nbDraw();
+}
+window.addEventListener('resize', () => { if (NB && !$('#nb').hidden) nbResize(); });
+function drawStroke(ctx, s, pts) {
+  pts = pts || s._p || (s._p = dec(s.d));
+  if (!pts.length) return;
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = s.c; ctx.fillStyle = s.c;
+  if (s.h) {
+    ctx.globalAlpha = .33; ctx.globalCompositeOperation = 'multiply'; ctx.lineWidth = s.w * 5; ctx.lineCap = 'butt';
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); pts.forEach(q => ctx.lineTo(q[0], q[1])); if (pts.length === 1) ctx.lineTo(pts[0][0] + .1, pts[0][1]); ctx.stroke();
+  } else if (pts.length === 1) {
+    ctx.beginPath(); ctx.arc(pts[0][0], pts[0][1], s.w * (.4 + pts[0][2] * .7) / 2, 0, 7); ctx.fill();
+  } else {
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i], m0 = i > 1 ? [(pts[i - 2][0] + a[0]) / 2, (pts[i - 2][1] + a[1]) / 2] : a, m1 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      ctx.lineWidth = s.w * (.4 + ((a[2] + b[2]) / 2) * .7);
+      ctx.beginPath(); ctx.moveTo(m0[0], m0[1]); ctx.quadraticCurveTo(a[0], a[1], m1[0], m1[1]);
+      if (i === pts.length - 1) ctx.lineTo(b[0], b[1]);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+function nbDraw() {
+  if (!NB || !NB.ctx) return; const c = NB.ctx;
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, NB.cv.width, NB.cv.height); c.restore();
+  NB.strokes.forEach(s => drawStroke(c, s));
+}
+function nbChanged() {
+  NB.dirty = true; NB.t = Date.now();
+  const rec = { s: NB.strokes.map(({ c, w, h, d }) => h ? { c, w, h, d } : { c, w, d }), t: NB.t };
+  const json = JSON.stringify(rec);
+  try { localStorage.setItem('it481-' + nbKey(NB.ch, NB.page), json); } catch (e) { nbStatus('⚠️ ذاكرة الجهاز ممتلئة', 'bad'); }
+  if (json.length > 240000) { nbStatus('⚠️ الصفحة ممتلئة — يلزم صفحة جديدة (＋ صفحة)', 'bad'); return; }
+  const ch = NB.ch, p = NB.page;
+  if (DB) { nbStatus('☁️ جارٍ الحفظ…', 'busy'); queueWrite('me/' + nbKey(ch, p), () => rec, 1500).then(ok => { if (NB && NB.ch === ch && NB.page === p) { NB.dirty = !ok; nbStatus(ok ? '☁️ محفوظ في حسابك' : '⚠️ لم يُحفظ سحابياً (محفوظ على الجهاز)', ok ? 'ok' : 'bad'); } }); }
+  else nbStatus('💾 محفوظ على هذا الجهاز', 'local');
+}
+async function nbFlush() {
+  /* send every pending debounced write now */
+  await Promise.all(Object.values(writers).filter(w => w.timer).map(w => { const pr = new Promise(r => w.waiters.push(r)); clearTimeout(w.timer); w.run(); return pr; }));
+}
+function snapshot() { NB.undo.push(NB.strokes.slice()); if (NB.undo.length > 80) NB.undo.shift(); NB.redo = []; }
+
+/* drawing input */
+(function bindPen() {
+  const cv = $('#nbcv'), sc = $('#nbsc');
+  let cur = null, pts = null, panY = null, erasing = false;
+  const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / NB.scale, (e.clientY - r.top) / NB.scale, e.pointerType === 'pen' ? (e.pressure || .5) : .5]; };
+  const ignoreTouch = e => e.pointerType === 'touch' && (NB.penOnly || NB.sawPen);
+  cv.addEventListener('pointerdown', e => {
+    if (!NB || NB.loading) return;
+    if (e.pointerType === 'pen' && !NB.sawPen) { NB.sawPen = true; $('#nbpo').checked = true; NB.penOnly = true; }
+    if (ignoreTouch(e)) { panY = e.clientY; return; } /* finger = scroll, pen = write */
+    if (e.button > 0) return;
+    e.preventDefault(); cv.setPointerCapture(e.pointerId);
+    if (NB.tool === 'er') { snapshot(); erasing = true; eraseAt(pos(e)); return; }
+    cur = { c: NB.tool === 'hl' ? (NB.color === '#141414' ? '#ffd400' : NB.color) : NB.color, w: NB.size, h: NB.tool === 'hl' ? 1 : 0 };
+    pts = [pos(e)]; drawStroke(NB.ctx, cur, pts);
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!NB) return;
+    if (panY !== null && e.pointerType === 'touch') { sc.scrollTop -= e.clientY - panY; panY = e.clientY; return; }
+    if (erasing) { (e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).forEach(ev => eraseAt(pos(ev))); return; }
+    if (!cur) return;
+    e.preventDefault();
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    const start = Math.max(0, pts.length - 2);
+    evs.forEach(ev => { const q = pos(ev), l = pts[pts.length - 1]; if (Math.hypot(q[0] - l[0], q[1] - l[1]) >= .6) pts.push(q); });
+    if (cur.h) { nbDraw(); drawStroke(NB.ctx, cur, pts); } /* highlighter: redraw as one path (no dark overlaps) */
+    else drawStroke(NB.ctx, cur, pts.slice(start));
+  });
+  const end = e => {
+    if (panY !== null && e.pointerType === 'touch') { panY = null; return; }
+    if (erasing) { erasing = false; if (NB.undo.length && NB.undo[NB.undo.length - 1].length === NB.strokes.length) NB.undo.pop(); else nbChanged(); return; }
+    if (!cur) return;
+    snapshot(); cur.d = enc(pts); cur._p = dec(cur.d); NB.strokes.push(cur); cur = null; pts = null;
+    nbDraw(); nbChanged();
+  };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  function eraseAt([x, y]) {
+    const r = 10 + NB.size * 2; const before = NB.strokes.length;
+    NB.strokes = NB.strokes.filter(s => !(s._p || (s._p = dec(s.d))).some(q => Math.hypot(q[0] - x, q[1] - y) < r + s.w * (s.h ? 2.5 : .6)));
+    if (NB.strokes.length !== before) nbDraw();
+  }
+  /* stop iOS selection / magnifier / double-tap zoom while writing */
+  cv.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+})();
+
+/* toolbar */
+$('#nb').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b || !NB) return;
+  const pick = (grp, el) => { $$('#' + grp + ' button').forEach(x => x.classList.toggle('on', x === el)); };
+  if (b.dataset.c) { NB.color = b.dataset.c; pick('nbpens', b); if (NB.tool === 'er') { NB.tool = 'pen'; pick('nbtool', $('#nbtool [data-t=pen]')); } }
+  else if (b.dataset.s) { NB.size = +b.dataset.s; pick('nbsize', b); }
+  else if (b.dataset.t) { NB.tool = b.dataset.t; pick('nbtool', b); }
+  else if (b.id === 'nbu') { if (NB.undo.length) { NB.redo.push(NB.strokes); NB.strokes = NB.undo.pop(); nbDraw(); nbChanged(); } }
+  else if (b.id === 'nbr') { if (NB.redo.length) { NB.undo.push(NB.strokes); NB.strokes = NB.redo.pop(); nbDraw(); nbChanged(); } }
+  else if (b.id === 'nbclr') { if (NB.strokes.length && confirm('مسح كل ما في هذه الصفحة؟ (يمكن التراجع ↶)')) { snapshot(); NB.strokes = []; nbDraw(); nbChanged(); } }
+  else if (b.id === 'nbprev') { if (NB.page > 1) { await nbLoad(NB.page - 1); $('#nbsc').scrollTop = 0; } }
+  else if (b.id === 'nbnext') { if (NB.page < nbPages()) { await nbLoad(NB.page + 1); $('#nbsc').scrollTop = 0; } }
+  else if (b.id === 'nbadd') { S.nb[NB.ch] = nbPages() + 1; save(); await nbLoad(nbPages()); $('#nbsc').scrollTop = 0; }
+  else if (b.id === 'nbx') { await nbFlush(); $('#nb').hidden = true; document.body.classList.remove('nbopen'); }
+});
+$('#nbpo').addEventListener('change', e => { NB.penOnly = e.target.checked; if (!NB.penOnly) NB.sawPen = false; });
+document.addEventListener('keydown', e => {
+  if (!NB || $('#nb').hidden) return;
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); $(e.shiftKey ? '#nbr' : '#nbu').click(); }
+  if (e.key === 'Escape') $('#nbx').click();
+});
+
 window.addEventListener('hashchange', route);
 route();
+paintBookmark();
 }
 
 </script>
