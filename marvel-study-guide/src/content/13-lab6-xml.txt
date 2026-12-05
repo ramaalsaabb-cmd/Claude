@@ -1,0 +1,198 @@
+id: lab6
+kind: lab
+badge: LAB 6 • DANGER ROOM
+short: Lab6 XML
+en: Lab 6: XML
+ar: المعمل 6: XML
+file: Lab6_XML.docx (الأسئلة) + Lab6_XML.pdf (الحل الرسمي)
+hero: SW
+c1: #7a0c3a
+c2: #d6336c
+tag: سكارليت ويتش تكتب رسالة مطابقة لـ DTD، تفرّق بين well-formed و valid وبين DTD و Schema، وترسم تكاملاً بلغة MathML.
+---
+@H أهداف المعمل وأدواته
+- **الهدف:** كتابة مستند XML يطابق DTD معطى، التحقق من صلاحيته، فهم الفروق النظرية (well-formed/valid و DTD/Schema)، وكتابة معادلة بلغة MathML.
+- **الأدوات:** محرر نصوص + متصفح (Firefox و Chrome الحديث يعرضان MathML). للتحقق من XML: أي **XML validator** على الإنترنت أو الأداة `xmllint --valid` (تم استخدامها هنا للتحقق).
+- **مصدر الحل:** `Lab6_XML.pdf` (رسمي).
+REF: lec7-s34=DTDs, lec7-s54=MathML
+
+@Q 1|Q1 — Write an XML file that conforms to letter.dtd|SW
+SRC: Lab6_XML.docx — Q1
+EN: Write an XML file that conforms to the following DTD:
+**الترجمة:** اكتب ملف XML يطابق الـ DTD التالي:
+```dtd letter.dtd
+<!-- letter.dtd -->
+<!-- DTD document for letter.xml -->
+
+<!ELEMENT letter ( contact+, salutation, paragraph+,  closing, signature )>
+
+<!ELEMENT contact ( name, address1, address2, city,  state, zip, phone, flag )>
+
+<!ATTLIST contact type CDATA #IMPLIED>
+<!ELEMENT name ( #PCDATA )>
+<!ELEMENT address1 ( #PCDATA )>
+<!ELEMENT address2 ( #PCDATA )>
+<!ELEMENT city ( #PCDATA )>
+<!ELEMENT state ( #PCDATA )>
+<!ELEMENT zip ( #PCDATA )>
+<!ELEMENT phone ( #PCDATA )>
+<!ELEMENT flag EMPTY>
+<!ATTLIST flag gender (M | F) "M">
+<!ELEMENT salutation ( #PCDATA )>
+<!ELEMENT closing ( #PCDATA )>
+<!ELEMENT paragraph ( #PCDATA )>
+<!ELEMENT signature ( #PCDATA )>
+```
+@H قراءة الـ DTD قبل الكتابة
+>> الجذر `letter` يحتوي بالترتيب: contact **واحد أو أكثر** (+)، salutation واحد، paragraph **واحد أو أكثر** (+)، closing واحد، signature واحد.
+>> كل contact يحتوي بالترتيب: name, address1, address2, city, state, zip, phone, flag — كل منها مرة واحدة بالضبط.
+>> contact له خاصية اختيارية `type` (#IMPLIED).
+>> flag عنصر **فارغ** (EMPTY) له خاصية gender قيمتها M أو F (الافتراضية M).
+>> بقية العناصر نص (#PCDATA).
+```xml الحل الرسمي — letter.xml
+<letter>
+<contact type = "sender">
+<name>Jane Doe</name>
+ <address1>Box 12345</address1>
+ <address2>15 Any Ave.</address2>
+ <city>Othertown</city>
+<state>Otherstate</state>
+<zip>67890</zip>
+<phone>555-4321</phone>
+<flag gender = "F" />
+</contact>
+<salutation>Dear Sir:</salutation>
+<paragraph>It is our privilege to inform you about our new database
+managed with XML. This new system allows you to reduce the
+load on your inventory list server by having the client machine
+perform the work of sorting and filtering the data.
+</paragraph>
+
+<paragraph>Please visit our website for availability and pricing.
+</paragraph>
+
+ <closing>Sincerely,</closing>
+ <signature>Ms. Jane Doe</signature>
+ </letter>
+```
+@H كيف تتحقق من الصلاحية (validate)؟
+- الحل الرسمي **لا يربط** المستند بالـ DTD، لذلك لا يستطيع أي محلّل التحقق من صلاحيته كما هو. أضف في أعلاه (إضافة مُولَّدة):
+```xml رأس الملف للتحقق (مُولَّد)
+<?xml version="1.0"?>
+<!DOCTYPE letter SYSTEM "letter.dtd">
+```
+>> احفظ letter.dtd و letter.xml في نفس المجلد.
+>> شغّل `xmllint --noout --valid letter.xml` أو استخدم مُتحقِّقاً على الإنترنت يدعم DTD.
+>> النتيجة: لا رسائل خطأ = المستند **صالح**. (تم التحقق: الحل الرسمي + هذا الرأس ← VALID).
+- مستند واحد contact يكفي لأن `+` تعني "واحد أو أكثر". يمكن إضافة contact ثانٍ بـ `type = "receiver"` كما في المحاضرة.
+XX تغيير ترتيب العناصر (مثلاً city قبل address2) يجعل المستند **غير صالح** لكنه يبقى **جيد التكوين**.
+XX `<flag gender="Female"/>` غير صالح: القيم المسموحة M أو F فقط.
+XX `<flag></flag>` مسموح (فارغ)، لكن `<flag>F</flag>` غير صالح لأن flag تعريفه EMPTY.
+REF: lec7-s35=DTD example (same letter.dtd), lec7-s37=Defining elements, lec7-s38=Occurrence indicators, lec7-s40=ATTLIST, lec7-s46=EMPTY
+
+@Q 1a|Q1 (a) — Well-formed XML vs valid XML|BW
+SRC: Lab6_XML.docx — Q1 (a)
+EN: a. Validate your XML and state the main difference between a well-formed XML and a valid XML.
+**الترجمة:** تحقّق من صلاحية ملف XML الخاص بك، واذكر الفرق الرئيسي بين XML جيد التكوين (well-formed) و XML الصالح (valid).
+{{sol الحل الرسمي — Q1 (a)
+EN: • Valid XML follows the structure defines by DTDs or schema.
+EN: • Well-formed XML follows proper XML syntax .
+- **Valid XML** يتبع البنية التي يحددها DTD أو schema.
+- **Well-formed XML** يتبع صياغة XML الصحيحة.
+}}
+| المقارنة | Well-formed | Valid |
+| يتبع | قواعد صياغة XML (جذر واحد، وسوم مغلقة، تداخل صحيح، حساسية الأحرف) | البنية المحددة في DTD أو schema |
+| العلاقة | قد لا يكون صالحاً | دائماً جيد التكوين |
+! الحل الرسمي يكتب "structure **defines** by" — الصحيح "defined by".
+REF: lec7-s11=Well-formed, lec7-s13=Valid, lec7-s16=Well-formed vs Valid
+
+@Q 1b|Q1 (b) — DTDs vs schemas|BW
+SRC: Lab6_XML.docx — Q1 (b)
+EN: b. Validate your XML and state the main difference between DTDs and schemas.
+**الترجمة:** تحقّق من ملف XML الخاص بك، واذكر الفرق الرئيسي بين DTDs والمخططات (schemas).
+{{sol الحل الرسمي — Q1 (b)
+EN: • DTDs are not themselves XML documents.
+EN: • Schema is XML Document.
+EN: • DTD syntax cannot describe an element’s or attribute’s data type.
+EN: • Schema can describe an element’s or attribute’s data type.
+- DTDs ليست مستندات XML بحد ذاتها، أما الـ Schema فهو مستند XML.
+- صياغة DTD لا تستطيع وصف نوع بيانات العنصر أو الخاصية، أما الـ Schema فتستطيع.
+}}
+| المقارنة | DTD | Schema |
+| مستند XML؟ | لا | نعم |
+| أنواع البيانات | لا (مثلاً لا يفرّق بين `<quantity>5</quantity>` و `<quantity>hello</quantity>`) | نعم (`xs:integer`, `xs:string`, `xs:date`…) |
+! الحل الرسمي يكتب "schema" بحرف صغير في سطر وبحرف كبير "Schema" في آخر — لا فرق في المعنى.
+REF: lec7-s47=XML Schema, lec7-s48=DTD limitation, lec7-s49=Schema valid, lec7-s51=note.xsd
+
+@Q 2|Q2 — MathML: write the integral equation|SW
+SRC: Lab6_XML.docx — Q2
+EN: Use the XML – vocabulary MathML to write an HTML document that when parsed renders the following equation:
+**الترجمة:** استخدم مفردات XML المسماة MathML لكتابة مستند HTML يعرض عند تحليله المعادلة التالية:
+IMG: المعادلة: تكامل من 0 إلى (1 − y) للجذر التربيعي لـ (4x² + y) ثم δ x  — أي ∫₀^(1−y) √(4x² + y) δx
+```xml الحل الرسمي — Q2
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE math PUBLIC "-//W3C//DTD MathML 2.0//EN“
+"http://www.w3.org/TR/MathML2/dtd/mathml2.dtd">
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+           <mrow>
+                     <msubsup>
+                     <mo>&int;</mo>
+                     <mn>0</mn>
+                     <mrow>
+                                <mn>1</mn>
+                                <mo>&minus;</mo>
+                                <mi>y</mi>
+                     </mrow>
+                     </msubsup>
+           <msqrt>
+                     <mn>4</mn>
+                     <mo>&InvisibleTimes;</mo>
+                     <msup>
+                                <mi>x</mi>
+                                <mn>2</mn>
+                     </msup>
+                     <mo>+</mo>
+                     <mi>y</mi>
+           </msqrt>
+           <mo>&delta;</mo>
+           <mi>x</mi>
+           </mrow>
+</math>
+```
+@H تفكيك المعادلة إلى عناصر
+| جزء المعادلة | عنصر MathML |
+| ∫ مع حد سفلي 0 وحد علوي 1−y | `<msubsup>` بثلاثة أبناء: الأساس `<mo>&int;</mo>`، المنخفض `<mn>0</mn>`، المرتفع `<mrow>1 − y</mrow>` |
+| 1 − y (أكثر من عنصر) | `<mrow>` يجمعها في عنصر واحد |
+| √(…) | `<msqrt>` |
+| 4x (ضرب بدون رمز) | `<mn>4</mn><mo>&InvisibleTimes;</mo>` |
+| x² | `<msup><mi>x</mi><mn>2</mn></msup>` |
+| + y | `<mo>+</mo><mi>y</mi>` |
+| δ x | `<mo>&delta;</mo><mi>x</mi>` |
+>DS لماذا `mrow` في الحد العلوي؟ لأن msubsup يتوقع **ثلاثة أبناء بالضبط**؛ و "1 − y" ثلاثة عناصر، فنجمعها بـ mrow لتصبح ابناً واحداً (المحاضرة 7، الشريحة 59).
+! في الحل الرسمي علامة تنصيص **منحنية** `“` في نهاية `"-//W3C//DTD MathML 2.0//EN“` بدل `"` المستقيمة — هذا يجعل تصريح DOCTYPE غير صحيح نحوياً (غير جيد التكوين). استخدم `"` المستقيمة.
+! السؤال يطلب "**HTML document**" بينما الحل الرسمي مستند XML (يبدأ بـ `<?xml …?>`). لعرضه في المتصفح احفظه بامتداد `.xml` أو `.mml`، أو ضع عنصر `<math>` داخل صفحة HTML5:
+```html نسخة HTML5 للعرض في المتصفح (مُولَّدة)
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Lab 6 Q2</title></head>
+<body>
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mrow>
+    <msubsup>
+      <mo>&int;</mo>
+      <mn>0</mn>
+      <mrow><mn>1</mn><mo>&minus;</mo><mi>y</mi></mrow>
+    </msubsup>
+    <msqrt>
+      <mn>4</mn><mo>&InvisibleTimes;</mo>
+      <msup><mi>x</mi><mn>2</mn></msup>
+      <mo>+</mo><mi>y</mi>
+    </msqrt>
+    <mo>&delta;</mo><mi>x</mi>
+  </mrow>
+</math>
+</body>
+</html>
+```
+XX نسيان `xmlns="http://www.w3.org/1998/Math/MathML"` في مستند XML يجعل المتصفح لا يتعرف على العناصر كـ MathML.
+REF: lec7-s55=MathML example, lec7-s57=math/mn/mo, lec7-s58=msup/mi, lec7-s59=mfrac/mrow/msqrt, lec7-s60=Integral msubsup

@@ -1,0 +1,37 @@
+#lec4
+MCQ: ما هو DOM؟ | لغة برمجة جديدة | *واجهة برمجة (API) لمستندات HTML و XML | قاعدة بيانات للمتصفح | إصدار من JavaScript || Document Object Model: API تمثّل الصفحة ككائنات يمكن تغيير بنيتها ونمطها ومحتواها. || lec4-s3
+MCQ: من يعرّف DOM القياسي؟ | Microsoft | *W3C | OWASP | Mozilla || توصيات W3C تعرّف DOM القياسي. || lec4-s3
+MCQ: الخاصية document.anchors تُرجع: | كل عناصر a | عناصر a التي لها href | *عناصر a التي لها name | كل الروابط الخارجية || anchors = لها name، و links = لها href. || lec4-s11
+MCQ: ماذا تُرجع getElementsByClassName؟ | NodeList | *HTMLCollection | عنصراً واحداً | مصفوفة Array || getElementsByClassName و getElementsByTagName تُرجعان HTMLCollection. || lec4-s17
+MCQ: أي دالة تُرجع NodeList؟ | getElementsByTagName | getElementsByClassName | *querySelectorAll | getElementById || querySelectorAll و getElementsByName تُرجعان NodeList. || lec4-s17
+MCQ: عناصر NodeList يمكن الوصول إليها بـ: | الاسم فقط | id فقط | *رقم الفهرس فقط | الاسم أو id أو الفهرس || HTMLCollection بالاسم أو id أو الفهرس، و NodeList بالفهرس فقط. || lec4-s16
+MCQ: أي سطر يغيّر مصدر الصورة الأولى؟ | document.images.src = "a.jpg" | *document.getElementsByTagName("img")[0].src = "a.jpg" | document.img[0] = "a.jpg" | document.getElementById("img").href = "a.jpg" || يمكن أيضاً setAttribute("src", …) أو document.images[0].src. || lec4-s28
+MCQ: ما الدالة التي تُنشئ عنصراً جديداً؟ | document.newElement | *document.createElement | document.addElement | document.makeTag || ثم appendChild لإضافته. || lec4-s23
+MCQ: ما الفرق بين scrollTo و scrollBy؟ | لا فرق | *scrollTo إلى موضع مطلق و scrollBy بمقدار نسبي | scrollBy أفقي فقط | scrollTo للصور فقط || ...To مطلق، ...By نسبي. || lec4-s41
+MCQ: ماذا تُرجع prompt() عند الضغط على OK؟ | رقماً | *النص المُدخل كـ string | true | undefined || prompt تُرجع الإدخال كسلسلة نصية. || lec4-s41
+MCQ: ما نوع الخطأ عند استخدام متغير غير موجود مثل `x = y + 1`؟ | TypeError | *ReferenceError | SyntaxError | RangeError || ReferenceError: مرجع غير صالح. || lec4-s49
+MCQ: `document.getElementById("demo").innerHTML = x` بينما لا يوجد عنصر demo يسبب: | ReferenceError | *TypeError | SyntaxError | لا خطأ || getElementById يُرجع null والوصول إلى innerHTML عليه = TypeError. || lec4-s50
+MCQ: الخاصية outerHeight للنافذة: | ارتفاع المحتوى فقط | *الارتفاع شاملاً أشرطة الأدوات/التمرير | ارتفاع الشاشة | ارتفاع المستند || inner = المحتوى فقط، outer = مع الأشرطة. || lec4-s40
+TF: DOM مستقل عن أي لغة برمجة بعينها. | T || يمكن استخدامه من Python أيضاً. || lec4-s7
+TF: الدالة onchange في الشريحة تحوّل الإدخال إلى أحرف كبيرة. | T || x.value = x.value.toUpperCase(). || lec4-s36
+TF: document.forms يُرجع كل عناصر form في المستند. | T || ثم يمكن الوصول للحقول عبر elements. || lec4-s11
+TF: HTMLCollection قد يحتوي عقداً نصية. | F || HTMLCollection عناصر فقط؛ NodeList قد يحتوي عقداً نصية. || lec4-s16
+TF: حدث load يقع عند انتهاء تحميل الصفحة. | T || مثل body onload="checkCookies()". || lec4-s35
+TF: setAttribute تأخذ وسيطين: اسم الخاصية وقيمتها. | T || setAttribute("src", "landscape.jpg"). || lec4-s28
+TF: getElementsByTagName("INPUT") لا تجد عناصر input مكتوبة بأحرف صغيرة. | F || أسماء الوسوم غير حساسة لحالة الأحرف في مستندات HTML (تم التحقق في Lab 4). || lab4-q1
+FC: DOM || Document Object Model — API تمثّل المستند كشجرة كائنات يمكن تعديلها. || lec4-s3
+FC: HTMLCollection مقابل NodeList || HTMLCollection: عناصر، بالاسم/id/فهرس (getElementsByClassName/TagName). NodeList: عقد، بالفهرس (querySelectorAll/getElementsByName). || lec4-s16
+FC: anchors مقابل links || anchors: عناصر a لها name؛ links: عناصر a لها href. || lec4-s11
+FC: createElement + appendChild || إنشاء عنصر جديد ثم إضافته كابن لعنصر موجود. || lec4-s23
+FC: ...To مقابل ...By || To: موضع/حجم مطلق؛ By: مقدار نسبي (scrollTo/scrollBy، moveTo/moveBy). || lec4-s41
+FC: أسماء أخطاء JS || RangeError، ReferenceError، SyntaxError، TypeError، URIError. || lec4-s48
+FC: inner مقابل outer (window) || innerHeight/Width: منطقة المحتوى فقط؛ outerHeight/Width: مع الأشرطة. || lec4-s40
+FC: تغيير النمط من DOM || `element.style.property = value` (مثل style.color = "blue"). || lec4-s29
+FILL: أكمل لضبط placeholder لرابع عنصر input. || js || document.getElementsByTagName("INPUT")[3].____("placeholder", "my.email@mailServer.com"); || setAttribute || من Lab 4 Q1. || lab4-q1
+FILL: أكمل الحلقة الداخلية لـ createCanvas. || js || for (var j = 0; j < numberOfColumns; ++j) {\n  var cell = document.____("td");\n  row.____(cell);\n} || var cell = document.createElement("td");\nrow.appendChild(cell); || من DynamicTable.js. || lab4-q2
+FILL: أكمل CSS لجعل العرض والارتفاع والخلفية تتغير خلال ثانيتين. || css || #growing {\n  width: 100px; height: 100px; background: red;\n  ____\n} || transition: width 2s, height 2s, background 2s; || Lab 4 Q4 (1). || lab4-q4
+FILL: أكمل لتدوير الفهرس داخل مصفوفة divColor (12 عنصراً). || js || i = (i + 1) ____ divColor.length; || i = (i + 1) % divColor.length; || بعد 11 يعود إلى 0 (yellow). || lab4-q4
+BUG: لماذا لا يتغير النص؟ || js || document.getElementsByClassName("p1").innerHTML = "Text has changed"; || getElementsByClassName تُرجع مجموعة؛ يجب تحديد العنصر بالفهرس. || document.getElementsByClassName("p1")[0].innerHTML = "Text has changed"; || lab4-q1
+BUG: يظهر TypeError عند الضغط. ما السبب؟ || html || <p id="test"></p>\n<script>\ndocument.getElementById("Test").innerHTML = "hi";\n</script> || id حساس لحالة الأحرف: Test ≠ test، فيُرجع null. || document.getElementById("test").innerHTML = "hi"; || lec4-s50
+PRAC: اكتب زرّين: الأول ينزل الصفحة 50px والثاني يحركها يميناً 100px باستخدام scrollBy. || html || <div onclick="window.scrollBy(0, 50)">Scroll down</div>\n<div onclick="window.scrollBy(100, 0)">Scroll right</div> || من Lab 4 Q3. يجب أن تكون الصفحة أكبر من النافذة (body height:7500px; width:5000px). || lab4-q3
+PRAC: اكتب onmouseover يكبّر المربع growing إلى 300×300 ويلوّنه من مصفوفة، و nextChange يعيده 100×100 ويزيد الفهرس. || js || var divColor = ["yellow", "blue", "green"];\nvar i = 0;\ngrowing.onmouseover = function() {\n  this.style.background = divColor[i];\n  this.style.width = '300px';\n  this.style.height = '300px';\n};\nfunction nextChange() {\n  i = (i + 1) % divColor.length;\n  document.getElementById("growing").style.width = '100px';\n  document.getElementById("growing").style.height = '100px';\n} || مختصر من Lab 4 Q4 (المصفوفة الأصلية 12 لوناً). مع `<div id="growing" onmouseleave="nextChange()">`. || lab4-q4

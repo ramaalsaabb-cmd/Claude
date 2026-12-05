@@ -1,0 +1,339 @@
+id: battle
+kind: battle
+badge: FINAL BATTLE • AVENGERS TOWER
+short: Final Battle
+en: Final Battle — Complete Revision
+ar: المعركة النهائية — المراجعة الشاملة
+file: كل المحاضرات والمعامل
+hero: CA
+c1: #141414
+c2: #c8102e
+tag: كل الأبطال في ساحة واحدة: ملخص كل محاضرة، جداول المقارنة، الأوامر والصياغة، مراجعة المعامل، ثم ساحة الأسئلة (MCQ و صح/خطأ وإكمال الكود واكتشاف الخطأ وأسئلة عملية) والمسرد الكامل.
+---
+>CA هذه الصفحة **لا تضيف** معلومات جديدة: كل سطر هنا مأخوذ من المحاضرات والمعامل، وكل قسم فيه روابط إلى الشرائح الأصلية. في الأسفل: المسرد التلقائي وساحة الأسئلة.
+>DP نصيحة ديدبول: لا تقرأ هذه الصفحة بدل المحاضرات… اقرأها **بعدها**. أنا أعرف أنك ستفعل العكس.
+
+@S 1|Revision — Lecture 1: HTML|IM
+- HTML = HyperText Markup Language، لغة **توصيف** (markup) لا لغة برمجة؛ الإصدار الحالي HTML5.
+- المستند: `<!DOCTYPE html>` ← `<html>` ← `<head>` (title, meta) + `<body>`.
+- `<br>` سطر جديد، و `<hr>` خط أفقي.
+- الخصائص العامة (core attributes): id و title و class و style.
+- العناوين h1–h6، والتنسيق (b, i, u)، والتعليقات `<!-- -->`، والتجميع: div (block) و span (inline).
+- meta: name/content (keywords, description, author) و http-equiv="refresh".
+- الجداول: table, caption, tr, th, td، والدمج بـ colspan و rowspan.
+- القوائم: ul (نقاط)، ol (أرقام)، والتداخل بوضع قائمة داخل li.
+- الروابط: `<a href>`، و target (_blank و _self)، والروابط الداخلية `#id`، والصورة كرابط.
+- النماذج: form (action, method)، input بأنواعه، textarea، select/option، والأزرار submit/reset/button.
+- HTML5: عناصر دلالية (header, nav, section, article, aside, footer, figure)، أنواع input جديدة (email, date, color, range…)، audio و video.
+REF: lec1-s5=HTML, lec1-s8=Document, lec1-s23=Tables, lec1-s31=Forms, lec1-s40=HTML5
+
+@S 2|Revision — Lecture 2: CSS|ST
+- CSS تفصل **الشكل** عن **المحتوى**. القاعدة: `selector { property: value; }`.
+- المحددات: type (p)، descendant (div p)، class (.x)، id (#x)، attribute ([type="text"])، والتجميع (h1, h2).
+- طرق الإدراج: **inline** (style=)، **embedded** (`<style>` في head)، **external** (`<link rel="stylesheet" href>`).
+- الأولوية: Inline > Embedded > External.
+- Box model: content ← padding ← border ← margin.
+- الوحدات: px و pt و cm و mm و in و em (نسبي لحجم الخط).
+- الخطوط: font-family و font-style و font-variant و font-size و font-weight، والاختصار font.
+- الروابط: الحالات a:link و a:visited و a:hover و a:active.
+REF: lec2-s4=Syntax, lec2-s7=Selectors, lec2-s18=Inclusion, lec2-s21=Box model, lec2-s29=Overriding
+
+@S 3|Revision — Lecture 3: JavaScript|SM
+- JavaScript لغة سكربت تعمل في **المتصفح** (client-side) وتجعل الصفحات تفاعلية.
+- الإدراج: داخل `<script>` في head أو body، أو ملف خارجي `<script src="x.js">`.
+- المخرجات: innerHTML و document.write() و window.alert().
+- الأنواع: number, string, boolean, object, undefined… و typeof يكشف النوع.
+- المتغيرات: var (نطاق الدالة/عام)، let و const (نطاق الكتلة، منذ 2015).
+- العوامل: الحسابية، المقارنة (== و ===)، المنطقية، typeof و instanceof.
+- الدوال `function name(params){…}` والأحداث (onclick, onsubmit, onmouseover, onload…).
+- JavaScript تغيّر style، وتتحقق من النماذج (return false يمنع الإرسال).
+- textContent (نص حرفي) مقابل innerHTML (يفسّر الوسوم).
+REF: lec3-s3=Introduction, lec3-s13=Datatypes, lec3-s25=Functions, lec3-s32=Validation, lec3-s35=let vs var
+
+@S 4|Revision — Lecture 4: DOM and the Browser|DS
+- DOM = تمثيل المستند كشجرة كائنات (عقد) تستطيع JavaScript قراءتها وتعديلها.
+- الوصول: getElementById، getElementsByTagName، getElementsByClassName، querySelector/querySelectorAll، والخصائص document.forms و anchors و images…
+- getElementsBy… تُرجع HTMLCollection، و querySelectorAll و getElementsByName تُرجعان NodeList.
+- التعديل: innerHTML، setAttribute / element.attribute = …، element.style.property.
+- الإنشاء: createElement ثم appendChild.
+- الأحداث: في HTML (onclick=…) أو بالـ DOM (element.onclick = function…)، و load و onchange.
+- كائن window: alert, confirm, prompt, open, close, print, scrollBy, scrollTo…
+- الأخطاء: RangeError و ReferenceError و SyntaxError و TypeError و URIError.
+REF: lec4-s5=Document representation, lec4-s13=Finding elements, lec4-s23=Create elements, lec4-s38=Object hierarchy, lec4-s47=Errors
+
+@S 5|Revision — Lecture 5: Ethics and Security|BW
+- مبادئ W3C الأخلاقية للويب، وقضايا مثل الخصوصية (مثال Cambridge Analytica).
+- OWASP Top 10 (2025): A01 Broken Access Control، A02 Security Misconfiguration، A03 Supply Chain، A04 Cryptographic Failures، A05 Injection، A06 Insecure Design، A07 Authentication Failures، A08 Integrity، A09 Logging، A10 Exceptional Conditions.
+- **SQL Injection:** إدخال كود SQL عبر المدخلات؛ الوقاية بالجمل المُعدّة (Prepared Statements) والاستعلامات ذات المعاملات (Parameterized Queries).
+- **CSRF:** يخدع المتصفحَ لإرسال طلب باسم مستخدم مسجّل الدخول؛ الوقاية برمز تحقق سري عشوائي (CSRF token) فريد لكل جلسة يُضاف كحقل مخفي في النماذج.
+- **XSS:** حقن سكربت يُنفَّذ في متصفح الضحية: Stored و Reflected و DOM-Based؛ الوقاية بترشيح (filtering) كل إدخال خارجي لأنه غير موثوق، وتجنب الدوال الخطرة مثل innerHTML و document.write مع المدخلات واستخدام البديل الآمن textContent.
+REF: lec5-s3=W3C principles, lec5-s10=OWASP 2025, lec5-s15=Injection, lec5-s22=CSRF, lec5-s26=XSS, lec5-s34=Preventing XSS
+
+@S 6|Revision — Lecture 6: Server Scripting PHP|BE
+- PHP لغة سكربت **على الخادم**؛ الكود بين `<?php … ?>`، والمتغيرات تبدأ بـ `$`، والسطر ينتهي بـ `;`.
+- الأنواع وتحويلها: settype() (يغيّر المتغير) والـ casting `(int)` `(double)` (مؤقت)، و gettype().
+- العوامل: `.` للربط، `==` و `===`، والمقارنة على النصوص بـ strcmp().
+- المصفوفات: مفهرسة وترابطية، array()، و foreach ($a as $k => $v).
+- التعابير النمطية: preg_match(pattern, string, $match)، والفئات [ ] و [^ ] و [[:alpha:]]، والمحددات * + ? {n} {n,} {n,m}، والمعدّل i، وحدود الكلمات \b.
+- النماذج: $_POST و $_GET (superglobals)، و die() لإيقاف التنفيذ.
+- Cookies: setcookie(name, value, expire)، session مقابل persistent.
+- قواعد البيانات: mysqli_connect ← mysqli_select_db ← mysqli_query ← mysqli_fetch_row/assoc ← mysqli_num_rows ← mysqli_close.
+REF: lec6-s6=PHP intro, lec6-s13=Converting, lec6-s24=Regex, lec6-s40=Superglobals, lec6-s55=Cookies, lec6-s62=Database
+
+@S 7|Revision — Lecture 7: XML|SW
+- XML (W3C، 1996) لغة لإنشاء لغات توصيف خاصة لوصف **البيانات**.
+- المستند: prolog (تصريح XML + تعليمات معالجة + تعليقات) و body (عنصر جذر **واحد**).
+- Well-formed: جذر واحد، وسوم بداية ونهاية، تداخل صحيح، حساسية للأحرف، قيم الخصائص بين علامات تنصيص.
+- Valid: يطابق DTD أو schema. كل valid هو well-formed.
+- أسماء العناصر: تبدأ بحرف أو _، بلا مسافات، ولا تبدأ بـ xml.
+- Namespaces: بادئة + `xmlns:prefix="URI"` لحل تضارب الأسماء.
+- DTD: `<!ELEMENT>` و `<!ATTLIST>`، المؤشرات + * ?، و #PCDATA و CDATA و EMPTY، و #IMPLIED و #REQUIRED و #FIXED.
+- Schema: مستند XML يحدد أنواع البيانات (xs:string, xs:int, xs:date…).
+- MathML: math, mn, mo, mi, msup, msub, mfrac, mrow, msqrt, msubsup.
+REF: lec7-s3=Overview, lec7-s11=Well-formed, lec7-s29=Namespaces, lec7-s34=DTD, lec7-s47=Schema, lec7-s54=MathML
+
+@S 8|Comparison tables (1) — HTML / CSS / JS|BW
+@H طرق إدراج CSS
+| المقارنة | Inline | Embedded | External |
+| المكان | خاصية style في الوسم | `<style>` داخل head | ملف .css + `<link>` |
+| النطاق | عنصر واحد | صفحة واحدة | عدة صفحات |
+| الأولوية | الأعلى | متوسطة | الأدنى |
+@H var مقابل let
+| المقارنة | var | let |
+| النطاق | الدالة أو عام | الكتلة { } |
+| بعد كتلة if | مرئي | ReferenceError |
+@H innerHTML مقابل textContent
+| المقارنة | innerHTML | textContent |
+| يفسّر الوسوم | نعم | لا |
+| مع مدخلات المستخدم | خطر XSS | أكثر أماناً |
+@H HTMLCollection مقابل NodeList
+| المقارنة | HTMLCollection | NodeList |
+| يحتوي | عناصر فقط | عقد (عناصر، خصائص، نصوص) |
+| الوصول | name أو id أو index | index فقط |
+| من يُرجعه | getElementsByClassName / TagName | querySelectorAll / getElementsByName |
+@H target في الروابط
+| القيمة | المعنى |
+| `_blank` | نافذة/تبويب جديد |
+| `_self` | نفس النافذة (الافتراضي) |
+REF: lec2-s29=CSS overriding, lec3-s36=var vs let, lec3-s37=textContent, lec4-s16=NodeList vs HTMLCollection
+
+@S 9|Comparison tables (2) — PHP / Security / XML|BW
+@H POST مقابل GET
+| المقارنة | POST | GET |
+| البيانات | في جسم الطلب | في الرابط بعد ? |
+| PHP | $_POST | $_GET |
+| حفظ في المفضلة | لا | نعم |
+| البيانات الحساسة | مناسب | غير مناسب |
+@H == مقابل === (PHP)
+| التعبير | == | === |
+| `50` مقارنةً بـ `"50"` | true | false (نوعان مختلفان) |
+@H settype مقابل casting
+| المقارنة | settype() | (type) casting |
+| يغيّر المتغير الأصلي؟ | نعم، دائماً | لا، قيمة مؤقتة |
+| "3.5 seconds" → double → int → string | "3" | (double) = 3.5 والمتغير يبقى "3.5 seconds" |
+@H Session cookie مقابل Persistent cookie
+| المقارنة | Session | Persistent |
+| تاريخ الانتهاء | غير محدد | محدد |
+| البقاء | حتى نهاية الجلسة | حتى التاريخ المحدد |
+@H أنواع XSS
+| المقارنة | Stored | Reflected | DOM-Based |
+| الحمولة | مخزّنة في الخادم | في URL/الطلب | في DOM المتصفح |
+| الخادم | يخزّن ويعيد | يعكس فوراً | لا دور له |
+@H Well-formed مقابل Valid
+| المقارنة | Well-formed | Valid |
+| الشرط | صياغة XML صحيحة | مطابقة DTD/schema |
+| العلاقة | قد لا يكون valid | دائماً well-formed |
+@H DTD مقابل Schema
+| المقارنة | DTD | Schema |
+| مستند XML؟ | لا | نعم |
+| أنواع البيانات | لا | نعم |
+@H #IMPLIED / #REQUIRED / #FIXED
+| الكلمة | المعنى |
+| #IMPLIED | اختيارية؛ غيابها لا يُبطل المستند |
+| #REQUIRED | يجب أن تكون موجودة |
+| #FIXED "v" | إن وُجدت يجب أن تساوي v، وإلا تُستخدم v افتراضياً |
+REF: lec6-s49=GET vs POST, lec6-s60=Cookies, lec5-s28=XSS types, lec7-s16=Well-formed vs Valid, lec7-s49=Schema, lec7-s41=#FIXED
+
+@S 10|Commands and syntax cheat sheet|IM
+@H HTML
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="keywords" content="pnu, it481">
+  <meta http-equiv="refresh" content="5">
+  <title>Title</title>
+  <link rel="stylesheet" type="text/css" href="style.css">
+  <script src="file.js"></script>
+</head>
+<body>
+  <h3 title="tooltip">Heading</h3>
+  <a href="page.html" target="_blank">link</a>
+  <img src="a.jpg" alt="text" width="100" height="100">
+  <table border="1"><caption>c</caption>
+    <tr><th>h</th><th>h</th></tr>
+    <tr><td colspan="2">merged</td></tr>
+  </table>
+  <form action="display.php" method="post">
+    <input type="text" name="n" size="30" maxlength="10" required>
+    <input type="radio" name="r" value="a" checked>
+    <select name="s"><option selected>1</option></select>
+    <input type="submit" value="Send">
+  </form>
+</body>
+</html>
+```
+@H CSS
+```css
+p { color: green; }            /* type */
+.right { text-align: center; } /* class */
+#heading { border: 3px dashed blue; padding: 10px; margin: 10px; }
+td.right { background-color: lightblue; }
+body { background-image: url('logo.png'); background-repeat: no-repeat; background-position: top right; }
+.box { position: absolute; top: 10px; left: 20px; z-index: 2; }
+h1 { text-shadow: 2px 2px 8px gray; text-decoration: underline; text-transform: uppercase; }
+#growing { transition: width 2s, height 2s, background 2s; }
+```
+@H JavaScript + DOM
+```js
+document.getElementById("id").innerHTML = "text";
+document.getElementsByTagName("input")[0].value;
+document.getElementsByClassName("c")[0].textContent = "x";
+document.querySelectorAll("p.intro");
+el.setAttribute("placeholder", "x");
+el.style.fontSize = "30px";
+var row = document.createElement("tr"); table.appendChild(row);
+document.forms["f1"]["n1"].value;
+window.scrollBy(0, 50);
+typeof x;  [1,2] instanceof Object;
+```
+@H PHP
+```php
+<?php
+$x = "50"; settype($x, "integer"); $d = (double) "3.5 s";
+print("a" . $x . "<br>");
+foreach ($arr as $key => $value) { print("$key is $value"); }
+strcmp("a", "b");                       // < 0
+preg_match("/^t\w+/i", $str, $match);   // 1 or 0, $match[0]
+$name = $_POST["myname"]; $q = $_GET["q"];
+setcookie("name", "value", time() + 60*60*24*30);
+$conn = mysqli_connect("localhost", "root", "");
+mysqli_select_db($conn, "school");
+$result = mysqli_query($conn, "select * from students");
+while ($row = mysqli_fetch_row($result)) { /* ... */ }
+mysqli_num_rows($result); mysqli_close($conn);
+?>
+```
+@H XML / DTD / Schema
+```dtd
+<!ELEMENT letter (contact+, salutation, paragraph+, closing, signature)>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT flag EMPTY>
+<!ATTLIST flag gender (M | F) "M">
+<!ATTLIST contact type CDATA #IMPLIED>
+<!ATTLIST address zip CDATA #FIXED "01757">
+```
+```xml
+<?xml version="1.0"?>
+<!DOCTYPE letter SYSTEM "letter.dtd">
+<h:table xmlns:h="http://www.abc.com/TR/html4/">…</h:table>
+<xs:element name="to" type="xs:string"/>
+```
+! هذه البطاقة **تجميع** لصياغات وردت في المحاضرات والمعامل (بعض الأسطر مختصرة أو مدمجة للمراجعة)؛ كل سطر فيها مذكور في شريحة أو حل معمل.
+
+@S 11|Lab revision — the essential code of every lab|CY
+| المعمل | ما يجب أن تكتبه من الذاكرة |
+| [[lab1-q1.10|Lab 1]] | جدول بـ colspan يجمع إلى 6 أعمدة؛ قائمة ul داخل li؛ نموذج بـ size و maxlength و required؛ radio بنفس name؛ روابط #top/#bottom |
+| [[lab2-q1c|Lab 2]] | نفس التنسيق بثلاث طرق؛ `td.right`؛ background-image في الزاوية؛ z-index مع position:absolute |
+| [[lab3-q3|Lab 3]] | `change(_text)` في ملف خارجي **بلا وسوم script**؛ typeof (string/number/undefined/object/function/true)؛ التحقق بـ document.forms |
+| [[lab4-q1|Lab 4]] | فهارس getElementsByTagName؛ setAttribute؛ createCanvas بحلقتين و appendChild؛ scrollBy نسبي؛ `i=(i+1)%length` |
+| [[lab5-q5|Lab 5]] | === مع "50"؛ settype مقابل casting؛ foreach => ؛ swap بـ strcmp؛ 12 نمط regex؛ POST/GET؛ mysqli |
+| [[lab6-q1|Lab 6]] | letter.xml مطابق للـ DTD؛ الفرقان النظريان؛ msubsup + msqrt |
+@H أشهر الأخطاء المُكتشفة في الحلول الرسمية (اعرفها حتى لا تكررها)
+- Lab 1: content="100" بدل 1 للتحديث كل ثانية؛ `_blanck`؛ `<p><Comments:`؛ basketball 60 مقابل 40.
+- Lab 2: solid بدل dashed؛ q2styles.css مقابل q2style.css؛ `<body>` مكرر.
+- Lab 3: `<script>` داخل external.js ← SyntaxError يعطّل الملف كله؛ `change(')`؛ "Sucesss".
+- Lab 4: المتغير tbody هو في الحقيقة table؛ " purple" بمسافة (يعمل).
+- Lab 5: var_dump يطبع bool(false) وليس "boolean"؛ `$match[0]` بعد مطابقة فاشلة ← Warning في PHP 8.
+- Lab 6: علامة تنصيص منحنية في DOCTYPE الـ MathML؛ letter.xml بلا DOCTYPE يربطه بالـ DTD.
+REF: links=Lecture ↔ Lab map
+
+@S 12|Complete code examples (full mini-projects)|DS
+@H مثال متكامل 1 — HTML + CSS خارجي + JS خارجي (Lab 2 + Lab 3)
+```html index.html
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Mini project</title>
+  <link rel="stylesheet" type="text/css" href="q1style.css">
+  <script src="external.js"></script>
+</head>
+<body>
+  <p id="extpara">Hello World</p>
+  <p id="test">hello world</p>
+  <button type="button" onclick="change('success')">Try me</button>
+</body>
+</html>
+```
+```css q1style.css
+#extpara {
+  font-family: 'times new roman';
+  font-size: 20px;
+  font-weight: bold;
+  color: green;
+  text-shadow: 2px 2px 8px Gray;
+}
+```
+```js external.js
+function change(_text){
+  document.getElementById("test").innerHTML = _text;
+  document.getElementById("test").style.fontSize = '30px';
+  document.getElementById("test").style.background = '#ff5500';
+  document.getElementById("test").style.border = '6px solid blue';
+}
+```
+@H مثال متكامل 2 — نموذج HTML + PHP مع تحقق (Lab 5 Ex6)
+```html form.html
+<form method="get" action="displayget.php">
+  <p>Name <input type="text" name="myname"/></p>
+  <p>Phone <input type="text" name="myphone"/></p>
+  <p>Email <input type="text" name="myemail"/></p>
+  <input type="submit" value="Display"/>
+</form>
+```
+```php displayget.php
+<?php
+foreach($_GET as $k => $v)
+{
+    if ($v=="")
+        print ("The field $k must be filled<br>");
+}
+print("Your name: ".$_GET["myname"]."<br>");
+print("Your phone: ".$_GET["myphone"]."<br>");
+print("Your email: ".$_GET["myemail"]."<br>");
+?>
+```
+@H مثال متكامل 3 — XML + DTD (Lab 6 Q1 مع الربط)
+```xml letter.xml
+<?xml version="1.0"?>
+<!DOCTYPE letter SYSTEM "letter.dtd">
+<letter>
+  <contact type="sender">
+    <name>Jane Doe</name>
+    <address1>Box 12345</address1>
+    <address2>15 Any Ave.</address2>
+    <city>Othertown</city>
+    <state>Otherstate</state>
+    <zip>67890</zip>
+    <phone>555-4321</phone>
+    <flag gender="F"/>
+  </contact>
+  <salutation>Dear Sir:</salutation>
+  <paragraph>Please visit our website for availability and pricing.</paragraph>
+  <closing>Sincerely,</closing>
+  <signature>Ms. Jane Doe</signature>
+</letter>
+```
+! هذه الأمثلة **مُجمَّعة** من الحلول الرسمية (Lab 2 Q1c، Lab 3، Lab 5 Ex6، Lab 6 Q1) مع تصحيح الأخطاء المذكورة؛ الرأس `<!DOCTYPE letter SYSTEM …>` مُضاف للتحقق. تم التحقق من مثال XML بـ xmllint.

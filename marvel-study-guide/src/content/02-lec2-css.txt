@@ -1,0 +1,478 @@
+id: lec2
+kind: lecture
+badge: LECTURE 2 • ISSUE #02
+short: L2 CSS
+en: Lecture 2: CSS
+ar: المحاضرة 2: أوراق الأنماط CSS
+file: chap2-CSS.pptx
+hero: ST
+c1: #0a6cff
+c2: #4d94ff
+tag: ستورم تتحكم في الطقس، وأنت ستتحكم في مظهر الصفحة: المحددات (Selectors)، طرق تضمين CSS، الوحدات، الأولوية، الخطوط، وحالات الروابط. (39 شريحة)
+---
+@S 1|Faculty of Computer and Information Sciences|X
+كلية علوم الحاسب والمعلومات — قسم تقنية المعلومات. شريحة غلاف بلا محتوى علمي.
+
+@S 2|Web Systems and Technologies — IT 481 T — Lecture 2: CSS|X
+مقرر أنظمة وتقنيات الويب `IT 481 T` — المحاضرة الثانية: **CSS**.
+
+@S 3|Introduction|X
+- **أوراق الأنماط المتتالية** Cascading Style Sheets (`CSS`) هي **لغة تصميم** (design language).
+- هدفها تبسيط عملية جعل صفحات الويب **جذابة/قابلة للعرض** (presentable).
+- باستخدام CSS نتحكم في: لون النص، نمط الخطوط، المسافات بين الفقرات، وصور أو ألوان الخلفية المستخدمة.
+- الأكثر شيوعاً أن تُدمج CSS مع لغات التوصيف مثل HTML.
+= CSS :: Cascading Style Sheets — لغة تصميم تتحكم في مظهر صفحات الويب (ألوان، خطوط، مسافات، خلفيات).
+~ HTML تبني الهيكل، و CSS تُلبسه البدلة والألوان.
+
+@S 4|Syntax|BE
+قاعدة النمط (style rule) تتكون من **ثلاثة أجزاء**:
+= Selector :: المحدِّد — وسم HTML الذي سيُطبق عليه النمط (`<h1>`، `<table>`، `<p>` …).
+= Property :: الخاصية — نوع من صفات وسم HTML (color، border، …).
+= Value :: القيمة — تُسند إلى الخصائص.
+```css
+table  { border:   1px solid blue ;  }
+```
+>BE هنا: `table` هو المحدد، `border` هو الخاصية، و `1px solid blue` هي القيمة. القاعدة = selector { property: value; }
+
+@S 5|Colors|ST
+- توجد عدة طرق لتحديد الألوان في CSS.
+- أكثر طريقتين كفاءة: **الست عشري** (hexadecimal) و**الألوان المسماة** (named colors).
+- الألوان الست عشرية نوعان: **ثلاثيات RGB** (RGB triplets) و**الاختصار** (shorthand).
+- المرجع: `https://www.w3schools.com/Colors/colors_hexadecimal.asp`
+IMG: لقطة لأداة "Hex Calculator" تعرض اللون `#cc0000` = `rgb(204, 0, 0)` = `hsl(0, 100%, 40%)` مع منزلقات R و G و B.
+
+@S 6|Shorthand Hex Colors|BB
+- يمكن اختصار ثلاثيات RGB إذا كان كل زوج من الأحمر والأخضر والأزرق مكوناً من **حرفين متماثلين**.
+- نختصر كل قناة لون بحرف واحد بدلاً من حرفين متماثلين.
+- `#ffcc00` يصبح `#fc0`.
+```css
+.orange {color:#ff6600;}
+/* becomes this: */
+.orange {color:#f60;}
+```
+- المرجع: `https://www.w3schools.com/colors/colors_names.asp`
+>BB قاعدة الحساب: `ff`→`f`، `66`→`6`، `00`→`0`. لكن `#ff6601` لا يُختصر لأن `01` ليسا حرفين متماثلين.
+
+@S 7|Selectors|X
+يمكن تعريف المحددات بطرق مختلفة:
+- محددات النوع (Type selectors)
+- المحددات المتفرعة/الأحفاد (Descendant selectors)
+- محددات الفئة (Class selectors)
+- محددات المعرّف (ID selectors)
+- محددات الخصائص (Attribute selectors)
+
+@S 8|Type Selectors|IM
+- تسمى أحياناً **محدد نوع العنصر** (Element Type Selector).
+- تختار **كل** العناصر التي تحمل اسم العنصر المحدد.
+```html
+<head>
+<style>
+h1 { color: #36CFFF; }
+</style>
+</head>
+<!--to give a color to all headings of size 1-->
+<body>
+<h1>This an h1 element</h1>
+<h2>This an h2 element</h2>
+</body>
+```
+IMG: المخرجات: "This an h1 element" بلون أزرق سماوي، و "This an h2 element" باللون الأسود العادي لأن القاعدة تخص h1 فقط.
+
+@S 9|Descendant Selectors|DS
+- لتطبيق قاعدة نمط على عنصر معيّن **فقط عندما يقع داخل** عنصر معيّن.
+```css
+p em { color: red; }
+```
+- هذه القاعدة تُطبق على العنصر `<em>` فقط عندما يكون داخل الوسم `<p>`.
+```html
+<p>You <em>have</em> to hurry up!</p>
+<h3>We <em>cannot</em> live like this.</h3>
+```
+IMG: المخرجات: كلمة "have" حمراء (لأنها داخل p)، أما "cannot" فليست حمراء (لأنها داخل h3).
+>DS المسافة بين `p` و `em` هي العلاقة: "em الذي هو حفيد/ابن لـ p".
+
+@S 10|Class Selectors|IM
+- كل العناصر التي تحمل هذه الفئة (class) ستُنسق وفق القاعدة المعرّفة.
+```html
+<style>
+.red { color: #FF0000; }
+.bold {font-weight: bold;} </style>
+```
+- هذه القاعدة تعرض المحتوى باللون الأحمر لكل عنصر خاصيته class تساوي red في المستند.
+- يمكن تطبيق **أكثر من محدد فئة** على عنصر واحد (بفصلها بمسافة).
+```html
+<div class=red>This division will be styled by the class red </div>
+<p class="red bold">
+This paragraph will be styled by the classes red and bold.
+</p>
+```
+المثال الكامل كما في الشريحة:
+```html
+<style>
+.red {color:red;}
+.bold {font-weight: bold;}
+}
+</style>
+<body>
+<div class=red> This division will be styled by the class red  </div>
+<p class="red bold">
+This paragraph will be styled by the classes red and bold.
+</p>
+</body>
+```
+! في المثال الكامل يوجد قوس إغلاق زائد `}` بعد قاعدة `.bold`. المتصفح يتجاهله غالباً، لكنه خطأ صياغي لا يجب نسخه.
+XX في CSS اسم الفئة يُسبق بنقطة `.red`، وفي HTML يُكتب بدون نقطة `class="red"`.
+
+@S 11|ID Selectors|IM
+- يمكن تعريف قواعد نمط بناءً على خاصية `id` للعناصر. كل العناصر التي تحمل هذا المعرّف ستُنسق وفق القاعدة.
+- المثال 1:
+```html
+<style> #red { color: red; } </style>
+<div id=red> > this division has an id </div>
+```
+- هذه القاعدة تعرض باللون الأحمر محتوى كل عنصر خاصيته id تساوي red.
+```html
+<style>
+#red { color: red; font-weight:bold; }
+</style>
+<body>
+<div id=red> this division has an id</div>
+<p id=red> this a paragraph also with id equal to red</p>
+</body>
+```
+```html
+<style>
+h1 #red { color: #FF0000; }
+h1#red { color: #FF0000; }
+</style>
+<body>
+<h1> <span id=red> this a paragraph </span> also with id equal to red</h1>
+<h1 id=red> this division has an id</h1>
+</body>
+```
+! الشريحة تستخدم `id=red` لأكثر من عنصر في نفس الصفحة، رغم أن الشريحة 12 من المحاضرة 1 تقول إن `id` يميّز العنصر **بشكل فريد**. المتصفح يطبّق النمط على الجميع عملياً، لكن تكرار المعرّف مخالف لمبدأ التفرد.
+REF: lec1-s12=Core attributes: id
+
+@S 12|ID Selectors — Example 2|BW
+```css
+h1#red { color: #FF0000; }
+```
+- هذه القاعدة تعرض باللون الأحمر **فقط** عناصر `<h1>` التي خاصيتها id تساوي red: `<h1 id=red></h1>`
+```html
+<style>
+h1 #red { color: #FF0000; }
+h1#red { color: #FF0000; }
+h1.class2{ color: #FF0000; }
+</style>
+<body>
+<h1> <span id=red> this a span element </span> also with id equal to red</h1>
+<h1 id=red> this heading has an id equal to red</h1>
+<h1 class=class2> this heading has a classequal to class2</h1>
+</body>
+```
+| المحدد | المعنى |
+| `h1 #red` (بمسافة) | عنصر id=red يقع **داخل** h1 (محدد أحفاد) |
+| `h1#red` (بدون مسافة) | عنصر h1 **نفسه** الذي id=red |
+| `h1.class2` | عنصر h1 نفسه الذي class=class2 |
+>BW المسافة تغيّر المعنى بالكامل: مع المسافة "داخل"، وبدونها "نفس العنصر".
+
+@S 13|Exercise|SM
+اشرح المحددات التالية:
+```html
+<style>
+#red h2 { color: red; }
+.myClass img {border: solid;}
+table .f {height: 100px;}
+</style>
+<div id=red>
+<h2> I am a heading</h2>
+</div>
+<h2 > my heading </h2>
+```
+{{sol اكشف الحل (الشرح مولّد من قواعد الشرائح 9–12 لما لم تشرحه الشريحة 14)
+- `#red h2`: كل عناوين h2 داخل عنصر id=red تكون حمراء. (هذا ما تشرحه الشريحة 14)
+- `.myClass img`: كل صورة `img` تقع داخل عنصر له class=myClass تأخذ حداً `border: solid`. (حل مولّد)
+- `table .f`: كل عنصر له class=f ويقع داخل `table` يكون ارتفاعه 100px. (حل مولّد)
+- النتيجة على الكود: "I am a heading" حمراء لأنها داخل `div id=red`، و "my heading" ليست حمراء.
+}}
+
+@S 14|Exercise — answer|X
+اشرح المحدد التالي: `#red h2 { color: red; }`
+- كل عناوين المستوى الثاني (level 2 headings) ستُعرض باللون الأحمر **عندما تقع داخل** وسوم خاصيتها id تساوي red.
+IMG: المخرجات: "I am a heading" باللون الأحمر، و "my heading" بالأسود.
+
+@S 15|Attribute Selectors|IM
+- يمكن تطبيق الأنماط على عناصر HTML ذات **خصائص معيّنة**.
+```css
+input[type="text"]{ color: red; }
+```
+- يطابق كل عناصر `input` التي لها خاصية type قيمتها text.
+```html
+<input type=text name=first>
+<input type=password name=p>
+```
+```css
+img[src="flower.jpg"] {border: 1px solid gray;}
+```
+```html
+<img src=flower.jpg alt=Gift>
+```
+>SM الحقل الأول (text) سيكتب بالأحمر، أما حقل password فلا يتأثر.
+
+@S 16|Multiple Style Rules|IM
+لدمج عدة خصائص وقيمها في **كتلة واحدة**:
+```css
+h1 {
+color: #36C;    font-weight: normal;
+text-transform: lowercase;
+}
+```
+REF: lec2-s6=shorthand #36C
+
+@S 17|Grouping Selectors|IM
+- يمكن تطبيق نمط على **عدة محددات** معاً بفصلها **بفاصلة** (comma).
+```html
+<style>
+#content, .footer, img {
+position: absolute;
+left: 310px;
+width: 200px; } </style>
+<p id=content> this is a positioned paragraph </p>
+```
+| الرمز بين المحددات | المعنى |
+| فاصلة `h1, p` | تجميع: القاعدة تُطبق على h1 **و** p |
+| مسافة `p em` | أحفاد: em **داخل** p |
+
+@S 18|CSS inclusion|X
+هناك 3 طرق لربط الأنماط بمستند HTML:
+- **Embedded CSS** (مضمّنة) — باستخدام العنصر `<style>`.
+- **Inline CSS** (داخل السطر) — باستخدام الخاصية `style`.
+- **External CSS** (خارجية) — باستخدام العنصر `<link>`.
+REF: lab2-q1=Lab 2 Q1 (all three ways)
+
+@S 19|Embedded CSS|IM
+- Embedded CSS: لوضع قواعد CSS داخل مستند HTML باستخدام العنصر `<style>`.
+- يوضع هذا الوسم داخل الوسمين `<head>...</head>`.
+- القواعد المعرّفة بهذه الصيغة تُطبق على **كل** العناصر المتاحة في المستند.
+```html
+<head>
+<style type="text/css" media="...">
+Style Rules
+............
+</style>
+</head>
+```
+
+@S 20|Embedded CSS — example|IM
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<style type = "text/css" media = "all">
+body { background-color: linen; }
+h1 { color: maroon; margin-left: 40px; border: 3px solid;}
+</style>
+</head>
+<body>
+<h1>This is a heading
+</h1>
+<p>This is a paragraph.
+</p>
+</body>
+</html>
+```
+- الشريحة تشير إلى أن `type` و `media` **اختيارية** (optional).
+IMG: المخرجات: خلفية بلون linen، وعنوان بلون maroon مزاح 40px من اليسار ومحاط بحد 3px، ثم فقرة عادية.
+
+@S 21|Box model|ST
+@D boxmodel
+IMG: الشريحة صورة فقط لمخطط نموذج الصندوق: Margin ثم Border ثم Padding ثم Content، ولكل منها Top و Right و Bottom و Left.
+REF: lab2-q2=Lab 2 Q2 border/padding/margin
+
+@S 22|Inline CSS|IM
+- نستخدم الخاصية `style` لأي عنصر HTML لتعريف قواعد النمط.
+- هذه القواعد تُطبق على **ذلك العنصر فقط**.
+- الصيغة العامة: `<element style = "...style rules....">`
+```html
+<html>
+<head>
+</head>
+<body>
+<h1 style = "color:#36C;"> This is inline CSS </h1>
+</body>
+</html>
+```
+IMG: المخرجات: العنوان "This is inline CSS" بلون أزرق `#36C`.
+
+@S 23|External CSS|IM
+- يمكن استخدام العنصر `<link>` لتضمين ملف أنماط خارجي في مستند HTML.
+- ورقة الأنماط الخارجية ملف نصي منفصل بامتداد `.css`.
+- يُضمّن هذا الملف في أي مستند HTML باستخدام `<link>`.
+- الصيغة العامة لتضمين ملف CSS خارجي:
+```html
+<head> <link  rel= "stylesheet" type = "text/css" href = "..." media = "..." /> </head>
+```
+! الشريحة تكتب `rel= “stylesheet"` بعلامة تنصيص منحنية في البداية؛ في الملف الحقيقي يجب أن تكون علامتا التنصيص مستقيمتين.
+
+@S 24|<link> attributes|X
+| Attribute | الوصف |
+| `rel` | **إلزامي** (Required). يحدد العلاقة بين المستند الحالي والمستند المرتبط. |
+| `type` | يحدد نوع الوسائط (media type) للمستند المرتبط. |
+| `href` | **إلزامي** (Required). يحدد موقع المستند المرتبط. |
+| `media` | **اختياري** (Optional). يحدد الجهاز الذي سيُعرض عليه المستند المرتبط. القيم الممكنة: all, print, screen, speech |
+
+@S 25|External CSS — Example|IM
+لنفترض ملف أنماط بسيط اسمه `mystyle.css` يحتوي القواعد التالية:
+```css mystyle.css
+h1, h2, h3 {
+color: #36C;
+font-weight: normal;
+letter-spacing: 0.1em;
+text-transform: lowercase;
+/* This is a css comment */ }
+```
+- ضمّن هذا الملف `mystyle.css` في أي مستند HTML:
+```html
+<head>
+<link rel="stylesheet" type="text/css" href="mystyle.css">
+</head>
+```
+= /* ... */ :: صيغة التعليق في CSS (مختلفة عن تعليق HTML `<!-- -->`).
+
+@S 26|External CSS — result|IM
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="mystyle.css">
+</head>
+<body>
+<h3>I am formatted with a linked style sheet</h3>
+<p>but not me !</p>
+</body>
+</html>
+```
+IMG: المخرجات: "i am formatted with a linked style sheet" بأحرف صغيرة ولون أزرق (بسبب text-transform: lowercase)، و "but not me !" بالأسود العادي.
+
+@S 27|CSS Units|BB
+| Unit | الوصف |
+| `cm` | سنتيمترات (centimeters) |
+| `mm` | مليمترات (millimeters) |
+| `in` | بوصات (inches) — `1in = 96px = 2.54cm` |
+| `px` | بكسلات (pixels) — `1px = 1/96th of 1in` |
+| `pt` | نقاط (points) — `1pt = 1/72 of 1in` |
+| `em` | نسبي إلى حجم خط العنصر (font-size): `2em` تعني ضعفي حجم الخط الحالي |
+= em :: وحدة نسبية = مضاعف حجم خط العنصر الحالي.
+
+@S 28|em example|BB
+```html
+<head>
+<style>
+div {
+font-size: 30px;
+border: 1px solid ;
+}
+span {   font-size: 0.5em; }
+</style> </head>
+<body>
+<div>The font-size of the div element is set to 30px. <span>The span element inside the div element has a font-size of 0.5em, which equals to 0.5x30 = 15px</span>.</div>
+</body>
+```
+>BB الحساب: span داخل div، وحجم خط div = 30px، إذن `0.5em = 0.5 × 30 = 15px`.
+IMG: المخرجات: نص div كبير (30px) ونص span بنصف الحجم (15px) داخل نفس الإطار.
+
+@S 29|CSS Rules Overriding|DS
+تحدثنا عن 3 طرق لتضمين الأنماط. هذه قاعدة **تجاوز** (override) أي قاعدة:
+- أي نمط **inline** يأخذ **أعلى أولوية**؛ فيتجاوز أي قاعدة معرّفة داخل `<style>...</style>` أو في أي ملف خارجي.
+- أي قاعدة داخل `<style>...</style>` تتجاوز القواعد المعرّفة في الملف الخارجي.
+- القواعد في الملف الخارجي تأخذ **أدنى أولوية**، ولا تُطبق إلا إذا لم تنطبق القاعدتان السابقتان.
+@D cascade
+>DP احفظها: **I-E-E** — Inline يهزم Embedded يهزم External. أقرب نمط للعنصر يفوز.
+
+@S 30|Fonts|X
+= font-family :: لتغيير وجه/نوع الخط.
+= font-style :: لجعل الخط مائلاً italic أو oblique.
+= font-variant :: لإنشاء تأثير الأحرف الكبيرة الصغيرة (small-caps).
+= font-weight :: لزيادة أو تقليل سماكة الخط (عريض/خفيف).
+= font-size :: لزيادة أو تقليل حجم الخط.
+= font :: خاصية مختصرة (shorthand) لتحديد عدة خصائص خط معاً.
+
+@S 31|Font Family – Font Style|IM
+```html
+<p style="font-family:georgia,garamond,serif;">
+This text is rendered in either georgia, garamond, or the default serif font </p>
+```
+- يُعرض النص بخط georgia، أو garamond إن لم يتوفر، أو الخط serif الافتراضي.
+- **Font Style**: القيم الممكنة normal و italic و oblique.
+```html
+<p style="font-style:italic;">
+This text will be rendered in italic style </p>
+```
+IMG: صورتان: النص الأول بخط georgia، والثاني مائل.
+
+@S 32|Font Variant|IM
+- `font-variant`: القيم الممكنة normal و inherit و small-caps و initial.
+```html
+<p style="font-variant:small-caps;">
+This text will be rendered in small caps  style </p>
+```
+IMG: المخرجات: النص بأحرف كبيرة صغيرة الحجم "THIS TEXT WILL BE RENDERED IN SMALL CAPS STYLE".
+
+@S 33|Font size|IM
+- الخاصية `font-size` تتحكم في حجم الخط. القيم الممكنة: xx-small, x-small, small, medium, large, x-large, xx-large, smaller, larger، أو الحجم بالبكسل أو بالنسبة المئوية %.
+```html
+<p style="font-size:20px;">This font size is 20 pixels</p>
+<p style="font-size:small;">
+This font size is small</p>
+<p style="font-size:large;">
+This font size is large</p>
+```
+! في الشريحة النص مقسوم "T" ثم "his font size is 20 pixels" بسبب كسر سطر في العرض؛ المقصود "This font size is 20 pixels".
+
+@S 34|Font Weight|IM
+- القيم الممكنة: bold, normal, bolder, lighter
+```html
+<p style="font-weight:bold;">This font weight is bold</p>
+<p style="font-weight:bolder;">This font weight is bolder</p>
+<p >This font weight is normal</p>
+<p style="font-weight:lighter;">This font weight is lighter</p>
+```
+
+@S 35|Shorthand Property|IM
+- يمكن استخدام الخاصية `font` لضبط كل خصائص الخط **دفعة واحدة**.
+- الخاصية `font` اختصار لـ: font-style, font-variant, font-weight, font-size, font-family
+- القيمتان `font-size` و `font-family` **إلزاميتان** (required).
+```html
+<p style="font:italic small-caps bold 15px georgia;">
+Applying all the properties on the text at once. </p>
+```
+>CY الترتيب: style ← variant ← weight ← size ← family. والأخيران لا غنى عنهما.
+
+@S 36|Links|X
+كيفية ضبط خصائص مختلفة للرابط التشعبي باستخدام CSS:
+= :link :: الروابط **غير المزارة** (unvisited).
+= :visited :: الروابط **المزارة** (visited).
+= :hover :: العنصر الذي يمر فوقه مؤشر الفأرة حالياً.
+= :active :: العنصر الذي ينقر عليه المستخدم حالياً.
+- عادة تُكتب كل هذه الخصائص في رأس مستند HTML (header part).
+
+@S 37|Links (cont.)|WV
+```html
+<style type="text/css">
+a:link {color: red}
+a:visited {color: green}
+a:hover {color: blue}
+a:active {color: pink}
+</style>
+<a href="http://www.pnu.edu.sa" > Princess Nourah University </a>
+```
+- `a:hover` **يجب** أن يأتي بعد `a:link` و `a:visited` في تعريف CSS ليكون فعّالاً.
+- `a:active` **يجب** أن يأتي بعد `a:hover`.
+XX ترتيب خاطئ = تأثير لا يعمل. الترتيب الصحيح: link ثم visited ثم hover ثم active.
+>DP جملة الحفظ: **L**o**V**e **HA**te — Link, Visited, Hover, Active.
+
+@S 38|Book Chapter / References|CA
+- Fundamentals of Web Development, 3rd edition — Randy Connolly, Ricardo Hoar, Pearson Education، الفصل 4.
+
+@S 39|THANK YOU|CA
+>CA راجع المحددات (7–17)، طرق التضمين وأولويتها (18–29)، والخطوط والروابط (30–37). ثم انطلق إلى معمل CSS.

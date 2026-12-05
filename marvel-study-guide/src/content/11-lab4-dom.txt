@@ -1,0 +1,360 @@
+id: lab4
+kind: lab
+badge: LAB 4 • DANGER ROOM
+short: Lab4 DOM
+en: Lab 4: DOM
+ar: المعمل 4: DOM
+file: Lab4_DOM.docx + Lab_4_DOM.pdf (الحل الرسمي) + LabDom-DynamicTable.docx (DynamicTable.js)
+hero: DS
+c1: #4b1d6e
+c2: #e0661b
+tag: دكتور سترينج يفتح بوابات DOM: تغيير الخصائص والأنماط، إنشاء جدول ديناميكي بـ createElement، التمرير بـ scrollBy، و transition مع مصفوفة ألوان.
+---
+@H أهداف المعمل وأدواته
+- **الهدف:** الوصول للعناصر بـ getElementsByTagName و getElementById و getElementsByClassName، تعديل الخصائص (setAttribute و .type و .value)، تعديل style، إنشاء عناصر ديناميكياً (createElement و appendChild)، كائن window (scrollBy)، وأحداث الفأرة مع CSS transition.
+- **الأدوات:** محرر + متصفح + Console (F12). السؤال 2 يحتاج **ملفين**: صفحة HTML و `DynamicTable.js`.
+- **مصادر الحل:** `Lab_4_DOM.pdf` (رسمي، صور كود)، و `LabDom-DynamicTable.docx` (كود DynamicTable.js المرفق).
+>DS الأسئلة هنا من نوع "املأ الجزء الناقص" (Fill the missing part): الكود معطى وفيه سطر `----code to be inserted here----` وعليك كتابة ما يوضع مكانه.
+REF: lec4-s10=HTML DOM
+
+@Q 1|Q1 — Change attributes inside validate()|DS
+SRC: Lab4_DOM.docx — Question 1
+EN: We consider the following html code. Fill the missing part by answering the questions below.
+**الترجمة:** لدينا كود HTML التالي. املأ الجزء الناقص بالإجابة عن الأسئلة أدناه.
+```html الكود المعطى
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset= "utf-8"><title>Change attributes</title>
+<script>
+function validate (){
+ -----------------code to be inserted here -----------------
+}
+</script>
+</head>
+<body>
+ <form  name="newForm" >
+  <input id="first" type="text" >
+  <input type="submit" value="Submit name"  >
+                  <input type="button" onclick="validate()" value="Try Me">
+  <input type="email" size="40">
+</form>
+ <p class="p1">We are learning DOM</p>
+<p id="p2">This is Chapter 4</p>
+</body>
+</html>
+```
+@H المطلوب (5 بنود)
+- (1) Set the placeholder attribute of the element email to my.email@mailServer.com — اضبط خاصية placeholder لعنصر email على my.email@mailServer.com.
+- (2) Set the value attribute of the input of type button to "The button is clicked" — اضبط خاصية value للـ input من نوع button على "The button is clicked".
+- (3) Change the type of the first input element to button with the value set to changed — غيّر نوع أول عنصر input إلى button وقيمته إلى changed.
+- (4) Change the style of the element with id p2 as following, color: blue, font-family: arial, font-size:3em — غيّر نمط العنصر ذي id="p2": اللون أزرق، الخط arial، الحجم 3em.
+- (5) Change the inner html of the element with class equal to p1 to ="Text has changed" — غيّر innerHTML للعنصر ذي class="p1" إلى "Text has changed".
+@H خريطة الفهارس (index) لعناصر input
+| الفهرس | العنصر |
+| `[0]` | `<input id="first" type="text">` |
+| `[1]` | `<input type="submit" value="Submit name">` |
+| `[2]` | `<input type="button" … value="Try Me">` |
+| `[3]` | `<input type="email" size="40">` |
+```html الحل الرسمي — Q1 (الأسطر 6–20)
+<script>
+    function validate()
+    {
+        document.getElementsByTagName("INPUT")[3].setAttribute("placeholder", "my.email@mailServer.com");
+        document.getElementsByTagName("INPUT")[2].setAttribute("value", "The button is clicked");
+        document.getElementsByTagName("INPUT")[0].type="button";
+        document.getElementsByTagName("INPUT")[0].value="changed";
+        document.getElementById("p2").style.color = "blue";
+        document.getElementById("p2").style.fontFamily = "Arial";
+        document.getElementById("p2").style.fontSize = "3em";
+        document.getElementsByClassName("p1")[0].innerHTML="Text has changed";
+    }
+
+
+</script>
+```
+@H شرح سطر بسطر
+- السطر 9: `getElementsByTagName("INPUT")` يُرجع **مجموعة** (HTMLCollection) بكل عناصر input؛ `[3]` الرابع = email. `setAttribute(اسم, قيمة)`.
+- السطر 10: `[2]` = زر Try Me؛ تغيير value يغيّر **النص المكتوب على الزر**.
+- السطران 11–12: يمكن تعديل الخصائص مباشرة كخصائص كائن: `.type` و `.value`.
+- الأسطر 13–15: `style.fontFamily` و `style.fontSize` (camelCase).
+- السطر 16: `getElementsByClassName` يُرجع **مجموعة** حتى لو عنصراً واحداً، لذلك `[0]`.
+```out
+(بعد الضغط على Try Me — تم التحقق في المتصفح)
+[0] input → زر مكتوب عليه: changed
+[1] submit → Submit name (بدون تغيير)
+[2] button → The button is clicked
+[3] email → يظهر بداخله تلميح رمادي: my.email@mailServer.com
+We are learning DOM  →  Text has changed
+This is Chapter 4    →  أزرق، Arial، حجم 3em
+```
+- أسماء الوسوم في getElementsByTagName **غير حساسة لحالة الأحرف** في مستندات HTML، لذلك `"INPUT"` و `"input"` سيّان.
+XX `document.getElementsByClassName("p1").innerHTML = …` بدون `[0]` لا يغيّر شيئاً (يضيف خاصية للمجموعة نفسها).
+XX الضغط على "Submit name" يرسل النموذج ويعيد تحميل الصفحة فتضيع التغييرات — استخدم زر Try Me.
+REF: lec4-s13=Finding elements (1/2), lec4-s14=Finding elements (2/2), lec4-s28=Changing attribute value, lec4-s29=Changing HTML Style, lec4-s16=NodeList vs HTMLCollection
+
+@Q 2|Q2 — Dynamic table: createCanvas() and changeStyle()|IM
+SRC: Lab4_DOM.docx — Question 2 + LabDom-DynamicTable.docx
+EN: Consider the following HTML code and the javascript file (attached with this document). Fill the missing part by answering the questions below.
+**الترجمة:** لاحظ كود HTML التالي وملف الجافاسكربت (المرفق مع هذا المستند). املأ الجزء الناقص بالإجابة عن الأسئلة أدناه.
+```html الكود المعطى
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"><title>Insert Table</title>
+<style>
+table {
+  width:500px;
+              border: 4px solid black;
+border-collapse: collapse;
+top:10%;
+left:10%;
+position:absolute;
+        }
+td{
+   height: 20px;
+    width: 40px;
+    border: 1pt dashed black;
+  }
+</style>
+<script src = "DynamicTable.js"></script>
+</head>
+<body>
+ -----------------code to be inserted here -----------------
+<table id = "AddCellsThenPaint">
+<caption>This Exercise allows user to create tables dynamically </caption>
+ </table>
+</body>
+</html>
+```
+@H المطلوب (8 بنود)
+- Create an input of type text with placeholder="number of rows" — حقل نص بتلميح "number of rows".
+- Create an input of type text with placeholder="number of columns" — حقل نص بتلميح "number of columns".
+- Create a button, when clicked we call the function createCanvas() — زر يستدعي createCanvas() عند الضغط.
+- The function createCanvas() takes 2 parameters, the first is the value of the first input element. The second parameter is the value of the second input element — الدالة تأخذ معاملين: قيمة الحقل الأول وقيمة الحقل الثاني.
+- Create an input of type color — حقل لون.
+- Create an input of type text with placeholder=" border style" — حقل نص بتلميح "border style".
+- Create a button, when clicked we call the function changeStyle () — زر يستدعي changeStyle().
+- The function changeStyle () takes 2 parameters, the first is the value of the input color element. The second parameter is the value of the style entered in the text field — المعامل الأول قيمة حقل اللون، والثاني نمط الحدود المكتوب في حقل النص.
+```js DynamicTable.js — الملف المرفق (LabDom-DynamicTable.docx)
+function createCanvas(x,y)
+{
+var numberOfRows = x;
+var numberOfColumns=y;
+
+var tbody = document.getElementById( "AddCellsThenPaint" );
+
+for ( var i = 0; i < numberOfRows ; ++i )
+{
+var row = document.createElement( "tr" );
+
+for ( var j = 0; j < numberOfColumns; ++j )
+{
+var cell = document.createElement( "td" );
+row.appendChild( cell );
+}
+
+tbody.appendChild( row );
+}
+
+}
+
+function changeStyle(x,y)
+{
+  document.getElementById( "AddCellsThenPaint" ).style.backgroundColor=x;
+  document.getElementById( "AddCellsThenPaint" ).style.borderStyle=y;
+}
+```
+```html الحل الرسمي — Q2 (الأسطر 24–34)
+<body>  <input type="text" placeholder="number of rows">
+    <input type="text" placeholder="number of columns">
+    <input type="button" value="Create Table" onclick="createCanvas(document.getElementsByTagName('input')[0].value,document.getElementsByTagName('input')[1].value)">
+    <br>
+    <input type="color" >
+    <input type="text" placeholder="border style">
+    <input type="button" value="Change Style" onclick="changeStyle(document.getElementsByTagName('input')[3].value,document.getElementsByTagName('input')[4].value)">
+    <table id = "AddCellsThenPaint">
+        <caption>This Exercies allows user to create tables dynamically </caption>
+
+    </table>
+
+</body>
+```
+| الفهرس | العنصر |
+| `[0]` | number of rows |
+| `[1]` | number of columns |
+| `[2]` | زر Create Table |
+| `[3]` | حقل color |
+| `[4]` | border style |
+| `[5]` | زر Change Style |
+@H كيف تعمل createCanvas؟
+>> تأخذ عدد الصفوف x وعدد الأعمدة y.
+>> تمسك الجدول بالـ id.
+>> حلقة خارجية: لكل صف تنشئ `tr` بـ `createElement`.
+>> حلقة داخلية: لكل عمود تنشئ `td` وتضيفه للصف بـ `appendChild`.
+>> تضيف الصف للجدول.
+- القيم القادمة من الحقول **نصوص** ("3")، لكن المقارنة `i < "3"` تحوّل النص لرقم تلقائياً فتعمل الحلقة.
+- `changeStyle` تغيّر لون خلفية **الجدول** و `borderStyle` لحدوده الخارجية (مثل dotted أو double).
+```out
+(تم التحقق في المتصفح: إدخال 2 و 3 ثم Create Table)
+يظهر جدول من صفين × 3 خلايا، كل خلية 40×20 بحدود متقطعة.
+الضغط مرة أخرى يضيف صفوفاً جديدة تحت الموجودة (لا يمسح القديمة).
+```
+! المتغير في DynamicTable.js اسمه `tbody` لكنه في الحقيقة عنصر **table** نفسه؛ الصفوف تُضاف مباشرة للجدول (تم التحقق: لا يُنشأ tbody). يعمل بشكل صحيح رغم الاسم المضلل.
+! نص caption في الحل الرسمي "This **Exercies** allows…" بينما الكود المعطى "This **Exercise** allows…".
+! السؤال يكتب placeholder=" border style" (بمسافة في البداية) والحل الرسمي "border style".
+XX لو وُضع زر داخل `<form>` من نوع submit لأُعيد تحميل الصفحة واختفى الجدول — هنا الأزرار type="button" وليست داخل form.
+REF: lec4-s23=Create New elements, lec4-s24=Exercise, lec4-s26=Exercise solution, lec4-s27=Adding input dynamically
+
+@Q 3|Q3 — Describe the effect of window.scrollBy()|DS
+SRC: Lab4_DOM.docx — Question 3
+EN: Considering the following HTML. Describe the effect of the function window.scrollBy()
+**الترجمة:** بالنظر إلى كود HTML التالي، صِف تأثير الدالة window.scrollBy().
+```html الكود المعطى في السؤال
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {  height: 7500px;  width: 5000px;}
+div {
+  position: fixed;
+  height:50px;
+  width:50px;
+  border: 4px inset grey;
+  background: green;
+  text-align: center;
+  color:#ffeeee;
+}
+</style>
+</head>
+<body>
+<p>Click one of the buttons (multiple times) to scroll the document window.</p>
+<p>Look at each scrollbar to see the effect.</p>
+<div onclick="window.scrollBy (0, 50)" style="top:100px; left:100px">Scroll down</div>
+<div onclick="window.scrollBy (0, -50)" style="top:200px; left:100px">Scroll up</div>
+<div onclick="window.scrollBy (100, 0)" style="top:150px; left:50px">Scroll right</div>
+<div onclick="window.scrollBy (-100, 0)" style="top:150px; left:150px">Scroll left</div>
+
+</body>
+</html>
+```
+```html الحل الرسمي — Q3 (نسخة بدالة scrollWin)
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+  height: 7500px;
+  width: 5000px;
+}
+
+div {
+  position: fixed;
+  height:50px;
+  width:50px;
+  border: 4px inset grey;
+  background: green;
+  text-align: center;
+  color:#ffeeee;
+}
+</style>
+</head>
+<body>
+<p>Click one of the buttons (multiple times) to scroll the document window.</p>
+<p>Look at each scrollbar to see the effect.</p>
+
+<div onclick="scrollWin(0, 50)" style="top:100px; left:100px">Scroll down</div>
+<div onclick="scrollWin(0, -50)" style="top:200px; left:100px">Scroll up</div>
+<div onclick="scrollWin(100, 0)" style="top:150px; left:50px">Scroll right</div>
+<div onclick="scrollWin(-100, 0)" style="top:150px; left:150px">Scroll left</div>
+
+<script>
+function scrollWin(x, y) {
+  window.scrollBy(x, y);
+}
+</script>
+</body>
+</html>
+```
+{{sol وصف التأثير (الشرح مُولَّد — الحل الرسمي يعطي الكود فقط)
+- `window.scrollBy(x, y)` يمرّر (يحرّك) محتوى النافذة **بمقدار نسبي** x بكسل أفقياً و y بكسل رأسياً من الموضع الحالي.
+| الزر | الاستدعاء | التأثير |
+| Scroll down | `scrollBy(0, 50)` | ينزل 50px للأسفل |
+| Scroll up | `scrollBy(0, -50)` | يصعد 50px للأعلى |
+| Scroll right | `scrollBy(100, 0)` | يتحرك 100px لليمين |
+| Scroll left | `scrollBy(-100, 0)` | يتحرك 100px لليسار |
+- **بالضغط عدة مرات** يتراكم التمرير لأنه نسبي (By)، بخلاف `scrollTo` الذي يذهب إلى موضع مطلق.
+- body طوله 7500px وعرضه 5000px لكي تظهر أشرطة التمرير الأفقية والرأسية.
+- الأزرار `position: fixed` فتبقى ثابتة على الشاشة أثناء التمرير — لذلك يمكن الضغط عليها مراراً.
+- التمرير لأعلى/يسار من البداية (0,0) لا يفعل شيئاً — لا يوجد مكان للتمرير.
+}}
+- الفرق بين الكود المعطى والحل الرسمي: الرسمي يغلّف الاستدعاء بدالة `scrollWin(x, y)` — النتيجة نفسها.
+REF: lec4-s41=Window Methods, lec4-s43=scrollBy example, lec4-s44=scrollBy result
+
+@Q 4|Q4 — transition + onmouseleave + color array|SW
+SRC: Lab4_DOM.docx — Question 4
+EN: We consider the following html code. Fill the missing parts
+**الترجمة:** لدينا كود HTML التالي. املأ الأجزاء الناقصة.
+```html الكود المعطى
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+#growing {
+  width: 100px;
+  height: 100px;
+  background: red;
+-----------------code to be inserted here -------(1)----------}
+</style>
+</head>
+<body>
+
+<h1>The transition Property</h1>
+<p>Move the mouse over the square then withdraw it to the effect</p>
+<div id="growing" -----------------code to be inserted here –(2)---------------></div>
+<p>Text below adjusted accordingly</p>
+<script>
+var divColor=["yellow", "blue", "green"," purple", "cyan", "indigo", "orange", "brown", "lightgreen", "grey", "black", "red"];
+ var i=0;
+       growing.onmouseover = function()
+        {
+        this.style.background =divColor[i];
+        this.style.width='300px';
+       this.style.height='300px';};
+  function nextChange() {
+         i=(i+1)%divColor.length;
+         document.getElementById("growing").style.width='100px';
+         document.getElementById("growing").style.height='100px';
+         }
+</script>
+</body>
+</html>
+```
+@H المطلوب
+- (1) Define the CSS property transition with a duration of 2 seconds for width, height , and background; — عرّف خاصية transition بمدة ثانيتين للعرض والارتفاع والخلفية.
+- (2) When the mouse leaves the `<div>` element we call the function nextChange() — عندما يغادر مؤشر الفأرة عنصر div نستدعي nextChange().
+- Explain why the value of i is incremented by 1 each time? — اشرح لماذا تزداد قيمة i بمقدار 1 في كل مرة.
+- What happens when we reach the value red (after 12 changes) — ماذا يحدث عندما نصل إلى القيمة red (بعد 12 تغييراً)؟
+```css الحل الرسمي — (1) السطر 9
+transition: width 2s, height 2s, background 2s;
+```
+```html الحل الرسمي — (2) السطر 20
+<div id="growing" onmouseleave="nextChange()" ></div>
+```
+{{sol شرح زيادة i والوصول إلى red (الشرح مُولَّد — الحل الرسمي يعطي الكود فقط)
+- **لماذا i++ كل مرة؟** عند كل مغادرة للمربع تُنفّذ nextChange فتزيد i بواحد، لكي يأخذ المربع في المرور (mouseover) **التالي اللون التالي** في المصفوفة divColor. أي أن i هو "مؤشر اللون الحالي".
+- **عند red:** المصفوفة فيها 12 لوناً (الفهارس 0–11)، و red هو الأخير (الفهرس 11). بعد ظهوره ومغادرة الفأرة: `i = (11 + 1) % 12 = 0`، فيعود i إلى **0** ويبدأ الدوران من جديد بـ **yellow**. باقي القسمة `%` يمنع تجاوز حدود المصفوفة (بدونه يصبح `divColor[12]` = undefined فلا يتغير اللون).
+| المرور رقم | i | اللون |
+| 1 | 0 | yellow |
+| 2 | 1 | blue |
+| … | … | … |
+| 12 | 11 | red |
+| 13 | 0 | yellow (من جديد) |
+}}
+- `transition` يجعل التغيير **تدريجياً** خلال ثانيتين بدلاً من القفز الفوري: المربع يكبر ببطء إلى 300×300 عند المرور، ويصغر ببطء إلى 100×100 عند المغادرة. الفقرة تحته تتحرك معه ("Text below adjusted accordingly").
+- عند المغادرة **لا يرجع اللون** إلى الأحمر؛ يبقى آخر لون (nextChange تغيّر الحجم فقط).
+! العنصر " purple" في المصفوفة فيه **مسافة في بدايته**. تم التحقق في Chromium: المتصفح يتجاهل المسافة ويطبّق purple بشكل صحيح.
+! `growing.onmouseover` يستخدم اسم الـ id مباشرة كمتغير عام (named access على window) — يعمل في المتصفحات لكنه غير موصى به؛ الأوضح `document.getElementById("growing")`.
+! جملة السؤال "then withdraw it to the effect" ينقصها كلمة (المقصود: to see the effect).
+XX كتابة `transition: 2s width height background` بترتيب خاطئ أو بدون فواصل بين الخصائص الثلاث.
+REF: lec3-s34=CSS animation, lec4-s31=DOM Events, lec4-s34=Assign events via DOM

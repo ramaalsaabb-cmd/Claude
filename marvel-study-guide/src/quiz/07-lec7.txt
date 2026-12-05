@@ -1,0 +1,47 @@
+#lec7
+MCQ: متى طُوّرت XML ومن طوّرها؟ | 1990 — Netscape | *1996 — مجموعة عمل XML في W3C | 2005 — OWASP | 1999 — Microsoft || طُوّرت عام 1996 بواسطة XML Working Group في W3C. || lec7-s3
+MCQ: ما البرنامج الذي يجعل بيانات مستند XML متاحة للتطبيقات ويتحقق من صياغته؟ | XML editor | *XML parser (XML processor) | XML browser | XML server || المحلّل يقرأ المستند ويتحقق من قواعد الصياغة. || lec7-s10
+MCQ: كم عنصراً جذرياً يجب أن يحتوي مستند XML؟ | صفر أو أكثر | *واحداً بالضبط | اثنين | حسب الـ DTD || A single root element. || lec7-s21
+MCQ: أي اسم عنصر XML **غير** مسموح؟ | _firstName9 | First-Name | First.Name | *9firstName || لا يبدأ برقم؛ يبدأ بحرف أو _. || lec7-s24
+MCQ: ماذا يحدث إذا وُضعت مسافة قبل تصريح XML؟ | تُتجاهل | *خطأ | تصبح تعليقاً | تتحول لعنصر || placing any characters, including white space, before the XML declaration is an error. || lec7-s20
+MCQ: أي خاصية تنشئ بادئة فضاء الأسماء؟ | xml:ns | *xmlns | namespace | prefix || xmlns:prefix="URI". || lec7-s32
+MCQ: مؤشر التكرار `*` في DTD يعني: | واحد أو أكثر | *صفر أو أكثر (اختياري) | صفر أو واحد | مرة واحدة بالضبط || + واحد أو أكثر، * صفر أو أكثر، ? صفر أو واحد. || lec7-s38
+MCQ: في `<!ELEMENT letter ( contact+, salutation, paragraph+, closing, signature )>` كم مرة يمكن أن يظهر salutation؟ | صفر أو أكثر | واحد أو أكثر | *مرة واحدة بالضبط | صفر أو واحد || بدون مؤشر = exactly one. || lec7-s37
+MCQ: الكلمة #IMPLIED في ATTLIST تعني: | الخاصية إلزامية | *الخاصية اختيارية وغيابها لا يُبطل المستند | للخاصية قيمة ثابتة | الخاصية رقمية || #REQUIRED إلزامية، #FIXED قيمة ثابتة. || lec7-s40
+MCQ: مع `<!ATTLIST address zip CDATA #FIXED "01757">` أي عنصر غير صالح؟ | `<address zip="01757">` | `<address>` | *`<address zip="01111">` | كلها صالحة || #FIXED تفرض القيمة 01757. || lec7-s41
+MCQ: ما الكلمة المفتاحية لعنصر لا يحتوي أي بيانات في DTD؟ | NULL | VOID | *EMPTY | NONE || `<!ELEMENT flag EMPTY>`. || lec7-s46
+MCQ: ما مرجع الكيان لرمز & حرفياً؟ | &lt; | &gt; | *&amp; | &and; || < = &lt;، > = &gt;، & = &amp;. || lec7-s45
+MCQ: لماذا طُوّرت XML Schema؟ | لأن DTD أسرع | *لأن DTD لا تصف أنواع البيانات وليست مستندات XML | لتحل محل HTML | لعرض XML بألوان || قيود DTD أدت إلى المخططات. || lec7-s47
+MCQ: أي عنصر MathML يمثّل الأس (superscript)؟ | msub | *msup | mfrac | mrow || msup: الأساس ثم الأس. || lec7-s58
+MCQ: أي عنصر MathML يجمع عدة عناصر في بسط كسر؟ | msqrt | mi | *mrow | mo || If the numerator or denominator contains more than one element, it must appear in mrow. || lec7-s59
+MCQ: ما العنصر الذي يحدد المنخفض والمرتفع معاً لتعبير مثل التكامل؟ | msup | msub | *msubsup | mfrac || msubsup مع &int;. || lec7-s60
+TF: كل مستند XML صالح (valid) هو بالضرورة جيد التكوين (well-formed). | T || By definition, a valid XML document is well-formed. || lec7-s15
+TF: كل مستند جيد التكوين هو صالح. | F || قد يكون well-formed لكنه لا يطابق DTD. || lec7-s14
+TF: XML غير حساسة لحالة الأحرف. | F || XML case sensitive. || lec7-s11
+TF: أسماء عناصر XML يمكن أن تبدأ بـ "xml". | F || محجوزة للمعايير بأي مزيج من الأحرف. || lec7-s23
+TF: محلّل XML يزور عناوين URI الخاصة بفضاءات الأسماء للتحقق منها. | F || لا يزورها؛ هي مجرد سلاسل فريدة. || lec7-s33
+TF: DTDs ليست مستندات XML بحد ذاتها. | T || أما Schemas فهي مستندات XML. || lec7-s34
+TF: يستطيع DTD التحقق من أن `<quantity>` يحتوي عدداً صحيحاً. | F || DTD لا يصف أنواع البيانات؛ hello يُعتبر صالحاً أيضاً. || lec7-s48
+TF: تعليقات XML يمكن وضعها قبل تصريح XML. | F || في أي مكان تقريباً لكن ليس قبل التصريح. || lec7-s28
+TF: عدم وضع قيمة الخاصية بين علامات تنصيص في XML خطأ صياغي. | T || بعكس HTML5. || lec7-s27
+TF: `&InvisibleTimes;` يمثّل الضرب بدون رمز ظاهر في MathML. | T || مثل 3x. || lec7-s57
+FC: Well-formed XML || جذر واحد، وسوم بداية ونهاية (أو فارغ `<x/>`)، تداخل صحيح، حساسية الأحرف. || lec7-s11
+FC: Valid XML || يطابق البنية المحددة في DTD أو schema (ويكون well-formed). || lec7-s13
+FC: Prolog و Body || Prolog: تصريح XML + تعليمات معالجة + تعليقات قبل الجذر؛ Body: الجذر الواحد وما فيه. || lec7-s18
+FC: قواعد أسماء العناصر || أي طول؛ حروف وأرقام و _ و - و .؛ تبدأ بحرف أو _؛ لا تبدأ بـ xml؛ بلا مسافات. || lec7-s23
+FC: Namespace || بادئة + xmlns:prefix="URI" لحل تضارب الأسماء؛ الـ URI مجرد سلسلة فريدة. || lec7-s31
+FC: مؤشرات DTD || + واحد أو أكثر؛ * صفر أو أكثر؛ ? صفر أو واحد؛ بلا مؤشر مرة بالضبط. || lec7-s38
+FC: #IMPLIED / #REQUIRED / #FIXED || اختيارية / إلزامية / قيمة ثابتة. || lec7-s41
+FC: CDATA مقابل #PCDATA || CDATA نص يُمرَّر دون تعديل (للخصائص)؛ #PCDATA نص يحلّله المحلّل ولا يحتوي < أو & مباشرة. || lec7-s44
+FC: DTD مقابل Schema || DTD ليس XML ولا يصف الأنواع؛ Schema مستند XML ويصف الأنواع (xs:int, xs:string…). || lec7-s49
+FC: عناصر MathML || math جذر؛ mn رقم؛ mo عامل؛ mi متغير؛ msup أس؛ msub منخفض؛ mfrac كسر؛ mrow تجميع؛ msqrt جذر؛ msubsup منخفض ومرتفع. || lec7-s57
+FC: XSL و XSLT || XSL تحدد تعليمات العرض لمنصات مختلفة؛ XSLT تحوّل مستندات XML إلى مستندات أخرى. || lec7-s61
+FILL: أكمل تعريف العنصر flag الفارغ وخاصيته gender (M أو F، الافتراضية M). || dtd || <!ELEMENT flag ____>\n<!ATTLIST flag gender ____ "M"> || <!ELEMENT flag EMPTY>\n<!ATTLIST flag gender (M | F) "M"> || من letter.dtd. || lec7-s46
+FILL: أكمل لتعريف فضاء الاسم f. || xml || <f:table ____="http://www.xyz.com/furniture">\n  <f:name>Computer table</f:name>\n</f:table> || xmlns:f || xmlns:prefix="URI". || lec7-s31
+FILL: أكمل MathML لتمثيل x². || xml || <____>\n  <mi>x</mi>\n  <mn>2</mn>\n</____> || <msup>\n  <mi>x</mi>\n  <mn>2</mn>\n</msup> || msup: الأساس ثم الأس. || lec7-s58
+FILL: أكمل الـ Schema ليكون العنصر to نصياً. || xml || <xs:element name="to" type="____"/> || xs:string || من note.xsd. || lec7-s51
+BUG: لماذا هذا المستند غير جيد التكوين؟ || xml || <?xml version="1.0"?>\n<note>\n<to>Tove</To>\n</note>\n<extra/> || خطآن: `</To>` لا يطابق `<to>` (حساسية الأحرف)، ووجود عنصرين في الجذر (note و extra). || <?xml version="1.0"?>\n<note>\n<to>Tove</to>\n<extra/>\n</note> || lec7-s28
+BUG: لماذا المستند غير صالح (رغم أنه جيد التكوين)؟ DTD: `<!ELEMENT contact ( name, address1, address2, city, state, zip, phone, flag )>` || xml || <contact>\n<name>Jane</name>\n<city>Othertown</city>\n<address1>Box 1</address1>\n</contact> || الترتيب خاطئ (city قبل address1) وعناصر إلزامية مفقودة (address2, state, zip, phone, flag). || <contact>\n<name>Jane</name>\n<address1>Box 1</address1>\n<address2>15 Any Ave.</address2>\n<city>Othertown</city>\n<state>Otherstate</state>\n<zip>67890</zip>\n<phone>555-4321</phone>\n<flag gender="F"/>\n</contact> || lab6-q1
+BUG: اكتشف الخطأ في الحل الرسمي لـ MathML. || xml || <!DOCTYPE math PUBLIC "-//W3C//DTD MathML 2.0//EN“\n"http://www.w3.org/TR/MathML2/dtd/mathml2.dtd"> || علامة تنصيص منحنية “ بدل " المستقيمة تُفسد صياغة DOCTYPE. || <!DOCTYPE math PUBLIC "-//W3C//DTD MathML 2.0//EN"\n"http://www.w3.org/TR/MathML2/dtd/mathml2.dtd"> || lab6-q2
+PRAC: اكتب DTD لمستند note يحتوي to و from و heading و body نصية بالترتيب. || dtd || <!ELEMENT note (to, from, heading, body)>\n<!ELEMENT to (#PCDATA)>\n<!ELEMENT from (#PCDATA)>\n<!ELEMENT heading (#PCDATA)>\n<!ELEMENT body (#PCDATA)> || من الشريحة 50 (note.dtd). || lec7-s50
+PRAC: اكتب MathML للمعادلة ∫₀¹ x dx. || xml || <math xmlns="http://www.w3.org/1998/Math/MathML">\n<msubsup>\n<mo> &int; </mo>\n<mn> 0 </mn>\n<mn> 1 </mn>\n</msubsup>\n<mi> x </mi>\n<mo> &InvisibleTimes; </mo>\n<mi>d </mi>\n<mo> &InvisibleTimes; </mo>\n<mi> x </mi>\n</math> || من الشريحة 60 (أُضيف عنصر math الجذر). || lec7-s60

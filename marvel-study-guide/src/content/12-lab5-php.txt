@@ -1,0 +1,467 @@
+id: lab5
+kind: lab
+badge: LAB 5 • DANGER ROOM
+short: Lab5 PHP
+en: Lab 5: PHP
+ar: المعمل 5: PHP
+file: Lab5_PHP.docx (الأسئلة) + Lab_5_PHP_-_Soluations.docx (الحلول الرسمية)
+hero: BE
+c1: #1d3f8f
+c2: #4a7bd1
+tag: بيست في المختبر: المتغيرات والمقارنة ===، settype مقابل casting، المصفوفات الترابطية، الترتيب بـ strcmp، التعابير النمطية preg_match، النماذج بـ POST و GET، وقاعدة بيانات MySQL.
+---
+@H أهداف المعمل وأدواته
+- **الهدف:** تطبيق المحاضرة 6: أنواع البيانات والتحويل، المقارنة الصارمة، المصفوفات، مقارنة النصوص، التعابير النمطية، معالجة النماذج بالمصفوفات العامة الفائقة ($_POST و $_GET)، والاتصال بقاعدة بيانات بـ mysqli.
+- **الأدوات:** خادم محلي يشغّل PHP و MySQL مثل **XAMPP** أو WAMP. ضع الملفات في مجلد `htdocs` وافتحها عبر `http://localhost/…` (وليس بالنقر المزدوج على الملف — PHP يحتاج خادماً).
+- **مصدر الحل:** `Lab_5_PHP_-_Soluations.docx` (رسمي). كل المخرجات أدناه **تم التحقق منها بتشغيل PHP 8.3**، والاختلافات مع الحل الرسمي مُعلَّمة.
+>BE PHP يُنفَّذ على **الخادم**، والمتصفح يستلم HTML الناتج فقط. لذلك "View source" لا يُظهر كود PHP أبداً.
+REF: lec6-s6=PHP Introduction, lec6-s11=When displaying the source
+
+@Q 1|Exercise 1 — What is the output? (=== and type juggling)|BB
+SRC: Lab5_PHP.docx — Exercise 1
+EN: What is the output of the following example:
+**الترجمة:** ما مخرجات المثال التالي؟
+```php
+<!DOCTYPE html>
+<html>
+<body>
+<?php
+$first ="apple";
+$second="orange";
+$third="banana";
+print("My favourite fruit is: ". $third."<br/>");
+
+$apple=100;
+$orange=50;
+$banana="50";
+print("The price of the $third is $banana <br/>");
+print("Orange and banana have the same price: ");
+print(var_dump($orange === $banana)."<br/>");
+print("Total prices:");
+$Total=$apple+$orange+$banana;
+print($Total);
+?>
+</body>
+</html>
+```
+{{sol الحل الرسمي (كما ورد في ملف الحلول)
+```out
+My favourite fruit is: banana
+The price of the banana is 50
+Orange and banana have the same prices: boolean
+Total prices:200
+```
+}}
+{{sol الناتج الفعلي عند التشغيل (PHP 8.3 — تم التحقق)
+```out
+My favourite fruit is: banana
+The price of the banana is 50
+Orange and banana have the same price: bool(false)
+Total prices:200
+```
+}}
+@H شرح سطر بسطر
+- `.` عامل **ربط النصوص** في PHP (concatenation).
+- داخل علامات التنصيص **المزدوجة** تُستبدل المتغيرات بقيمها: `"The price of the $third is $banana"` ← banana و 50.
+- `$orange === $banana`: المقارنة **الصارمة** تتحقق من القيمة **والنوع**: 50 (integer) و "50" (string) ← **false**. (بالمقارنة العادية `==` تكون true).
+- `var_dump(...)` **يطبع بنفسه** نوع القيمة وقيمتها `bool(false)` ولا يُرجع شيئاً (null)، فـ print الخارجية تطبع فقط `<br/>`.
+- `$apple+$orange+$banana` = 100 + 50 + "50" — PHP يحوّل "50" إلى رقم تلقائياً في العمليات الحسابية ← **200**.
+! **تعارض مع الحل الرسمي:** الحل يكتب "the same prices: **boolean**"، لكن `var_dump(false)` يطبع **`bool(false)`** (تم التحقق بالتنفيذ). كلمة "boolean" هي ما تُرجعه `gettype()` وليس var_dump. كما أن السؤال يكتب "same **price**" والحل "same **prices**".
+- المتغيران `$first` و `$second` لا يُطبعان أبداً (معرّفان فقط).
+XX `$orange == $banana` (عادية) = true، و `===` (صارمة) = false. لا تخلط بينهما في الامتحان.
+REF: lec6-s12=Data types, lec6-s16=PHP Operators, lec6-s17=Comparison Operators
+
+@Q 2|Exercise 2 — settype vs casting|BE
+SRC: Lab5_PHP.docx — Exercise 2
+EN: Execute the following codes to see the difference between changing a variable type by function settype and by casting:
+**الترجمة:** نفّذ الأكواد التالية لترى الفرق بين تغيير نوع المتغير بالدالة settype وبالتحويل (casting):
+```php Function settype:
+$testString = "3.5 seconds";
+settype( $testString, "double" );
+settype( $testString, "integer" );
+settype( $testString, "string" );
+print( "After converting using settype: $testString is a
+<span style='color:red'>" . gettype( $testString ). "</span>" );
+```
+```php Casting:
+$testString = "3.5 seconds";
+print( "Using type casting:
+as a double: ". (double) $testString ."<br>" );
+print( "After casting: $testString is a
+<span style='color:red'>" . gettype( $testString ). "</span>" );
+```
+EN: Change the value of $testString="The length is 3.45 meters"; and execute the above code again. What do you notice?
+**الترجمة:** غيّر قيمة `$testString="The length is 3.45 meters";` ونفّذ الكود السابق مرة أخرى. ماذا تلاحظ؟
+{{sol الحل الرسمي (a, b, c) — مطابق للتنفيذ الفعلي ✓
+```out
+a. Function settype:
+After converting using settype: 3 is a string
+
+b. Casting:
+Using type casting: as a double: 3.5
+After casting: 3.5 seconds is a string
+
+c. "The length is 3.45 meters":
+After converting using settype: 0 is a string
+Using type casting: as a double: 0
+After casting: The length is 3.45 meters is a string
+```
+}}
+@H التتبع خطوة بخطوة (settype)
+| الخطوة | القيمة | النوع |
+| البداية | "3.5 seconds" | string |
+| `settype(…, "double")` | 3.5 | double |
+| `settype(…, "integer")` | 3 | integer (يُحذف الكسر) |
+| `settype(…, "string")` | "3" | string |
+@H الملاحظة (الفرق)
+- **settype يغيّر المتغير نفسه** بشكل دائم: بعد التحويلات أصبحت القيمة "3" وضاع " seconds" و ".5".
+- **casting `(double)` لا يغيّر المتغير**: يُنشئ قيمة مؤقتة 3.5 للطباعة فقط، ويبقى `$testString` = "3.5 seconds" من نوع string.
+- مع "The length is 3.45 meters": النص **لا يبدأ برقم**، فالتحويل لرقم يعطي **0** في الحالتين؛ PHP يقرأ الرقم من **بداية** النص فقط.
+REF: lec6-s13=Converting data types, lec6-s14=Converting (cont.)
+
+@Q 3|Exercise 3 — Display an associative array with foreach|SM
+SRC: Lab5_PHP.docx — Exercise 3
+EN: To display elements of an associative array, fill the missing the following code:
+**الترجمة:** لعرض عناصر مصفوفة ترابطية، املأ الأجزاء الناقصة في الكود التالي:
+```php الكود المعطى
+$third[ "fName" ] = "Nada";
+$third[ "lName" ] = "Ali";
+foreach ( --------------------- )
+print( "<p>Element ------------ is ----------------</p>" );
+```
+```php الحل الرسمي — Exercise 3
+foreach ( $third as $element => $value )
+print( "<p>Element $element is $value</p>" );
+```
+```out
+Element fName is Nada
+Element lName is Ali
+```
+- `foreach ($array as $key => $value)` يمر على كل زوج مفتاح/قيمة. هنا المفتاح fName/lName والقيمة Nada/Ali.
+~ تخيّلها رفّ أدراج: على كل درج ملصق (key) وبداخله شيء (value). foreach تفتح الأدراج واحداً واحداً!
+! ملف الحلول يكتب السهم كرمز `⇒` (حرف واحد بخط Word) — في الكود يجب كتابة `=>` (حرفان: = ثم >).
+! إذا وُضع هذا الكود في **نفس ملف** التمرين 1 (حيث `$third="banana"` نص)، يظهر في PHP 8 خطأ فادح: **TypeError: Cannot access offset of type string on string** (تم التحقق). نفّذه في ملف مستقل أو ابدأ بـ `$third = array();`.
+REF: lec6-s19=Arrays, lec6-s69=Associative array
+
+@Q 4|Exercise 4 — Sort animal names with strcmp|DS
+SRC: Lab5_PHP.docx — Exercise 4
+EN: The following code arranges animal names in alphabetical order. Try to fill the missing parts in the code:
+**الترجمة:** الكود التالي يرتب أسماء الحيوانات أبجدياً. حاول ملء الأجزاء الناقصة:
+```php الكود المعطى
+$animals=array("cat", "tiger", "crocodile", "bear", "zebra", "ape", "giraffe", "lion");
+for($i=0; $i<count($animals); $i++)
+for($j=$i+1;$j<count($animals);$j++)
+if(strcmp(-----------------------)>0)
+{
+ --------------fill in the missing parts------------
+}
+for ( $i = 0; $i < count( $animals ); ++$i )
+print( "<p>Element $i is $animals[$i]</p>" );
+```
+```php الحل الرسمي — Exercise 4
+$animals=array("cat", "tiger", "crocodile", "bear",
+   "zebra", "ape", "giraffe", "lion");
+for($i=0; $i<count($animals); $i++)
+for($j=$i+1;$j<count($animals);$j++)
+if(strcmp($animals[$i],$animals[$j])>0)
+{
+ $swap=$animals[$i];
+ $animals[$i]=$animals[$j];
+ $animals[$j]=$swap;
+}
+for ( $i = 0; $i < count( $animals ); ++$i )
+print( "<p>Element $i is $animals[$i]</p>" );
+```
+```out
+Element 0 is ape
+Element 1 is bear
+Element 2 is cat
+Element 3 is crocodile
+Element 4 is giraffe
+Element 5 is lion
+Element 6 is tiger
+Element 7 is zebra
+```
+(المخرجات غير موجودة في الحل الرسمي — تم توليدها بالتشغيل الفعلي)
+@H كيف يعمل؟
+>> `strcmp(a, b)` يُرجع قيمة **موجبة** إذا كان a يأتي **بعد** b أبجدياً، وسالبة إن كان قبله، و 0 إن تساويا.
+>> إذا كان `$animals[$i]` بعد `$animals[$j]` (الناتج > 0) فهما في ترتيب خاطئ ← نبدّلهما.
+>> التبديل يحتاج **متغيراً مؤقتاً** `$swap` حتى لا نفقد القيمة الأولى.
+>> الحلقة الخارجية تثبّت الموضع i، والداخلية تبحث عن أصغر اسم بعده — هذا ترتيب بالاختيار/التبديل (selection-exchange sort).
+XX التبديل بدون متغير مؤقت: `$animals[$i]=$animals[$j]; $animals[$j]=$animals[$i];` يجعل العنصرين متساويين.
+REF: lec6-s22=String Comparisons, lec6-s23=strcmp example
+
+@Q 5|Exercise 5 — Character classes and quantifiers with preg_match|BE
+SRC: Lab5_PHP.docx — Exercise 5
+EN: Use the following string to try different character classes and repetition quantifiers:
+**الترجمة:** استخدم النص التالي لتجربة فئات الأحرف (character classes) ومحددات التكرار (repetition quantifiers) المختلفة:
+```php
+$search="Success is not finAL, failure is not fatal, it is the courage to continue that counts";
+print("<p>". preg_match("/^not/", $search,$match). " $match[0]</p>");
+print("<p>". preg_match("/[^not]/", $search,$match). " $match[0]</p>");
+print("<p>". preg_match("/[[:alnum:]]/", $search,$match). "  $match[0]</p>");
+print("<p>". preg_match("/Su*/", $search,$match). "  $match[0]</p>");
+print("<p>". preg_match("/Sa*/", $search,$match). "  $match[0]</p>");
+print("<p>". preg_match("/uc?/", $search,$match). "  $match[0]</p>");
+print("<p>". preg_match("/uc{2}/", $search,$match). "  $match[0]</p>");
+print("<p>". preg_match("/c+/", $search,$match). "  $match[0]</p>");
+print("<p>". preg_match("/\b([a-zA-Z]*al)\b/i", $search,$match). "  $match[0]</p>");
+print("<p>". preg_match("/\b(t[[:alpha:]]+)\b/i", $search,$match). "  $match[0]</p>");
+print("<p>". preg_match("/c{2,3}/", $search,$match). "  $match[0]</p>");
+print("<p>". preg_match("/[a-m]{4}/", $search,$match). "  $match[0]</p>");
+```
+{{sol الحل الرسمي — مطابق للتنفيذ الفعلي ✓
+```out
+0
+1 S
+1 S
+1 Su
+1 S
+1 uc
+1 ucc
+1 cc
+1 finAL
+1 the
+1 cc
+1 fail
+```
+}}
+| # | النمط | الناتج | الشرح |
+| 1 | `/^not/` | 0 | `^` = بداية النص؛ النص يبدأ بـ Success لا not |
+| 2 | `/[^not]/` | 1 S | `^` **داخل** الأقواس = نفي: أول حرف ليس n ولا o ولا t ← S |
+| 3 | `/[[:alnum:]]/` | 1 S | أول حرف أو رقم ← S |
+| 4 | `/Su*/` | 1 Su | S ثم u **صفر مرة أو أكثر** — أخذ u واحدة (جشِع greedy) |
+| 5 | `/Sa*/` | 1 S | S ثم a صفر مرة أو أكثر — لا يوجد a بعد S فيطابق S وحده |
+| 6 | `/uc?/` | 1 uc | u ثم c **اختيارية** (صفر أو مرة) ← uc من Success |
+| 7 | `/uc{2}/` | 1 ucc | u ثم c **مرتين بالضبط** ← ucc |
+| 8 | `/c+/` | 1 cc | c **مرة أو أكثر** — أول تتابع: cc في Success |
+| 9 | `/\b([a-zA-Z]*al)\b/i` | 1 finAL | كلمة كاملة تنتهي بـ al، و `i` = تجاهل حالة الأحرف ← finAL |
+| 10 | `/\b(t[[:alpha:]]+)\b/i` | 1 the | كلمة تبدأ بـ t ثم حرف أو أكثر ← أول كلمة كذلك: the |
+| 11 | `/c{2,3}/` | 1 cc | c من 2 إلى 3 مرات ← cc |
+| 12 | `/[a-m]{4}/` | 1 fail | 4 أحرف متتالية كلها بين a و m ← fail (من failure) |
+- `preg_match` يُرجع 1 عند وجود مطابقة و0 عند عدمها، ويضع **أول** مطابقة في `$match[0]`.
+@H لماذا ليست "finAL" هي الإجابة للنمط 10؟ ولماذا ليست "it"؟
+- النمط 10 يتطلب أن تبدأ الكلمة بـ **t** بعد حدّ كلمة `\b`. الكلمات قبل "the": Success, is, not, finAL, failure, is, not, fatal, it, is — لا تبدأ أي منها بـ t ("not" و "it" فيهما t لكن ليست في البداية).
+! السطر الأول: عند عدم المطابقة تكون `$match` مصفوفة فارغة، فـ `$match[0]` في PHP 8 يُظهر **Warning: Undefined array key 0** (تم التحقق) إذا كان عرض الأخطاء مفعّلاً. الحل الرسمي يعرض "0" فقط (أي مع إخفاء التحذيرات).
+REF: lec6-s24=Regular Expressions, lec6-s26=Character Classes, lec6-s27=Character classes table, lec6-s29=Quantifiers, lec6-s30=Quantifiers table, lec6-s31=Pattern Modifiers, lec6-s35=Word Boundaries
+
+@Q 6|Exercise 6 — Form processing with $_POST and $_GET + validation|CY
+SRC: Lab5_PHP.docx — Exercise 6
+EN: Create an HTML form that contains three text boxes, one for the user's name, one for his cell phone number, and one for his e-mail address. Write a PHP script to display the output.
+EN: Use first $_POST to solve the question and then use $_GET and notice the difference between them
+EN: Write the PHP code to check if all fields of the previous form are filled
+**الترجمة:**
+- أنشئ نموذج HTML يحتوي ثلاثة مربعات نص: اسم المستخدم، ورقم جواله، وبريده الإلكتروني. اكتب سكربت PHP لعرض البيانات.
+- استخدم أولاً $_POST لحل السؤال، ثم استخدم $_GET ولاحظ الفرق بينهما.
+- اكتب كود PHP يتحقق من أن جميع حقول النموذج السابق ممتلئة.
+@H 1. Using POST — ملفان
+```html الحل الرسمي — HTML file (POST)
+<!doctype html>
+<html>
+    <head>
+
+        <title>Lab 5 Q4</title>
+
+    </head>
+    <body>
+        <form method="post" action="display.php">
+            <p>
+            Name: <input type="text" name="myname"/>
+            </p>
+            <p>
+            Phone: <input type="text" name="myphone"/>
+            </p>
+            <p>
+            Email: <input type="email" name="myemail"/>
+            </p>
+
+            <input type="submit" value="Display" />
+        </form>
+
+    </body>
+
+</html>
+```
+```php الحل الرسمي — PHP file (display.php)
+<!doctype html>
+<html>
+    <head>
+
+        <title>Lab 5 Q4</title>
+
+    </head>
+    <body>
+
+        <?php
+            print ("Your Name :".$_POST["myname"]."<br>");
+            print ("Your Phone :".$_POST["myphone"]."<br>");
+            print ("Your email :".$_POST["myemail"]."<br>");
+        ?>
+
+    </body>
+
+</html>
+```
+@H 2. Using GET — ملفان
+```html الحل الرسمي — HTML file (GET)
+<!doctype html>
+<html>
+    <head>
+        <title>Lab 5 q4 </title>
+
+
+    </head>
+    <body>
+        <form method="get" action="displayget.php">
+            <p>
+            Name <input type="text" name="myname"/>
+            </p>
+            <p>
+            Phone <input type="text" name="myphone" />
+            </p>
+            <p>
+            Email <input type="text" name="myemail" />
+            </p>
+            <input type="submit" value="Display" />
+        </form>
+
+
+    </body>
+</html>
+```
+```php الحل الرسمي — PHP file (displayget.php)
+<!doctype html>
+<html>
+    <head>
+
+        <title>Lab 5 Q4</title>
+
+    </head>
+    <body>
+
+
+        <?php
+
+            print ("Your Name :".$_GET["myname"]."<br>");
+            print ("Your Phone :".$_GET["myphone"]."<br>");
+            print ("Your email :".$_GET["myemail"]."<br>");
+        ?>
+
+    </body>
+
+</html>
+```
+@H 3. Adding validation
+```php الحل الرسمي — Adding validation
+<!doctype html>
+<html>
+    <head>
+        <title>Lab 5 Q4</title>
+    </head>
+    <body>
+        <?php
+            foreach($_GET as $k => $v)
+            {
+                if ($v=="")
+                    print ("The field $k must be filled<br>");
+
+            }
+            print("Your name: ".$_GET["myname"]."<br>");
+            print("Your phone: ".$_GET["myphone"]."<br>");
+            print("Your email: ".$_GET["myemail"]."<br>");
+        ?>
+
+
+    </body>
+
+</html>
+```
+@H شرح
+- `action="display.php"` الملف الذي يستقبل البيانات، و `method` طريقة الإرسال.
+- `name="myname"` في HTML يصبح **المفتاح** `$_POST["myname"]` في PHP — يجب أن يتطابقا حرفياً.
+- **الفرق بين POST و GET:**
+| المقارنة | POST | GET |
+| مكان البيانات | جسم الطلب (غير ظاهرة في الرابط) | في الرابط بعد `?` مثل `displayget.php?myname=Sara&myphone=05…` |
+| المصفوفة في PHP | `$_POST` | `$_GET` |
+| الحفظ في المفضلة/السجل | لا | نعم (الرابط يحمل البيانات) |
+| مناسب لـ | كلمات المرور والبيانات الحساسة والكبيرة | البحث والبيانات غير الحساسة |
+- **التحقق:** `foreach($_GET as $k => $v)` يمر على كل الحقول المرسلة؛ إذا كانت قيمة فارغة يطبع اسم الحقل `$k` ("The field myphone must be filled").
+```out
+(مثال: إرسال الاسم Sara والجوال فارغاً والبريد sara@pnu.edu.sa — مُولَّد)
+The field myphone must be filled
+Your name: Sara
+Your phone:
+Your email: sara@pnu.edu.sa
+```
+! عنوان كل الملفات في الحل الرسمي "Lab 5 Q4" بينما هذا التمرين 6.
+! في نسخة GET استُخدم `type="text"` لحقل البريد، وفي نسخة POST `type="email"`.
+! كود التحقق يطبع الرسالة لكنه **يكمل** طباعة البيانات بعدها (لا يتوقف). يمكن استخدام `die()` كما في المحاضرة 6 (الشريحة 51) لإيقاف التنفيذ.
+XX فتح display.php **مباشرة** (بدون إرسال النموذج) يُظهر Warning: Undefined array key "myname" لأن $_POST فارغة.
+REF: lec6-s39=Form Processing, lec6-s40=Superglobal arrays, lec6-s47=action attribute, lec6-s48=name/value and $_POST, lec6-s49=GET vs POST, lec6-s51=die()
+
+@Q 7|Exercise 7 — MySQL database "school" with mysqli|IM
+SRC: Lab5_PHP.docx — Exercise 7
+EN: Create a database named "school" using MySQL which includes one table named "students" as shown:
+| ID | Name | Grade |
+| 1 | Amal | 95 |
+| 2 | Sara | 90 |
+| 3 | Nora | 85 |
+EN: Write a PHP script to retrieve and display students information (ID, name and grade) and to display number of rows in the students table.
+**الترجمة:** أنشئ قاعدة بيانات اسمها "school" باستخدام MySQL تحتوي جدولاً واحداً اسمه "students" كما هو موضح. اكتب سكربت PHP لاسترجاع وعرض معلومات الطلاب (الرقم والاسم والدرجة) ولعرض عدد الصفوف في جدول students.
+```sql إنشاء القاعدة والجدول (مُولَّد — مساعد غير موجود في الحل الرسمي؛ يمكن أيضاً إنشاؤها يدوياً من phpMyAdmin)
+CREATE DATABASE school;
+USE school;
+CREATE TABLE students (
+  ID INT PRIMARY KEY,
+  Name VARCHAR(50),
+  Grade INT
+);
+INSERT INTO students (ID, Name, Grade) VALUES
+(1, 'Amal', 95),
+(2, 'Sara', 90),
+(3, 'Nora', 85);
+```
+```php الحل الرسمي — Exercise 7
+<!doctype html>
+<html>
+<head>
+<title>Database example</title>
+</head>
+<body>
+<?php
+    $conn=mysqli_connect("localhost","root","");
+    mysqli_select_db($conn,"school");
+    $result=mysqli_query($conn,"select * from students");
+    while($row=mysqli_fetch_row($result)){
+    foreach($row as $key=>$value)
+    print ($value. " ");
+
+    print("<br>");
+    }
+    print("number of rows");
+    print(mysqli_num_rows($result));
+
+    mysqli_close($conn);
+    ?>
+</body>
+</html>
+```
+@H شرح سطر بسطر
+| السطر | الوظيفة |
+| `mysqli_connect("localhost","root","")` | الاتصال بخادم MySQL المحلي بالمستخدم root وكلمة مرور فارغة (إعداد XAMPP الافتراضي) |
+| `mysqli_select_db($conn,"school")` | اختيار قاعدة البيانات school |
+| `mysqli_query($conn,"select * from students")` | تنفيذ الاستعلام وإرجاع مجموعة النتائج |
+| `while($row=mysqli_fetch_row($result))` | جلب صف تلو الآخر كمصفوفة **مفهرسة رقمياً** حتى تنتهي الصفوف |
+| `foreach($row as $key=>$value)` | طباعة كل عمود في الصف متبوعاً بمسافة |
+| `mysqli_num_rows($result)` | عدد الصفوف في النتيجة |
+| `mysqli_close($conn)` | إغلاق الاتصال |
+```out
+(الناتج المتوقع — مُولَّد من بيانات الجدول)
+1 Amal 95
+2 Sara 90
+3 Nora 85
+number of rows3
+```
+! `print("number of rows")` بلا مسافة أو نقطتين قبل الرقم، فيظهر "number of rows3" ملتصقاً.
+XX تشغيل الصفحة قبل تشغيل MySQL من لوحة XAMPP يعطي خطأ اتصال (Connection refused).
+REF: lec6-s62=Reading from a Database, lec6-s64=connect and select DB, lec6-s65=query, lec6-s66=fetch rows, lec6-s67=num rows, lec5-s18=Preventing SQL Injection

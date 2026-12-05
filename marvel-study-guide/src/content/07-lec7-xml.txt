@@ -1,0 +1,610 @@
+id: lec7
+kind: lecture
+badge: LECTURE 7 • ISSUE #07
+short: L7 XML
+en: Chapter 7: XML
+ar: المحاضرة 7: لغة XML
+file: chap7_XML.pptx
+hero: SW
+c1: #b0124a
+c2: #ff3b7a
+tag: سكارليت ويتش تعيد تشكيل البيانات: بنية مستند XML، القواعد الجيدة (well-formed) والصلاحية (valid)، أسماء العناصر، فضاءات الأسماء، DTD، XML Schema، و MathML. (63 شريحة)
+---
+@S 1|Faculty of Computer and Information Sciences|X
+كلية علوم الحاسب والمعلومات — قسم تقنية المعلومات. شريحة غلاف.
+
+@S 2|Web Systems and Technologies — IT 481 T — Chapter 7: XML|X
+الفصل السابع: **XML**.
+
+@S 3|Overview|X
+- طُوّرت **لغة التوصيف القابلة للتوسعة** Extensible Markup Language (`XML`) عام **1996** بواسطة مجموعة عمل XML التابعة لـ W3C.
+- تسمح XML لمؤلفي المستندات بإنشاء **توصيف** (markup — أي ترميز نصي لوصف البيانات) لأي نوع من المعلومات تقريباً، ما يمكّنهم من إنشاء **لغات توصيف جديدة كلياً** لوصف أي نوع من البيانات.
+= XML :: Extensible Markup Language — طوّرتها W3C عام 1996، تسمح بإنشاء توصيف مخصص لوصف أي نوع من البيانات.
+
+@S 4|XML Document Content|X
+- يمكن أن تكون البيانات مثلاً:
+-- صيغاً رياضية (Mathematical formulas)
+-- تعليمات إعداد البرمجيات (Software configuration instructions)
+-- تراكيب جزيئية كيميائية (Chemical molecular structures)
+-- موسيقى (Music)
+-- أخباراً (News)
+-- وصفات طعام (Recipes)
+-- تقارير مالية (Financial reports)
+- تصف XML البيانات بطريقة **يفهمها البشر وتعالجها الحواسيب**.
+
+@S 5|Simple XML Document|IM
+- هذا مستند XML بسيط يصف معلومات لاعب بيسبول.
+- نركز على الأسطر 2–6 لتقديم صياغة XML الأساسية.
+```xml player.xml
+<?xml version = "1.0"?>
+<player>
+<firstName>John</firstName>
+<lastName>Doe</lastName>
+<Age>35</Age>
+</player>
+```
+- مستندات XML تحدد العناصر بوسوم بداية ونهاية كما في السطرين 2 و 6.
+- تحتوي نصاً يمثّل **محتوى** (data)، مثل John في السطر 3.
+- وتحتوي أيضاً عناصر تحدد **بنية** المستند، مثل firstName في السطر 3.
+
+@S 6|Simple XML Document (cont.)|X
+- **وسم البداية** (start tag): اسم العنصر بين أقواس زاوية.
+- **وسم النهاية** (end tag): اسم العنصر مسبوقاً بشرطة مائلة `/` بين أقواس زاوية.
+- وسما البداية والنهاية لعنصر يحيطان بنص يمثّل قطعة بيانات.
+
+@S 7|XML Document — meaning of data|X
+- تسمح XML بإعطاء **معنى** لما كان سيبقى قطع بيانات عشوائية.
+- نتيجة لذلك، تستطيع البرامج "فهم" البيانات التي تعالجها.
+- مثلاً:
+-- قد يرى المتصفح عنوان شارع في صفحة ويب بسيطة مجرد **سلسلة أحرف بلا معنى حقيقي**.
+-- أما في مستند XML فيمكن تمييز هذه البيانات بوضوح (أي توصيفها marked up) **كعنوان**.
+
+@S 8|XML Document (cont.)|X
+- البرنامج الذي يستخدم المستند يمكنه التعرف على هذه البيانات كعنوان، فيقدّم روابط لخريطة الموقع أو اتجاهات القيادة منه أو معلومات أخرى خاصة بالموقع.
+- أي أن التطبيق يستطيع أن يعرض للمستخدمين معلومات أخرى مرتبطة، فيقدّم تجربة استخدام أغنى وأكثر معنى.
+
+@S 9|XML Document (cont.) — portability|X
+- مستندات XML **عالية القابلية للنقل** (highly portable).
+- عرض مستند XML أو تعديله — وهو ملف نصي ينتهي عادة بالامتداد `.xml` — **لا يتطلب برمجيات خاصة**.
+- أي محرر نصوص يدعم أحرف ASCII/Unicode يستطيع فتح مستندات XML لعرضها وتحريرها.
+
+@S 10|XML parser (XML processor)|X
+- معالجة مستند XML تتطلب برنامجاً يسمى **محلّل XML** (XML parser) أو **معالج XML** (XML processor).
+- المحلّل يجعل بيانات المستند **متاحة للتطبيقات**.
+- أثناء قراءة محتوى المستند، يتحقق المحلّل من أن المستند يتبع **قواعد الصياغة** المحددة في توصية XML من W3C (`www.w3.org/XML`).
+= XML parser :: برنامج يقرأ مستند XML ويتحقق من صياغته ويجعل بياناته متاحة للتطبيقات.
+
+@S 11|Well-formed XML Document|X
+- صياغة XML تتطلب:
+-- **عنصراً جذرياً واحداً** (A single root element).
+-- وسم بداية ووسم نهاية لكل العناصر، **ما عدا العناصر الفارغة** `<element attribute=‘value’ />`.
+-- وسوماً **متداخلة بشكل صحيح** (أي أن وسم نهاية العنصر المتداخل يجب أن يظهر قبل وسم نهاية العنصر المحيط به).
+-- وفوق ذلك، XML **حساسة لحالة الأحرف**، فيجب استخدام الحروف الكبيرة والصغيرة الصحيحة في العناصر.
+- المستند الذي يلتزم بهذه الصياغة هو مستند XML **جيد التكوين** (well-formed) وصحيح نحوياً.
+= Well-formed XML :: مستند يتبع قواعد صياغة XML: جذر واحد، وسوم بداية ونهاية، تداخل صحيح، واحترام حالة الأحرف.
+REF: lec1-s7=HTML5 is case insensitive
+
+@S 12|Well-formed XML Document (cont.)|X
+- إذا استطاع محلّل XML معالجة المستند بنجاح، فالمستند **جيد التكوين**.
+- المحلّلات توفّر الوصول إلى البيانات **فقط** في المستندات جيدة التكوين.
+
+@S 13|Valid XML Document|X
+- يمكن لمستند XML أن يشير إلى **تعريف نوع المستند** Document Type Definition (`DTD`) أو إلى **مخطط** (schema) يحدد البنية الصحيحة للمستند.
+- عندما يشير المستند إلى DTD أو schema، يمكن لبعض المحلّلات (تسمى **المحلّلات المتحقِّقة** validating parsers) قراءته والتحقق من أن المستند يتبع البنية المحددة.
+- إذا التزم المستند بالـ DTD/schema (أي له البنية المناسبة)، فالمستند **صالح** (valid).
+= Valid XML :: مستند يلتزم بالبنية التي يحددها DTD أو schema.
+= Validating parser :: محلّل يتحقق من مطابقة المستند لـ DTD أو schema.
+
+@S 14|Valid XML Document (cont.) — example|DS
+- مثلاً: لو كان المستند السابق (player.xml) يشير إلى DTD ينص على أن العنصر player يجب أن يحتوي العناصر firstName و lastName و Age، فإن **حذف العنصر lastName** (السطر 4) يجعل المستند **غير صالح** (invalid).
+- لكنه يبقى **جيد التكوين**، لأنه يتبع صياغة XML الصحيحة (جذر واحد، لكل عنصر وسما بداية ونهاية، والتداخل صحيح).
+
+@S 15|Valid XML Document (cont.)|X
+- **بالتعريف، المستند الصالح جيد التكوين** (a valid XML document is well-formed).
+- المحلّلات التي لا تستطيع التحقق من مطابقة المستند لـ DTD/schema هي **محلّلات غير متحقِّقة** (non-validating parsers)؛ تحدد فقط هل المستند جيد التكوين، لا هل هو صالح.
+
+@S 16|Well-Formed Documents vs. Valid Documents|BW
+- المستند **جيد التكوين** صحيح نحوياً (لكل وسم بداية وسم نهاية مقابل، للمستند عنصر جذر واحد فقط، إلخ).
+- المستند **الصالح** يحتوي العناصر الصحيحة بالخصائص الصحيحة وبالتسلسل الصحيح.
+- **لا يمكن** لمستند XML أن يكون صالحاً ما لم يكن جيد التكوين.
+- عندما يفشل المستند في الالتزام بـ DTD أو schema، يعرض متحقق XML رسالة خطأ.
+| المقارنة | Well-formed | Valid |
+| الشرط | صياغة XML صحيحة | مطابقة DTD أو schema |
+| يحتاج DTD/schema؟ | لا | نعم |
+| العلاقة | قد يكون غير صالح | دائماً جيد التكوين |
+| من يتحقق | أي محلّل (حتى non-validating) | validating parser |
+REF: lab6-q1=Lab 6 Q1(a)
+
+@S 17|XML document Structure|IM
+```xml article.xml
+<?xml version = "1.0"?>
+<article>
+<title>Simple XML</title>
+<date>July 4, 2007</date>
+<author>
+<firstName>John</firstName>
+<lastName>Doe</lastName>
+</author>
+<summary>XML is pretty easy.</summary>
+<content>This chapter presents examples that use XML.</content>
+</article>
+```
+
+@S 18|XML document Structure — prolog and body|X
+- يتكون مستند XML من **مقدمة** (prolog) و**جسم** (body).
+-- الـ prolog يتكون من **تصريح XML** (XML declaration) وتعليمات معالجة أخرى (السطر 1 في المثال السابق).
+-- الـ body يتكون من **عنصر جذر واحد**، وعناصر مختلفة، وربما بعض التعليقات و/أو تعليمات المعالجة (الأسطر 2–11 في المثال السابق).
+@D xmldoc
+
+@S 19|1. XML Prolog|X
+- **Xml prolog**: كل ما يظهر **قبل** العنصر الجذر للمستند يمكن اعتباره Prolog.
+- السطر الذي يسبق العنصر الجذر (السطر 1) هو XML prolog.
+- في الـ prolog يجب أن يظهر **تصريح XML قبل التعليقات** وأي توصيف آخر.
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<?xml-stylesheet type="text/css" href="/style/design"?>
+<!-- This is a comment -->
+<customer>
+<name> Ahmad</name>
+<location> Riyadh</location>
+</customer>
+```
+- **الأسطر الثلاثة الأولى هي الـ prolog.**
+
+@S 20|XML Declaration|X
+- يبدأ المستند بـ**تصريح XML** (السطر 1)، الذي يعرّف المستند كمستند XML.
+-- الخاصية `version` تحدد إصدار XML الذي يلتزم به المستند.
+-- "المعيار الحالي لـ XML هو الإصدار 2.0" (The current XML standard is version 2.0) — حسب الشريحة.
+-- وضع **أي أحرف، بما فيها المسافات**، قبل تصريح XML **خطأ**.
+! الشريحة تقول إن المعيار الحالي هو XML 2.0، بينما كل الأمثلة في المحاضرة والمعمل تستخدم `version="1.0"`، ومعيار W3C المعتمد هو XML 1.0 (و 1.1)؛ لا يوجد إصدار XML 2.0 معتمد. للامتحان اذكر ما في الشريحة مع الانتباه لهذا التناقض.
+XX مسافة أو سطر فارغ قبل `<?xml ...?>` يجعل المستند غير جيد التكوين.
+
+@S 21|2. XML Body (root element)|X
+- لكل مستند XML **عنصر جذر واحد بالضبط** (exactly one single root element).
+- يحيط بكل العناصر الأخرى.
+- في المثال، `article` (السطران 2 و 11) هو العنصر الجذر.
+
+@S 22|XML Element Names|X
+- العناصر المستخدمة في المثال **لا تأتي من لغة توصيف محددة**.
+- بل اخترنا أسماء العناصر وبنية التوصيف التي تصف بياناتنا الخاصة بأفضل شكل.
+- **يمكنك اختراع عناصر** لتوصيف بياناتك.
+- مثلاً:
+-- العنصر title (السطر 3) يحتوي نصاً يصف عنوان المقال (مثل Simple XML).
+-- وبالمثل date (السطر 4)، author (5–8)، firstName (6)، lastName (7)، summary (9)، content (10) تحتوي نصاً يصف التاريخ، والمؤلف، واسمه الأول، واسم العائلة، والملخص، ومحتوى المستند على التوالي.
+
+@S 23|XML Element Names (cont.)|X
+- أسماء عناصر XML يمكن أن تكون **بأي طول**، وقد تحتوي **حروفاً وأرقاماً وشرطات سفلية (_) وشرطات (-) ونقاطاً (.)**.
+- لكن يجب أن **تبدأ بحرف أو شرطة سفلية**، ويجب **ألا تبدأ بـ "xml"** بأي مزيج من الحروف الكبيرة والصغيرة (مثل XML أو Xml أو xMl)، لأنها محجوزة لمعايير XML.
+- استخدام **مسافة** في اسم عنصر XML **خطأ**.
+
+@S 24|XML Element Names- Examples|WV
+| الاسم | الحكم |
+| `_firstName9` | مسموح ✓ |
+| `First_name` | مسموح ✓ |
+| `First-Name` | مسموح ✓ |
+| `First.Name` | مسموح ✓ |
+| `First Name` | غير مسموح ✗ (مسافة) |
+| `9firstName` | غير مسموح ✗ (يبدأ برقم) |
+XX ممنوع: البدء برقم، أو بـ xml، أو وجود مسافة.
+
+@S 25|Nesting XML Elements|DS
+- تتداخل عناصر XML لتكوّن **تسلسلات هرمية** — والعنصر الجذر في القمة — ما يسمح بإنشاء علاقات **أب/ابن** (parent/child) بين البيانات.
+- مثلاً:
+-- العناصر title و date و author و summary و content **أبناء** article.
+-- العنصران firstName و lastName **أبناء** author.
+- أي عنصر يحتوي عناصر أخرى (مثل article أو author) هو **عنصر حاوٍ** (container element)، ويسمى أيضاً **عنصراً أباً** (parent).
+- العناصر المتداخلة داخل الحاوي هي **عناصر أبناء** (child elements أو children).
+
+@S 26|XML element’s attributes|X
+- يمكن وضع البيانات **بين وسوم العنصر** أو **كخصائص** (attributes) — أزواج اسم/قيمة تظهر داخل الأقواس الزاوية لوسم البداية.
+- يمكن أن يكون للعناصر **أي عدد** من الخصائص (مفصولة بمسافات) في وسوم بدايتها.
+- مثال: العنصر contact الأول له خاصية اسمها type وقيمتها "sender"، ما يدل على أن هذا العنصر يمثّل **مُرسل** الرسالة.
+```xml
+<letter>
+<contact type = "sender"> Noura </contact>
+```
+
+@S 27|XML element’s attributes (cont.)|X
+- العنصر contact الثاني له الخاصية type بقيمة "receiver"، ما يدل على أنه يمثّل **مستلم** الرسالة.
+```xml
+<contact type = "receiver"> Hala </contact>
+```
+- مثل أسماء العناصر، أسماء الخصائص **حساسة لحالة الأحرف**، ويمكن أن تكون بأي طول، وقد تحتوي حروفاً وأرقاماً وشرطات سفلية وشرطات ونقاطاً، ويجب أن تبدأ بحرف أو شرطة سفلية.
+- **عدم إحاطة قيم الخصائص بعلامتي تنصيص** مزدوجتين ("") أو مفردتين (' ') **خطأ صياغي**.
+XX في HTML5 يمكن ترك القيمة بلا تنصيص (المحاضرة 1، الشريحة 42)، أما في XML فهذا خطأ صياغي.
+REF: lec1-s42=HTML5 unquoted attributes
+
+@S 28|Notes|WV
+- في مستند XML، لكل وسم بداية يجب وجود وسم نهاية مطابق؛ حذف أي منهما **خطأ**.
+- XML **حساسة لحالة الأحرف**. استخدام حالة مختلفة لاسم وسم البداية ووسم النهاية لنفس العنصر **خطأ صياغي**.
+- كما في أغلب لغات التوصيف، الأسطر الفارغة والمسافات والإزاحة تحسّن القراءة.
+- الأسطر الفارغة **يتجاهلها** محلّلو XML عادة.
+- تعليقات XML تبدأ بـ `<!--` وتنتهي بـ `-->`، ويمكن وضعها **في أي مكان تقريباً** (لكن **ليس قبل تصريح XML**)، ويمكن أن تمتد على عدة أسطر.
+- يجب أن تكون هناك علامة نهاية واحدة (`-->`) لكل علامة بداية (`<!--`).
+XX `<Name>Sara</name>` خطأ صياغي في XML بسبب اختلاف حالة الحرف N.
+
+@S 29|XML Namespaces|DS
+- تسمح XML لمؤلفي المستندات بإنشاء عناصر مخصصة.
+- هذه القابلية للتوسع قد تؤدي إلى **تضارب في الأسماء** (naming collisions) بين عناصر في مستند XML تحمل **نفس الاسم**.
+- مثال: لو جمعت جزأي XML التاليين معاً سيحدث تضارب أسماء لأن كليهما يحتوي العنصر `<table>`، رغم أن لهما **اسماً ومعنى مختلفين**.
+```xml fragment 1 (HTML table)
+<table>
+  <tr>
+    <td>Aries</td>
+    <td>Bingo</td>
+  </tr>
+</table>
+```
+```xml fragment 2 (furniture table)
+<table>
+  <name>Computer table</name>
+  <width>80</width>
+  <length>120</length>
+</table>
+```
+
+@S 30|XML Namespaces (cont.) — prefixes|DS
+- باستخدام **فضاءات أسماء XML** (XML namespaces) يمكن التخلص من تضارب الأسماء.
+- **أولاً**: استخدم **بادئة اسم** (name prefix). فضاء الاسم نفسه يسمى **بادئة فضاء الاسم** (namespace prefix)، ويليها نقطتان `:` قبل اسم عنصر XML.
+```xml
+<h:table>
+  <h:tr>
+    <h:td>Aries</h:td>
+    <h:td>Bingo</h:td>
+  </h:tr>
+</h:table>
+<f:table>
+  <f:name>Computer table</f:name>
+  <f:width>80</f:width>
+  <f:length>120</f:length>
+</f:table>
+```
+! الشريحة تكتب "you can git rid from name conflicts"؛ المقصود "get rid of".
+
+@S 31|XML Namespaces (cont.) — xmlns|DS
+- **ثانياً**: استخدم الخاصية `xmlns` لتعريف فضاء الاسم بالصيغة:
+```xml
+<element xmlns:name = "URI">
+```
+= URI :: Uniform Resource Identifier — معرّف موارد موحّد يُستخدم لتعريف مورد على الإنترنت، وهو سلسلة أحرف.
+= URL :: Uniform Resource Locator — أشهر أنواع URI، يحدد عنوان نطاق على الإنترنت.
+```xml
+<root>
+<h:table xmlns:h="http://www.abc.com/TR/html4/">
+  <h:tr>
+    <h:td>Aries</h:td>
+    <h:td>Bingo</h:td>
+  </h:tr>
+</h:table>
+<f:table xmlns:f="http://www.xyz.com/furniture">
+  <f:name>Computer table</f:name>
+  <f:width>80</f:width>
+  <f:length>120</f:length>
+</f:table>
+</root>
+```
+
+@S 32|XML Namespaces (cont.) — the xmlns attribute|X
+- الخاصية المحجوزة `xmlns` الخاصة بفضاءات الأسماء هي المسؤولة عن **إنشاء بادئات** فضاءات الأسماء.
+- مثلاً: فضاءا الأسماء text و image:
+```xml
+<text:directory
+xmlns:text = "http://www.website.com/xmlns-text"
+xmlns:image = "http://www.website.com/xmlns-image">
+```
+
+@S 33|XML Namespaces (cont.) — URIs are just strings|X
+- المحلّل **لا يزور** هذه العناوين، ولا يلزم أن تشير إلى صفحات ويب حقيقية.
+- كل منها يمثّل ببساطة **سلسلة أحرف فريدة** للتمييز بين أسماء URI. في الحقيقة **أي نص** يمكن أن يمثّل فضاء اسم.
+- مثلاً يمكن أن يكون URI لفضاء image هو hgjfkdlsa4556، فيصبح الإسناد:
+```xml
+xmlns:image = "hgjfkdlsa4556 "
+```
+
+@S 34|Document Type Definitions (DTDs)|X
+- **تعريفات نوع المستند** (DTDs) أحد نوعين رئيسيين من المستندات المستخدمة لتحديد بنية مستند XML.
+- يصف DTD بنية مستند XML ويمكّن محلّل XML من التحقق هل المستند **صالح** (أي هل تحتوي عناصره الخصائص الصحيحة وتظهر بالتسلسل الصحيح).
+- تسمح DTDs للمستخدمين بالتحقق من بنية المستند.
+- **DTDs ليست هي نفسها مستندات XML** (DTDs are not themselves XML documents).
+= DTD :: Document Type Definition — يصف بنية مستند XML ليتحقق المحلّل من صلاحيته؛ وليس مستند XML بحد ذاته.
+
+@S 35|DTD document example|IM
+```dtd letter.dtd (lines 1–13)
+<!-- letter.dtd -->
+<!-- DTD document for letter.xml -->
+
+<!ELEMENT letter ( contact+, salutation, paragraph+,
+closing, signature )>
+
+<!ELEMENT contact ( name, address1, address2, city,
+state, zip, phone, flag )>
+<!ATTLIST contact type CDATA #IMPLIED>
+
+<!ELEMENT name ( #PCDATA )>
+<!ELEMENT address1 ( #PCDATA )>
+<!ELEMENT address2 ( #PCDATA )>
+```
+REF: lab6-q1=Lab 6 Q1 (same DTD)
+
+@S 36|DTD document example (cont.)|IM
+```dtd letter.dtd (lines 14–24)
+<!ELEMENT city ( #PCDATA )>
+<!ELEMENT state ( #PCDATA )>
+<!ELEMENT zip ( #PCDATA )>
+<!ELEMENT phone ( #PCDATA )>
+<!ELEMENT flag EMPTY>
+<!ATTLIST flag gender (M | F) "M">
+
+<!ELEMENT salutation ( #PCDATA )>
+<!ELEMENT closing ( #PCDATA )>
+<!ELEMENT paragraph ( #PCDATA )>
+<!ELEMENT signature ( #PCDATA )>
+```
+
+@S 37|Defining Elements in a DTD|DS
+- تصريح نوع العنصر `ELEMENT` في السطرين 4–5 يحدد قواعد العنصر letter.
+-- في هذه الحالة، يحتوي letter **عنصر contact واحداً أو أكثر**، وعنصر salutation **واحداً**، وعنصر paragraph **واحداً أو أكثر**، وعنصر closing **واحداً**، وعنصر signature **واحداً**، **بهذا التسلسل**.
+
+@S 38|Defining Elements in a DTD — occurrence indicators|BB
+| مؤشر التكرار | المعنى |
+| `+` | **مرة واحدة أو أكثر** (one or more) — إلزامي |
+| `*` | عنصر **اختياري** يمكن أن يتكرر **صفراً أو أكثر** (zero or more) |
+| `?` | عنصر **اختياري** يظهر **مرة واحدة على الأكثر** (zero or one) |
+| بدون مؤشر | **مرة واحدة بالضبط** (exactly one) |
+>DP نفس رموز التعابير النمطية في PHP (المحاضرة 6): `+` و `*` و `?` بنفس المعاني!
+REF: lec6-s30=Regex quantifiers
+
+@S 39|Defining Elements in a DTD — contact|X
+- تصريح نوع العنصر contact (السطران 7–8) يحدد أن العنصر contact يحتوي العناصر الأبناء name و address1 و address2 و city و state و zip و phone و flag، **وبهذا الترتيب**.
+- يتطلب الـ DTD **ظهوراً واحداً بالضبط** لكل من هذه العناصر.
+
+@S 40|Defining Element’s Attributes in a DTD|X
+- السطر 9 يستخدم **تصريح قائمة الخصائص** `ATTLIST` لتعريف خاصية اسمها type للعنصر contact.
+- الكلمة المفتاحية **#IMPLIED** تعني: إذا وجد المحلّل عنصر contact بدون خاصية type، يمكن للمحلّل اختيار قيمة عشوائية أو **تجاهل** الخاصية.
+-- في الحالتين يبقى المستند **صالحاً** (إن كان باقيه صالحاً) — غياب الخاصية type **لن يُبطل** المستند.
+-- كلمات مفتاحية أخرى يمكن استخدامها مكان #IMPLIED في تصريح ATTLIST: **#REQUIRED** و **#FIXED**.
+
+@S 41|Defining Element’s Attributes in a DTD (cont.)|BW
+= #REQUIRED :: الخاصية **يجب** أن تكون موجودة في العنصر.
+= #FIXED :: الخاصية (إن وُجدت) **يجب** أن تحمل القيمة الثابتة المحددة.
+= #IMPLIED :: الخاصية اختيارية؛ غيابها لا يُبطل المستند.
+- مثال: الخاصية zip (إن وُجدت في العنصر address) يجب أن تكون قيمتها 01757 ليكون المستند صالحاً.
+- إذا لم تكن الخاصية موجودة، يستخدم المحلّل افتراضياً القيمة الثابتة المحددة في تصريح ATTLIST.
+```dtd
+<!ATTLIST address zip CDATA #FIXED "01757">
+```
+
+@S 42|Attributes — valid or not?|WV
+```xml
+<!ATTLIST car color CDATA #IMPLIED >
+<car color="white"> someData </car>
+<car> someData </car>
+<color car="BMW"> someData </ color >
+<!ATTLIST address zip CDATA #FIXED "01757">
+<address zip= "01757" > Ryiadh</address>
+<address > Ryiadh</address>
+<address zip= "01111" > Ryiadh</address>
+```
+{{sol الحكم على كل سطر (مستنتج من الشرائح 40–41؛ الشريحة لا تكتب الإجابة)
+| السطر | الحكم | السبب |
+| `<car color="white">` | صالح | الخاصية موجودة وهي اختيارية (#IMPLIED) |
+| `<car>` | صالح | غياب خاصية #IMPLIED لا يُبطل المستند |
+| `<color car="BMW">…</ color >` | غير صالح وغير جيد التكوين | لا يوجد تعريف لعنصر color بخاصية car، والمسافة في `</ color >` خطأ صياغي |
+| `<address zip= "01757">` | صالح | تطابق القيمة الثابتة |
+| `<address >` | صالح | يستخدم المحلّل القيمة الثابتة 01757 افتراضياً |
+| `<address zip= "01111">` | غير صالح | قيمة مختلفة عن القيمة الثابتة #FIXED |
+}}
+
+@S 43|Character Data vs. Parsed Character Data|X
+- الكلمة المفتاحية **CDATA** (السطر 9) تعني أن الخاصية type تحتوي **بيانات أحرف** (character data) أي سلسلة نصية.
+- المحلّل يمرّر هذه البيانات إلى التطبيق **دون تعديل**.
+- **صياغة DTD لا تستطيع وصف نوع بيانات** العنصر أو الخاصية.
+- مثلاً: لا يستطيع DTD أن يحدد أن عنصراً أو خاصية معينة تحتوي **أعداداً صحيحة فقط**.
+= CDATA :: بيانات أحرف (نص) تُمرَّر للتطبيق دون تعديل؛ تُستخدم لأنواع الخصائص في ATTLIST.
+
+@S 44|Character Data vs. Parsed Character Data (cont.)|X
+- الكلمة المفتاحية **#PCDATA** (السطر 11) تعني أن العنصر (مثل name) قد يحتوي **بيانات أحرف مُحلَّلة** (parsed character data)، أي بيانات يعالجها محلّل XML.
+- العناصر ذات البيانات المحلَّلة **لا يمكن** أن تحتوي أحرف التوصيف مثل أصغر من (<) وأكبر من (>) و (&).
+- أحرف التوصيف هذه مسموحة لـ #CDATA (حسب الشريحة).
+- يجب على المؤلف استبدال أي حرف توصيف في عنصر #PCDATA بـ**مرجع الكيان الحرفي** (character entity reference) المقابل.
+= #PCDATA :: Parsed character data — نص يحلّله المحلّل؛ لا يحتوي < أو & مباشرة.
+! الشريحة تكتب "#CDATA" بعلامة #، بينما الكلمة الصحيحة في DTD هي `CDATA` بدون # (تُستخدم في ATTLIST). نُقل كما في الأصل.
+
+@S 45|Character entity references|BE
+- مثلاً يجب استخدام مرجع الكيان `&lt;` مكان رمز أصغر من (<)، و `&gt;` مكان رمز أكبر من (>).
+- المؤلف الذي يريد استخدام رمز & حرفياً يجب أن يستخدم مرجع الكيان `&amp;` بدلاً منه — البيانات المحلَّلة يمكن أن تحتوي & **فقط لإدراج الكيانات**.
+| الحرف | مرجع الكيان |
+| `<` | `&lt;` |
+| `>` | `&gt;` |
+| `&` | `&amp;` |
+
+@S 46|Defining Empty Elements in a DTD|X
+- الكلمة المفتاحية **EMPTY** تعني أن العنصر **لا يحتوي أي بيانات**.
+- مثال: السطر 18 يعرّف عنصراً فارغاً اسمه flag.
+- العناصر الفارغة تصف البيانات عادة **عبر الخصائص**.
+- مثلاً:
+-- السطر 19: بيانات flag تظهر في خاصيته gender.
+-- السطر 19 يحدد أن قيمة gender يجب أن تكون **إحدى القيم المعدودة** (M أو F) بين أقواس ومفصولة بالشريط العمودي `|` الذي يعني "أو".
+-- السطر 19 يحدد أيضاً أن لـ gender **قيمة افتراضية M**.
+```xml
+<flag gender = "F" />
+```
+
+@S 47|W3C XML Schema Documents|X
+- تفتقر DTDs إلى طريقة لتحديد **نوع البيانات** التي يحتويها العنصر (رقمي، نصي…)، كما أن DTDs **ليست مستندات XML**، ما يجبر المطوّرين على تعلّم عدة قواعد نحوية وإنشاء أنواع متعددة من المحلّلات.
+- هذه القيود أدت إلى تطوير **المخططات** (schemas).
+- المخططات تستخدم **صياغة XML**.
+- مثل DTDs، تستخدم المحلّلات المتحقِّقة المخططات للتحقق من المستندات.
+= XML Schema :: مستند بصياغة XML يصف بنية مستند XML **وأنواع بياناته**، ويُستخدم للتحقق.
+
+@S 48|W3C XML Schema Documents (cont.)|BW
+- تذكّر أن DTD يصف **بنية** مستند XML، لا **محتوى** عناصره.
+```xml
+<quantity>5</quantity>
+```
+-- هذه الأسطر تحتوي بيانات أحرف.
+-- إذا أشار المستند الذي يحتوي quantity إلى DTD، يستطيع المحلّل التحقق أن العنصر يحتوي فعلاً بيانات CDATA.
+-- لكن المحلّل **لا يستطيع التحقق أن المحتوى رقمي**؛ DTDs لا توفّر هذه القدرة.
+-- لذلك، للأسف، يعتبر المحلّل التالي أيضاً **صالحاً**:
+```xml
+<quantity>hello</quantity>
+```
+
+@S 49|W3C XML Schema Documents (cont.)|BW
+- تمكّن XML Schema مؤلفي المخططات من تحديد أن بيانات العنصر quantity يجب أن تكون **رقمية**، أو بشكل أدق **عدداً صحيحاً**.
+- المحلّل الذي يتحقق من المستند مقابل هذا المخطط يستطيع تحديد أن 5 مطابق و hello غير مطابق.
+- المستند المطابق للمخطط **schema valid**، وغير المطابق **schema invalid**.
+- **المخططات هي مستندات XML** (Schemas are XML documents).
+| المقارنة | DTD | XML Schema |
+| هل هو مستند XML؟ | لا | نعم |
+| يصف أنواع البيانات؟ | لا (5 و hello كلاهما صالح) | نعم (integer، string، date…) |
+| يستخدمه | validating parsers | validating parsers |
+REF: lab6-q1=Lab 6 Q1(b)
+
+@S 50|Example : using DTD|IM
+IMG: لقطتان من w3schools: مستند XML بسيط اسمه "note.xml"، وملف DTD اسمه "note.dtd" يعرّف عناصره.
+```xml note.xml
+<?xml version="1.0"?>
+<note>
+  <to>Tove</to>
+  <from>Jani</from>
+  <heading>Reminder</heading>
+  <body>Don't forget me this weekend!</body>
+</note>
+```
+```dtd note.dtd
+<!ELEMENT note (to, from, heading, body)>
+<!ELEMENT to (#PCDATA)>
+<!ELEMENT from (#PCDATA)>
+<!ELEMENT heading (#PCDATA)>
+<!ELEMENT body (#PCDATA)>
+```
+
+@S 51|Example : using XML schema|IM
+IMG: لقطتان من w3schools: نفس "note.xml"، وملف XML Schema اسمه "note.xsd" يعرّف عناصره.
+```xml note.xsd
+<?xml version="1.0"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+targetNamespace="https://www.w3schools.com"
+xmlns="https://www.w3schools.com"
+elementFormDefault="qualified">
+
+<xs:element name="note">
+  <xs:complexType>
+    <xs:sequence>
+      <xs:element name="to" type="xs:string"/>
+      <xs:element name="from" type="xs:string"/>
+      <xs:element name="heading" type="xs:string"/>
+      <xs:element name="body" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:element>
+
+</xs:schema>
+```
+- لاحظ: الـ schema مكتوب بصياغة XML نفسها، ويحدد **النوع** `type="xs:string"` لكل عنصر.
+
+@S 52|Creating an XML Schema Document — types (1/2)|BE
+| Type | الوصف | Range or structure | Examples |
+| `string` | سلسلة أحرف (A character string) | — | "hello" |
+| `boolean` | صح أو خطأ (True or false) | true, false | true |
+| `decimal` | عدد عشري (A decimal numeral) | i * (10^n)، حيث i عدد صحيح و n عدد صحيح أقل من أو يساوي صفراً | 5, -12, -45.78 |
+| `float` | عدد بفاصلة عائمة (A floating-point number) | m * (2^e)، حيث m عدد صحيح قيمته المطلقة أقل من 2^24، و e عدد صحيح في المدى -149 إلى 104، بالإضافة إلى ثلاثة أعداد: ما لا نهاية الموجبة، وما لا نهاية السالبة، وليس-عدداً (NaN) | 0, 12, -109.375, NaN |
+
+@S 53|Creating an XML Schema Document — types (2/2)|BE
+| Type | الوصف | Range or structure | Examples |
+| `double` | عدد بفاصلة عائمة | m * (2^e)، حيث m عدد صحيح قيمته المطلقة أقل من 2^53، و e عدد صحيح في المدى -1075 إلى 970، بالإضافة إلى ما لا نهاية الموجبة والسالبة و NaN | 0, 12, -109.375, NaN |
+| `long` | عدد صحيح (A whole number) | -9223372036854775808 إلى 9223372036854775807 شاملاً | 1234567890, -1234567890 |
+| `int` | عدد صحيح | -2147483648 إلى 2147483647 شاملاً | 1234567890, -1234567890 |
+| `short` | عدد صحيح | -32768 إلى 32767 شاملاً | 12, -345 |
+| `date` | تاريخ يتكون من سنة وشهر ويوم | yyyy-mm مع dd اختياري ومنطقة زمنية اختيارية، حيث yyyy أربعة أرقام و mm و dd رقمان | 2005-05-10 |
+| `time` | وقت يتكون من ساعات ودقائق وثوانٍ | hh:mm:ss مع منطقة زمنية اختيارية، حيث hh و mm و ss رقمان | 16:30:25-05:00 |
+
+@S 54|MathML™|SW
+- طوّرت W3C لغة **MathML** لوصف الترميز والتعابير الرياضية.
+- توصيف MathML يصف التعابير الرياضية **للعرض**.
+- هذا مثال لتمثيل المعادلة التالية باستخدام MathML (الشريحتان التاليتان):
+EN: 3x² + x − 2/x = 0
+= MathML :: لغة XML من W3C لوصف التعابير الرياضية وعرضها.
+
+@S 55|MathML™ example|IM
+```xml mathml2.html (lines 1–13)
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE math PUBLIC "-//W3C//DTD MathML 2.0//EN"
+"http://www.w3.org/TR/MathML2/dtd/mathml2.dtd">
+<!--mathml2.html -->
+<!-- MathML algebraic equation. -->
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+<mn>3</mn>
+<mo>&InvisibleTimes;</mo>
+<msup>
+<mi>x</mi>
+<mn>2</mn>
+</msup>
+```
+IMG: صورة المعادلة المعروضة: 3x² + x − 2/x = 0.
+
+@S 56|MathML™ example cont.|IM
+```xml mathml2.html (lines 14–24)
+<mo>+</mo>
+<mi>x</mi>
+<mo>&minus;</mo>
+<mfrac>
+<mn>2</mn>
+<mi>x</mi>
+</mfrac>
+<mo>=</mo>
+<mn>0</mn>
+</math>
+```
+IMG: المعادلة النهائية المعروضة: 3x² + x − 2⁄x = 0.
+
+@S 57|MathML™ — elements (1)|X
+= math :: العقدة الجذرية لمستند MathML، وفضاء الاسم الافتراضي `http://www.w3.org/1998/Math/MathML` (السطر 7).
+= mn :: يوصّف **رقماً** (number) (السطر 8).
+= mo :: يوصّف **عاملاً** (operator) مثل + (السطر 9).
+= &InvisibleTimes; :: مرجع كيان يدل على **ضرب بدون رمز ظاهر** (السطر 9).
+
+@S 58|MathML™ — elements (2)|X
+= msup :: لعملية **الأس** (superscript) — الأسطر 10–13. له ابنان: التعبير المرفوع (الأساس base) ثم الأس (exponent).
+= msub :: يمثّل **منخفضاً** (subscript).
+= mi :: عنصر **المعرّف** (identifier) لعرض المتغيرات مثل x (السطر 11).
+
+@S 59|MathML™ — elements (3)|X
+= mfrac :: لعرض **كسر** (الأسطر 17–20)؛ السطران 18–19 هما البسط والمقام.
+= mrow :: إذا احتوى البسط أو المقام أكثر من عنصر، يجب وضعه داخل mrow.
+= msqrt :: يمثّل تعبير **جذر تربيعي**.
+
+@S 60|MathML™ — integral|SW
+- مرجع الكيان `&int;` يمثّل رمز **التكامل**.
+- العنصر `msubsup` يحدد **المنخفض والمرفوع** لتعبير أساسي.
+- مثال:
+```xml
+<msubsup>
+<mo> &int; </mo>
+<mn> 0 </mn>
+<mn> 1 </mn>
+</msubsup>
+<mi> x </mi>
+<mo> &InvisibleTimes; </mo>
+<mi>d </mi>
+<mo> &InvisibleTimes; </mo>
+<mi> x </mi>
+```
+- لرؤية عمليات أخرى زُر `www.w3.org/Math`
+IMG: صورة التكامل المعروض: ∫₀¹ x dx.
+REF: lab6-q2=Lab 6 Q2 MathML integral
+
+@S 61|Viewing an XML Document in a Web Browser|X
+- معظم مستندات XML تحتوي **بيانات فقط**، فالتطبيقات التي تعالجها يجب أن تقرر كيف تتعامل مع البيانات أو تعرضها.
+- مثلاً قد يعرض المساعد الرقمي الشخصي (PDA) مستند XML بشكل مختلف عن الهاتف اللاسلكي أو الحاسوب المكتبي.
+- يمكن استخدام **لغة الأنماط القابلة للتوسعة** Extensible Stylesheet Language (`XSL`) لتحديد تعليمات العرض لمنصات مختلفة.
+- تقنيات أخرى مرتبطة بـ XML: **XPath** و **XSLT** (XSL Transformations — لغة لتحويل مستندات XML إلى مستندات أخرى).
+= XSL :: Extensible Stylesheet Language — تحدد تعليمات عرض XML لمنصات مختلفة.
+= XSLT :: XSL Transformations — لغة لتحويل مستندات XML إلى مستندات أخرى.
+
+@S 62|Book Chapter / References|CA
+- Web Technologies: A Computer Science Perspective by Jeffrey C. Jackson, Pearson Education، الفصل 7، الصفحات 364–426.
+
+@S 63|THANK YOU|CA
+>CA ركّز على: well-formed مقابل valid (11–16)، قواعد الأسماء (23–24)، namespaces (29–33)، DTD ومؤشراتها و ATTLIST (34–46)، Schema (47–53)، و MathML (54–60).

@@ -1,0 +1,504 @@
+id: lec3
+kind: lecture
+badge: LECTURE 3 • ISSUE #03
+short: L3 JavaScript
+en: Lecture 3: Javascript
+ar: المحاضرة 3: لغة JavaScript
+file: chap3-javascript.pptx
+hero: SM
+c1: #c8102e
+c2: #0a4bd6
+tag: سبايدر مان يجعل الصفحة "حيّة": تضمين السكربت، المخرجات، أنواع البيانات، النطاق (scope)، العوامل، الدوال، الأحداث، التحقق من النماذج، و let مقابل var. (40 شريحة)
+---
+@S 1|Faculty of Computer and Information Sciences|X
+كلية علوم الحاسب والمعلومات — قسم تقنية المعلومات. شريحة غلاف.
+
+@S 2|Web Systems and Technologies — IT 481 T — Lecture 3: Javascript|X
+مقرر أنظمة وتقنيات الويب `IT 481 T` — المحاضرة الثالثة: **Javascript**.
+
+@S 3|Introduction|X
+- JavaScript لغة برمجة **مفتوحة** و**متعددة المنصات** (open and cross-platform).
+- تسمح لسكربت جهة العميل (client-side script) بالتفاعل مع المستخدم وإنشاء صفحات **ديناميكية**.
+- لغة برمجة **مُفسَّرة** (interpreted) ذات قدرات **كائنية التوجه** (object-oriented capabilities).
+= JavaScript :: لغة برمجة مفسَّرة مفتوحة ومتعددة المنصات، تعمل في المتصفح (client-side) لجعل الصفحات تفاعلية.
+= Interpreted :: تُنفَّذ سطراً بسطر بواسطة مفسِّر دون ترجمة مسبقة إلى برنامج تنفيذي.
+
+@S 4|Advantages of JavaScript|X
+= Less server interaction :: تفاعل أقل مع الخادم — يمكنك التحقق من إدخال المستخدم **قبل** إرسال الصفحة إلى الخادم، ما يعني حملاً أقل على الخادم.
+= Immediate feedback :: تغذية راجعة فورية للزوار — لا ينتظرون إعادة تحميل الصفحة ليعرفوا أنهم نسوا إدخال شيء.
+= Increased interactivity :: تفاعلية أكبر — يمكنك إنشاء واجهات تتفاعل عند النقر على عنصر أو تفعيله بلوحة المفاتيح.
+REF: lec6-s4=Client-side vs server-side
+
+@S 5|Embedding script code|IM
+- توضع جمل JavaScript داخل `<script>... </script>`.
+- يمكن وضع وسوم `<script>` **في أي مكان** داخل صفحة الويب.
+```html
+<script >
+JavaScript code
+</script>
+```
+
+@S 6|Example|IM
+```html
+<html>
+<body>
+<script language="javascript" type="text/javascript">
+alert("Hello World!");
+</script>
+</body>
+</html>
+```
+IMG: المخرجات: نافذة تنبيه (alert box) تعرض "Hello World!" مع زر OK.
+
+@S 7|Placement in HTML File|X
+هناك مرونة في تضمين كود JavaScript في أي مكان من مستند HTML:
+- السكربت في قسم `<head>...</head>`.
+- السكربت في قسم `<body>...</body>`.
+- السكربت في **ملف خارجي** ثم يُضمّن في قسم `<head>...</head>`.
+
+@S 8|JavaScript in <head>|IM
+```html
+<head>
+<script type="text/javascript">
+function DisplayHello()
+{
+alert("Hello World")
+}
+</script>
+</head>
+<body>
+<input type="button" onclick="DisplayHello()"
+value="Say Hello" />
+</body>
+```
+IMG: المخرجات: زر "Say Hello"، وعند النقر عليه تظهر نافذة "Hello World".
+~ الدالة معرّفة في head لكنها لا تعمل إلا عند حدوث الحدث onclick.
+
+@S 9|JavaScript in <body>|IM
+```html
+<h1 id=firstheading >Javascript in Body</h1>
+<p id=demo>A Paragraph</p>
+<button
+onclick="myFunction()">
+Try it</button>
+<script>
+function myFunction()
+{document.getElementById("demo").innerHTML = "Paragraph changed.";}
+</script>
+```
+IMG: صورتان: قبل النقر "A Paragraph"، وبعد النقر على "Try it" تصبح الفقرة "Paragraph changed.".
+>IM `document.getElementById("demo")` يجد العنصر، و `.innerHTML` يستبدل محتواه. هذه أول لمسة من DOM.
+REF: lec4-s13=getElementById, lab3-q1=Lab 3 Q1
+
+@S 10|External JavaScript|IM
+- يمكن وضع السكربتات في **ملفات خارجية**.
+- ملفات JavaScript امتدادها `.js`.
+- لاستخدام سكربت خارجي، ضع اسم الملف في الخاصية `src` (source) لوسم `<script>`:
+```html
+<script src="myScript.js"></script>
+```
+- الملف الخارجي `myScript.js`:
+```js myScript.js
+function myFunction() {   document.getElementById("demo").innerHTML = "Paragraph changed.";}
+```
+XX لا تكتب الوسمين `<script>` و `</script>` داخل ملف `.js` الخارجي؛ الملف يحتوي كود JavaScript فقط.
+REF: lab3-q2=Lab 3 Q2 external.js
+
+@S 11|External JavaScript (cont.)|X
+- يتصرف السكربت **كأنه موجود تماماً** في مكان وسم `<script>`.
+- لوضع السكربتات في ملفات خارجية مزايا:
+-- يفصل HTML عن الكود.
+-- يجعل HTML و JavaScript أسهل في القراءة والصيانة.
+- لإضافة عدة ملفات سكربت لصفحة واحدة، استخدم عدة وسوم script:
+```html
+<script src="myScript1.js"></script>
+<script src="myScript2.js"></script>
+```
+
+@S 12|Javascript output|IM
+يمكن لـ JavaScript "عرض" البيانات بطرق مختلفة:
+= innerHTML :: الكتابة داخل عنصر HTML.
+= document.write() :: الكتابة في مخرجات HTML (الصفحة نفسها).
+= window.alert() :: الكتابة في نافذة تنبيه (مثل `alert()` تماماً).
+REF: lec5-s30=document.write is a high-risk sink
+
+@S 13|JavaScript Datatypes|X
+- تعرّف JavaScript ثلاثة أنواع بيانات **أولية** (primitive):
+-- **الأرقام** (Numbers): صحيحة وعشرية، مثل 123 و 120.50.
+-- **السلاسل النصية** (Strings): مثل "This text string" (علامات التنصيص **إلزامية**).
+-- **المنطقية** (Boolean): true أو false.
+- تدعم JavaScript نوع بيانات **مركّب** يسمى **الكائن** (object).
+```html
+<h1 id=firstheading >Javascript in Body</h1>
+<p id=demo>A Paragraph</p>
+<button id=b1
+onclick="myFunction()">
+Try it</button> <br>
+<script>
+document.write(document.getElementById("firstheading"));
+</script>
+```
+{{more ماذا يطبع هذا المثال؟ (شرح مولّد)
+`document.getElementById("firstheading")` يُرجع **كائناً** (object) يمثل العنصر h1. عندما نكتبه بـ `document.write` يُحوَّل إلى نص فيظهر شيء مثل `[object HTMLHeadingElement]`. الفكرة: العناصر في الصفحة هي كائنات من النوع المركّب object. (نص المخرجات لم يُذكر في الشريحة؛ هذا شرح مولّد.)
+}}
+
+@S 14|JavaScript Datatypes (cont.)|BE
+- JavaScript ذات **أنواع ديناميكية** (dynamic types): نفس المتغير يمكن أن يحمل أنواع بيانات مختلفة.
+```js
+var x;               // Now x is undefined
+document.write('x is ' + typeof x + '<br>');
+x = 5;           // Now x is a Number
+x = "Nourah";      // Now x is a String
+```
+- المصفوفات تُكتب بأقواس مربعة `[ ]`، وعناصرها مفصولة بفواصل.
+```js
+var cars = ["Saab", "Volvo", "BMW"];
+typeof cars; // returns “object” not array
+document.write('cars is ' + typeof cars);
+```
+```out
+x is undefined
+cars is object
+```
+>BE `typeof` لمصفوفة يُرجع "object" وليس "array". سؤال اختيار من متعدد مضمون.
+REF: lab3-q5=Lab 3 Q5 typeof
+
+@S 15|Variables|IM
+```html
+<script >
+var name="PNU";
+var x, y;
+x=0;
+document.write(name);
+</script>
+```
+- `document.write(name)` يكتب على صفحة HTML (Write on the html page) → يظهر **PNU**.
+
+@S 16|Variable Scope|X
+- **نطاق** المتغير (scope) هو منطقة البرنامج التي عُرّف فيها.
+- لمتغيرات JavaScript نطاقان فقط (عند استخدام `var`):
+-- **متغير عام** (Global Variable): يمكن تعريفه في أي مكان من كود JavaScript.
+-- **متغيرات محلية** (Local Variables): تكون مرئية فقط داخل الدالة التي عُرّفت فيها.
+- داخل جسم الدالة، المتغير المحلي **له الأسبقية** على المتغير العام الذي يحمل نفس الاسم. إذا عرّفت متغيراً محلياً أو معامل دالة بنفس اسم متغير عام، فأنت فعلياً **تُخفي** المتغير العام.
+- وبنفس الطريقة، المتغير المحلي **يُخفي** معامل الدالة (function parameter).
+= Scope :: نطاق المتغير — منطقة البرنامج التي يكون فيها المتغير معرّفاً ومرئياً.
+
+@S 17|Global or local?|DS
+```html
+<html>
+<body onload = checkscope("parameter");>
+<script>
+var myVar = "global"; // Declare a global variable
+function checkscope( myVar) {
+var myVar = "local"; // Declare a local variable
+document.write(myVar);
+}
+</script>
+</body>
+</html>
+```
+{{sol ما الذي يُطبع؟ (إجابة مستنتجة من قاعدة الشريحة 16)
+```out
+local
+```
+عند تحميل الصفحة (`onload`) تُستدعى `checkscope("parameter")`. داخل الدالة يوجد ثلاثة: المتغير العام "global"، والمعامل "parameter"، والمتغير المحلي "local". المتغير المحلي يُخفي المعامل والمتغير العام، فيُطبع **local**.
+}}
+! الشريحة تكتب `onload = checkscope("parameter");` بدون علامات تنصيص حول القيمة وبفاصلة منقوطة قبل `>`. الصيغة الأنظف هي `onload="checkscope('parameter')"`.
+
+@S 18|Operators|X
+تدعم JavaScript الأنواع التالية من العوامل (operators):
+- العوامل الحسابية (Arithmetic Operators)
+- عوامل المقارنة (Comparison Operators)
+- العوامل المنطقية (Logical (or Relational) Operators)
+- عوامل الإسناد (Assignment Operators)
+- العوامل الشرطية/الثلاثية (Conditional (or ternary) Operators)
+
+@S 19|Arithmetic operators|BB
+| Operator | الوصف |
+| `+` | الجمع (Addition) |
+| `-` | الطرح (Subtraction) |
+| `*` | الضرب (Multiplication) |
+| `/` | القسمة (Division) |
+| `%` | باقي القسمة (Modulus (Remainder)) |
+| `++` | الزيادة بواحد (Increment) |
+| `--` | النقصان بواحد (Decrement) |
+>BB مثال: `7 % 3` = 1 لأن 7 = 2×3 + **1**.
+
+@S 20|Comparison Operators|BB
+| Operator | الوصف |
+| `==` | يساوي (equal to) |
+| `!=` | لا يساوي (not equal) |
+| `>` | أكبر من (greater than) |
+| `<` | أصغر من (less than) |
+| `>=` | أكبر من أو يساوي |
+| `<=` | أصغر من أو يساوي |
+| `?` | العامل الثلاثي (ternary operator) |
+```js
+C=(a > b) ? 100 : 200;
+```
+- إذا كان الشرط صحيحاً؟ إذن القيمة X : وإلا القيمة Y.
+>BB إذا كان a=5 و b=3 فإن C=100؛ وإذا كان a=2 و b=3 فإن C=200.
+
+@S 21|Logical and Type Operators|X
+@H العوامل المنطقية (Logical Operators)
+| Operator | الوصف |
+| `&&` | و المنطقية (logical and) |
+| `\|\|` | أو المنطقية (logical or) |
+| `!` | النفي المنطقي (logical not) |
+@H عوامل النوع (Type Operators)
+| Operator | الوصف |
+| `typeof` | يُرجع نوع المتغير |
+| `instanceof` | يُرجع true إذا كان الكائن نسخة (instance) من نوع كائن معيّن |
+
+@S 22|Example — typeof and instanceof|BE
+```js
+var x;
+document.write(typeof x);
+document.write("<br>");
+document.write(x instanceof Number);
+```
+{{sol المخرجات (مستنتجة)
+```out
+undefined
+false
+```
+`x` لم تُسند له قيمة فنوعه undefined، و undefined ليس نسخة من Number فالنتيجة false.
+}}
+
+@S 23|Typeof operator|X
+| Type | السلسلة التي يُرجعها typeof |
+| Number | "number" |
+| String | "string" |
+| Boolean | "boolean" |
+| Object | "object" |
+| Function | "function" |
+| Undefined | "undefined" |
+XX `typeof` يُرجع النوع **بأحرف صغيرة** "string" وليس "String".
+
+@S 24|Exercise|WV
+```html
+<body>
+<script>
+var a = 10; var b = "hello";
+actualType = (typeof b == "String" ? "B is String" : "B is Numeric");
+document.write("Result => ");
+document.write(actualType);
+document.write("<br />");
+actualType = (typeof a == "string" ? "A is String" : "A is Numeric");
+document.write("Result => ");
+document.write(actualType);
+document.write("<br />");
+</script>
+</body>
+```
+{{sol اكشف الإجابة — مع تنبيه مهم
+ملاحظات المحاضِر (Notes) في الملف تقول: `Result => B is String` ثم `Result => A is Numeric`.
+لكن عند التنفيذ الفعلي: `typeof b` يُرجع "string" (بحرف صغير)، والمقارنة مع "String" (بحرف كبير) تكون **false**، فالمخرجات الفعلية:
+```out
+Result => B is Numeric
+Result => A is Numeric
+```
+}}
+! تناقض: إجابة ملاحظات الشريحة "B is String" لا تطابق ما ينفّذه المتصفح فعلاً بسبب حالة الحرف في "String". الشريحة 23 نفسها تقول إن typeof يُرجع "string". هذا هو "الفخ" المقصود غالباً في التمرين.
+XX المقارنة بالنصوص حساسة لحالة الأحرف: "String" ≠ "string".
+
+@S 25|Functions|IM
+- دالة JavaScript هي **كتلة كود** مصممة لأداء مهمة معيّنة.
+- **لا أنواع ولا var** للمعاملات (parameters).
+- القيمة المُرجعة (return) **اختيارية**.
+- لاستدعاء الدالة لاحقاً في السكربت، يكفي كتابة اسمها:
+```js
+myfunction(1, 10);
+function myFunction(p1, p2) {    return p1 * p2;
+// The function returns the product of p1 and p2}
+```
+! في الشريحة: الاستدعاء `myfunction` بحرف f صغير بينما التعريف `myFunction` بحرف F كبير. JavaScript حساسة لحالة الأحرف، فهذا الاستدعاء سيسبب خطأ "myfunction is not defined". كذلك القوس `}` الأخير وُضع داخل التعليق `//` فلن يُغلق الدالة.
+{{more النسخة الصحيحة القابلة للتشغيل (مولّدة)
+```js
+function myFunction(p1, p2) {
+  return p1 * p2;   // The function returns the product of p1 and p2
+}
+myFunction(1, 10);   // 10
+```
+}}
+
+@S 26|Events|X
+- يتم تفاعل JavaScript مع HTML عبر **الأحداث** (events) التي تقع عندما يتعامل المستخدم أو المتصفح مع الصفحة:
+-- انتهاء تحميل صفحة HTML.
+-- تغيّر حقل إدخال HTML.
+-- نقر المستخدم على زر أو أي عنصر (يمكن النقر على فقرة).
+-- إغلاق المستخدم للنافذة أو تغيير حجمها.
+- تسمح HTML بإضافة خصائص **معالجات الأحداث** (event handler attributes) تحتوي كود JavaScript إلى عناصر HTML:
+```html
+<element event="some JavaScript">
+```
+= Event :: حدث يقع عند تعامل المستخدم أو المتصفح مع الصفحة (نقر، تحميل، تغيير…).
+= Event handler attribute :: خاصية HTML مثل onclick تحتوي كود JavaScript يُنفَّذ عند وقوع الحدث.
+
+@S 27|Example — onclick with Date()|IM
+```html
+<button
+onclick="document.getElementById('whatever').innerHTML=Date()">The time is?
+</button>
+<p id= "whatever" ></p>
+```
+IMG: صورتان: زر "The time is?"، وبعد النقر يظهر التاريخ والوقت الحاليان في الفقرة.
+XX لاحظ علامات التنصيص: الخارجية مزدوجة `"..."` والداخلية مفردة `'whatever'`. لو استخدمت المزدوجة في الحالتين لانكسرت الخاصية.
+
+@S 28|Common HTML Events|X
+| Event | الوصف |
+| `onchange` | تغيّر عنصر HTML |
+| `onclick` | نقر المستخدم على عنصر HTML |
+| `onmouseover` | تحريك المستخدم الفأرة **فوق** عنصر HTML |
+| `onmouseout` | تحريك المستخدم الفأرة **بعيداً** عن عنصر HTML |
+| `onkeydown` | ضغط المستخدم على مفتاح في لوحة المفاتيح |
+| `onload` | انتهاء المتصفح من تحميل الصفحة |
+| `onsubmit` | نقر المستخدم على زر الإرسال في النموذج |
+```html
+<input type=text onchange="alert()">
+```
+REF: lec4-s31=DOM Events (1/3)
+
+@S 29|onsubmit Event|IM
+```html
+<body>
+<form action="/action_page.php" onsubmit="myFunction()">
+Enter name: <input type="text" name="fname">
+<input type="submit" value="Submit "  >
+</form>
+<script>
+function myFunction() {
+alert("The form was submitted");
+}
+</script>
+</body>
+```
+~ عند الضغط على Submit يقع الحدث onsubmit فتُستدعى myFunction وتظهر الرسالة "The form was submitted".
+
+@S 30|JavaScript can change CSS style|ST
+```html
+<h1  id=demoh1>Javascript in Body</h1>
+<p id=demop>A Paragraph</p>
+<button  type=button
+onclick="document.getElementById('demop').style.fontSize='35px'; document.getElementById('demop').style.color='red';">
+Try it</button>
+```
+- `element.style.fontSize` و `element.style.color` تغيّر أنماط CSS للعنصر.
+XX في JavaScript تُكتب خاصية CSS المركّبة بنمط camelCase: `font-size` تصبح `fontSize`، و `background-color` تصبح `backgroundColor`.
+REF: lab3-q4=Lab 3 Q4 style changes
+
+@S 31|What Can JavaScript Do?|ST
+IMG: صورة توضيحية: "What Can JavaScript Do? — JavaScript can change the style of an HTML element." مع زر "Click Me!"، وبعد النقر يصبح النص أكبر حجماً.
+
+@S 32|JavaScript Form Validation|IM
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<script>
+function validateForm() {
+var  x = document.forms[0][0].value;
+if (x == "") {
+alert("Name must be filled out");
+return false;
+}
+}
+</script>
+</head>
+<body>
+<h2>JavaScript Validation</h2>
+<form id="myForm" action="/action_page.php" onsubmit="return validateForm()" method="post">
+Name: <input type="text" id="fname">
+<input type="submit" value="Submit">
+</form>
+</body>
+</html>
+```
+>> `document.forms[0]` = أول نموذج في الصفحة، و `[0]` الثانية = أول عنصر داخله (حقل الاسم).
+>> إذا كانت القيمة فارغة `""` تظهر الرسالة وتُرجع الدالة `false`.
+>> `onsubmit="return validateForm()"`: كلمة `return` تجعل `false` **يلغي** الإرسال.
+XX بدون `return` في `onsubmit="validateForm()"` ستظهر الرسالة لكن النموذج سيُرسل رغم ذلك.
+REF: lab3-q6=Lab 3 Q6 validator, lec4-s19=document.forms
+
+@S 33|Form validation — result|IM
+IMG: المخرجات: حقل "Name:" وزر "Submit"؛ عند الإرسال والحقل فارغ تظهر نافذة "www.w3schools.com says — Name must be filled out" وزر OK.
+
+@S 34|Advanced : CSS animation|SW
+```html
+<button id="growing" onclick="this.style.fontSize = '36px';
+this.style.color = 'red';">
+Click me
+</button>
+<style>
+#growing {
+transition: font-size 10s, color 20s;
+}
+</style>
+```
+- `this` يشير إلى العنصر نفسه (الزر).
+- الخاصية `transition` تجعل التغيير **تدريجياً**: حجم الخط خلال 10 ثوانٍ، واللون خلال 20 ثانية.
+IMG: صورة الزر "Click me" وهو يكبر تدريجياً ويتحول إلى الأحمر.
+REF: lab4-q4=Lab 4 Q4 transition
+
+@S 35|let vs var|BW
+أربع طرق لتعريف المتغيرات:
+- `let`
+- `const`
+- `var`
+- لا شيء (Nothing)
+- تعريف `var` يشبه `let`. في أغلب الأحيان يمكن استبدال let بـ var والعكس.
+- أُدخلت `let` عام **2015**.
+
+@S 36|“var” has no block scope|BW
+- المتغيرات المعرّفة بـ `var` إما **على مستوى الدالة** (function-scoped) أو **عامة** (global-scoped). وهي مرئية عبر الكتل (blocks).
+```js
+if (true) { var test = "visible"; }
+document.write(test);
+// visible, the variable lives after if
+```
+- لأن var يتجاهل كتل الكود، أصبح لدينا متغير عام اسمه test.
+- لو استخدمنا `let` لكان المتغير مرئياً **فقط داخل** if:
+```js
+if (true) { let test = "visible"; }
+document.write(typeof test);
+document.write(test);
+// Error: test is not defined
+```
+| المقارنة | `var` | `let` |
+| النطاق | الدالة أو عام | الكتلة `{ }` |
+| بعد كتلة if | مرئي | غير مرئي (ReferenceError) |
+| سنة الظهور | قديم | 2015 |
+{{more ماذا يطبع المثال الثاني بالضبط؟ (شرح مولّد)
+`typeof test` يطبع "undefined" دون خطأ (لأن typeof آمن مع المتغيرات غير المعرّفة)، ثم `document.write(test)` يرمي الخطأ "test is not defined". الشريحة تذكر الخطأ فقط.
+}}
+REF: lec4-s49=ReferenceError
+
+@S 37|Textcontent vs innerHTML|BW
+```html
+<script>
+document.getElementById("box").textContent =  "<script>alert('XSS')</script>";
+</script>
+```
+- `textContent` يعرض النص **كما هو** حرفياً، فلن يُنفَّذ السكربت (يظهر النص `<script>alert('XSS')</script>` على الصفحة).
+| المقارنة | `innerHTML` | `textContent` |
+| يفسّر الوسوم HTML؟ | نعم | لا، يعرضها كنص |
+| الأمان مع مدخلات المستخدم | خطر (XSS) | أكثر أماناً |
+! الشريحة تعرض الكود فقط دون شرح؛ الجدول أعلاه مأخوذ من المحاضرة 5 (الشريحتان 30 و 33) التي تصنّف innerHTML كـ high-risk sink و textContent كبديل آمن. ملاحظة تقنية: كتابة `</script>` حرفياً داخل نص في وسم script حقيقي ستُغلق الوسم مبكراً.
+REF: lec5-s30=Dangerous JS APIs, lec5-s33=Safe version
+
+@S 38|Book Chapter / References|CA
+- Fundamentals of Web Development, 3rd edition — Randy Connolly, Ricardo Hoar, Pearson Education، الفصول 8–10.
+
+@S 39|THANK YOU|CA
+>CA ركّز على: أماكن وضع السكربت، typeof، النطاق، الأحداث، والتحقق من النموذج بـ return false.
+
+@S 40|Assignment Operators|BB
+شريحة إضافية في نهاية الملف:
+| Operator | Example | Same As |
+| `=` | `x = y` | `x = y` |
+| `+=` | `x += y` | `x = x + y` |
+| `-=` | `x -= y` | `x = x - y` |
+| `*=` | `x *= y` | `x = x * y` |
+| `/=` | `x /= y` | `x = x / y` |
+| `%=` | `x %= y` | `x = x % y` |
+>BB إذا كان x=10 و y=3: بعد `x %= y` تصبح x = 1.

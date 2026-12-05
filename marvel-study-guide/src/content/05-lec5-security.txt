@@ -1,0 +1,305 @@
+id: lec5
+kind: lecture
+badge: LECTURE 5 • ISSUE #05
+short: L5 Security
+en: Lecture 5: Web applications ethics and security
+ar: المحاضرة 5: أخلاقيات تطبيقات الويب وأمنها
+file: chap5_Security.pptx
+hero: BW
+c1: #141414
+c2: #c8102e
+tag: ملف S.H.I.E.L.D. السري: مبادئ W3C الأخلاقية، قائمة OWASP Top Ten 2025، حقن SQL، CSRF، و XSS بأنواعه وطرق الوقاية. (36 شريحة)
+---
+@S 1|Faculty of Computer and Information Sciences|X
+كلية علوم الحاسب والمعلومات — قسم تقنية المعلومات. شريحة غلاف.
+
+@S 2|Web Systems and Technologies — IT 481 T — Lecture 5: Web applications ethics and security|X
+المحاضرة الخامسة: **أخلاقيات تطبيقات الويب وأمنها** (Web applications ethics and security).
+
+@S 3|W3C Ethical Web Principles|X
+مبادئ الويب الأخلاقية من W3C — اقتباس:
+EN: “The web should empower an equitable, informed and interconnected society. It has been, and should continue to be, designed to enable communication and knowledge-sharing for everyone. In order for the web to continue to be beneficial to society, we need to consider the ethical implications of our work when we build web technologies, applications, and sites.” W3C
+الترجمة: "يجب أن يُمكّن الويب مجتمعاً **عادلاً ومطّلعاً ومترابطاً**. لقد صُمم — ويجب أن يستمر تصميمه — ليتيح التواصل وتبادل المعرفة للجميع. ولكي يبقى الويب نافعاً للمجتمع، علينا مراعاة **الآثار الأخلاقية** لعملنا عند بناء تقنيات الويب وتطبيقاته ومواقعه."
+
+@S 4|W3C Ethical Web Principles (cont.)|X
+= There is one web :: يوجد ويب واحد — عند إضافة تقنيات ومنصات ويب جديدة نبنيها لتتجاوز الحدود الإقليمية والوطنية؛ يجب أن يستطيع الناس في أي مكان عرض الصفحات من أي مكان متصل بالويب.
+= The web is for all people :: الويب لكل الناس — يجب أن تستوعب المنصة من لديهم شبكات **ضعيفة النطاق** وأجهزة **منخفضة المواصفات**، ويجب أن تكون المنصة وأدواتها **متاحة لذوي الإعاقة**: البصرية والسمعية والجسدية والنطقية والإدراكية واللغوية والتعليمية والعصبية.
+= Security and privacy are essential :: الأمن والخصوصية أساسيان — عندما نضيف ميزات للويب نتخذ قرارات قد تغيّر قدرة الناس على حماية بياناتهم الشخصية: محادثاتهم ومعاملاتهم المالية وطريقة عيشهم.
+= Multi-browser, multi-OS, multi-device :: الويب متعدد المتصفحات وأنظمة التشغيل والأجهزة — لن ننشئ تقنيات تشجع مواقع تعمل في متصفح واحد أو عتاد معيّن فقط؛ ونتوقع أن المحتوى عبر URL يقدّم تجربة متسقة موضوعياً من أجهزة مختلفة.
+
+@S 5|Ethical issues in Web development|BW
+= Addictive design :: التصميم الإدماني — كل مطوّر يريد محتوى يحبه الناس، وهذا تصميم جيد. المشكلة أن بعض الفرق تصنع تطبيقات **يُدمن** عليها الناس.
+= Corporate ownership of personal data :: ملكية الشركات للبيانات الشخصية — ازدادت معالجة البيانات السياقية للعملاء بالذكاء الاصطناعي (AI)؛ والسؤال الأخلاقي: ماذا نفعل بتلك البيانات؟
+= Weak cyber security and PII protection :: ضعف الأمن السيبراني وحماية **المعلومات الشخصية المحددة للهوية** (personally identifiable information — PII) — كثيراً ما يعالج المطوّرون الأمن **بعد** إطلاق الكود. ولتحمّل هذه المسؤولية الأخلاقية تجاه سلامة العملاء يحتاج المطوّرون إلى تعليم عن الهجمات السيبرانية.
+
+@S 6|Ethical dilemmas in web applications|BW
+= Privacy :: الخصوصية — كم من البيانات الشخصية يجب أن تجمعها التطبيقات؟ كيف تُستخدم وتُخزَّن؟ كيف يُبلَّغ المستخدمون بطريقة استخدامها؟
+= Discrimination :: التمييز — كيف نصمم تطبيقات تتجنب التمييز؟ مثلاً تجنّب خوارزميات متحيزة تميّز ضد الناس بسبب العِرق أو الجنس أو الدين.
+= Security :: الأمن — كيف نصمم تطبيقات آمنة من الهجمات السيبرانية؟ كيف نحمي البيانات الشخصية من الوصول غير المصرّح به؟
+= Transparency :: الشفافية — كيف تكون التطبيقات أكثر شفافية في طريقة عملها؟ كيف نعطي المستخدمين تحكماً أكبر في بياناتهم؟
+= Bias :: التحيّز — كيف نتجنب التحيّز؟ مثلاً تجنّب عرض نتائج بحث أو إعلانات متحيزة.
+
+@S 7|Example — Cambridge Analytica|X
+- **فضيحة Cambridge Analytica مع Facebook**: في 2018 تبيّن أن Cambridge Analytica، وهي شركة استشارات سياسية، حصلت على بيانات شخصية لملايين مستخدمي Facebook **دون موافقتهم**. ثم استُخدمت هذه البيانات لاستهداف المستخدمين بإعلانات سياسية في الانتخابات الرئاسية الأمريكية 2016.
+- ما يمكنك فعله: أن تكون أكثر **وعياً** بالمواقع التي تستخدمها والبيانات التي تشاركها معها، وأن تدعم الشركات الملتزمة بممارسات أعمال أخلاقية.
+
+@S 8|Securing Web Applications|DS
+تصنيف الهجمات حسب الطبقة:
+| الطبقة | الهجمات |
+| Application-Layer — طبقة التطبيق | SQL Injection، Cross-Site-Scripting (XSS)، Cross-Site Request Forgery (CSRF) |
+| Server-Layer — طبقة الخادم | Denial-of-Service (DoS) — حجب الخدمة |
+| Network-Layer — طبقة الشبكة | Packet-Sniffing (التنصت على الحزم)، Man-In-The-Middle Attacks (MITM — هجوم الرجل في المنتصف)، DNS Attack |
+| User-Layer — طبقة المستخدم | Phishing — التصيّد |
+>DP جملة حفظ: **A**pp ثلاثي (SQLi/XSS/CSRF)، **S**erver واحد (DoS)، **N**etwork ثلاثي (Sniff/MITM/DNS)، **U**ser واحد (Phishing): 3-1-3-1.
+
+@S 9|OWASP® Foundation|X
+- **مشروع أمن تطبيقات الويب المفتوح** The Open Web Application Security Project® (`OWASP`) مجتمع **غير ربحي**.
+- مؤسسة OWASP هي المصدر للمطورين والتقنيين لتأمين الويب.
+= OWASP :: Open Web Application Security Project — مجتمع غير ربحي ومصدر للمطوّرين لتأمين الويب، ينشر قائمة Top Ten.
+
+@S 10|OWASP Top Ten List 2025|CA
+أخطر المخاطر الأمنية على تطبيقات الويب (The most critical security risks to web applications):
+| الرمز | الخطر | بالعربية |
+| A01:2025 | Broken Access Control | تعطّل التحكم في الوصول |
+| A02:2025 | Security Misconfiguration | سوء إعداد الأمان |
+| A03:2025 | Software Supply Chain Failures | إخفاقات سلسلة توريد البرمجيات |
+| A04:2025 | Cryptographic Failures | إخفاقات التشفير |
+| A05:2025 | Injection | الحقن |
+| A06:2025 | Insecure Design | التصميم غير الآمن |
+| A07:2025 | Authentication Failures | إخفاقات المصادقة |
+| A08:2025 | Software or Data Integrity Failures | إخفاقات سلامة البرمجيات أو البيانات |
+| A09:2025 | Security Logging and Alerting Failures | إخفاقات تسجيل الأحداث الأمنية والتنبيه |
+| A10:2025 | Mishandling of Exceptional Conditions | سوء التعامل مع الحالات الاستثنائية |
+! عنوان الشريحة يحتوي سطراً زائداً "OWASP Top Ten List 20`" (بقايا عنوان قديم)، ثم العنوان الصحيح "OWASP Top Ten List 2025".
+>CA احفظ الترتيب: الأول Broken Access Control، والخامس Injection.
+
+@S 11|A01- Broken Access Control|X
+- **التحكم في الوصول** (Access control) يفرض سياسة تمنع المستخدمين من التصرف **خارج صلاحياتهم** المقصودة.
+- **تعطّل التحكم في الوصول** يؤدي إلى: كشف معلومات دون تصريح، أو تعديلها، أو تدمير كل البيانات، أو أداء وظيفة عمل خارج حدود المستخدم.
+
+@S 12|A02- Security Misconfiguration|X
+- سوء إعداد الأمان: إعداد **غير صحيح أو غير كافٍ** لإعدادات الأمان في التطبيقات أو الخوادم أو قواعد البيانات أو مكونات البنية التحتية الأخرى.
+- جوانب أساسية:
+= Default Settings :: الإعدادات الافتراضية — استخدام إعدادات أو كلمات مرور افتراضية دون تغيير يترك الأنظمة مفتوحة للهجوم.
+= Unnecessary Features :: ميزات غير ضرورية — تفعيل خدمات غير مطلوبة يزيد **سطح الهجوم** (attack surface).
+= Outdated Software :: برمجيات قديمة — عدم تحديثها بأحدث الترقيعات الأمنية يعرّض الأنظمة لثغرات معروفة.
+= Debugging or Error Messages :: رسائل التصحيح أو الأخطاء — ترك التصحيح مفعّلاً أو عرض رسائل خطأ مفصّلة يعطي المهاجمين معلومات حساسة عن النظام.
+
+@S 13|Security Misconfiguration — Scenarios|BW
+- **السيناريو 1**: عرض محتويات المجلدات (Directory listing) غير معطّل على الخادم، فيكتشف المهاجم أنه يستطيع ببساطة استعراض المجلدات.
+- **السيناريو 2**: إعدادات خادم التطبيق تسمح بإرجاع رسائل خطأ مفصّلة للمستخدمين، ما قد يكشف معلومات حساسة مثل إصدارات المكونات المعروف أنها ضعيفة.
+IMG: صورة "Index of /admin/backup" تعرض ملفات مثل FTP_ls.log و database_connect.php و db_dump.sql و old_pass.txt، وتحتها سطر الخادم "Apache/2.4.43 (Win64) OpenSSL/1.1.1g PHP/7.4.5". وصورة سجل خطأ: "ERROR [UserAuthentication] Failed login attempt for user 'admin' from IP address 192.168.1.100 … Debug mode: ON. Stack trace: …" — مثالان على كشف معلومات حساسة.
+
+@S 14|A04- Cryptographic Failures|X
+= Sensitive Information :: المعلومات الحساسة — تذكّر دائماً أن كلمات المرور وأرقام بطاقات الائتمان والسجلات الصحية والتفاصيل الشخصية وأسرار العمل تحتاج حماية قوية.
+= Data Transmission :: نقل البيانات — تحقق هل تُرسل بيانات **دون تشفير**. نقلها كنص صريح (plaintext) قد يكشفها.
+= Cryptographic Practices :: ممارسات التشفير — هل تُستخدم طرق تشفير قديمة أو ضعيفة؟ الأكواد القديمة أو الإعدادات الافتراضية قد تعتمد على خوارزميات غير آمنة.
+= Key Management :: إدارة المفاتيح — تحقق هل تُستخدم مفاتيح تشفير افتراضية أو تُولَّد مفاتيح ضعيفة. المفاتيح القوية والفريدة حيوية للأمن.
+
+@S 15|A05- Injection|DS
+- تطبيقات الويب تحتاج قواعد بيانات لتخزين البيانات.
+- نصل إلى البيانات في الجداول باستخدام `SQL`.
+- يكون التطبيق ضعيفاً أمام الهجوم عندما **لا تُتحقق أو تُرشَّح أو تُنظَّف** (validated, filtered, sanitized) البيانات التي يقدّمها المستخدم.
+- مثال: يُدخل المهاجم المعرّف التالي (لاحظ علامات التنصيص المفردة):
+```txt input
+1’ OR ’a’=’a
+```
+- ينتج عنه استعلام SQL التالي:
+```sql
+SELECT * FROM orders WHERE itemID=’1’ OR ’a’=’a’;
+```
+- بما أن `’a’=’a’` **صحيح دائماً**، سيُرجع الاستعلام **كل الصفوف**.
+>DS الشرط أصبح (itemID='1') أو (صحيح دائماً) = صحيح لكل صف. المهاجم لم يكسر الباب؛ بل غيّر معنى السؤال.
+! علامات التنصيص في الشريحة منحنية (’) لأسباب طباعية؛ في الهجوم الحقيقي هي علامة التنصيص المفردة المستقيمة `'`.
+
+@S 16|SQL Injection: Advanced attacks|DS
+- الشرطتان `--` في بداية سطر تعني **تعليقاً**.
+```sql
+SELECT MyRecord
+FROM MyTable
+WHERE MyEmail=’’; DROP TABLE MyTable; -- ’AND MyPassword=’foo’
+```
+- كل البيانات بعد الشرطتين **تُتجاهل**.
+- **يُحذف الجدول** (The table is dropped).
+>SM المهاجم أنهى الاستعلام الأول بـ `';` ثم أضاف أمراً جديداً `DROP TABLE`، ثم عطّل باقي السطر بالتعليق `--`.
+
+@S 17|SQL Injection — vulnerable pseudo-code|WV
+مثال **شبه كود** (pseudo-code) يحتوي ثغرة حقن SQL:
+```php
+$username = getUserName();
+$pw = getPassword();
+$user = mysql_query("SELECT * FROM userTable WHERE username = $username AND password = $pw");
+if ($user) {  $loggedIn = True;} else {  $loggedIn = False;}
+```
+- لا يوجد **تنظيف** (sanitization) لمتغيري اسم المستخدم وكلمة المرور، بل يُستخدمان مباشرة في SQL فتحدث الثغرة. الكود يضبط `$loggedIn` إذا أرجع الاستعلام أي شيء.
+XX إدخال المستخدم مباشرة في نص الاستعلام = باب مفتوح لـ SQL Injection.
+
+@S 18|Preventing SQL Injection|X
+- استخدام **الجمل المُعدّة** (Prepared Statements) مع **الاستعلامات ذات المعاملات** (Parameterized Queries).
+- القدرة على **تعريف معاملات** للاستعلام.
+- الاستعلامات ذات المعاملات تسمح بتغيير النتائج حسب قيم الإدخال **دون تغيير محتوى** الاستعلام الأساسي.
+- تفحص كل معامل للتأكد أنه صحيح ويُعامل **حرفياً** (literally)، لا كجزء من SQL المُنفَّذ.
+- الجمل المُعدّة تضمن أن المهاجم **لا يستطيع تغيير نية الاستعلام**، حتى لو أدخل أوامر SQL.
+= Prepared Statement :: استعلام بمعاملات `?` تُملأ لاحقاً، وتُعامل القيم كبيانات حرفية لا كأوامر SQL.
+
+@S 19|Preventing SQL Injection — code|IM
+```php
+$username = getUserName();
+$pw = getPassword();
+$parameterizedQuery = prepare_query("SELECT * FROM userTable where username = ? and password = ?");
+$parameterizedQuery.setString(1, $username)
+$parameterizedQuery.setString(2, $password)
+$user = parameterizedQuery.execute();
+if ($user) {    $loggedIn = True;} else {    $loggedIn = False;}
+```
+! هذا **شبه كود** وليس PHP قابلاً للتشغيل: يستخدم `.setString` بأسلوب Java، ويستخدم `$password` بينما المتغير المعرّف `$pw`، ويكتب `parameterizedQuery.execute()` بدون `$`. الفكرة المطلوبة: علامات `?` كمعاملات تُملأ بقيم المستخدم.
+
+@S 20|A06- Insecure design|X
+- يركز على المخاطر المتعلقة بـ**عيوب التصميم والمعمارية**.
+- هناك فرق بين **التصميم غير الآمن** (insecure design) و**التنفيذ غير الآمن** (insecure implementation).
+= Lack of Security Controls :: غياب ضوابط الأمن — تصاميم لا تتضمن إجراءات أمنية كافية للحماية من التهديدات المحتملة.
+= Assumptions About Trust :: افتراضات الثقة — المبالغة في الثقة بالمستخدمين أو البيانات أو الأنظمة.
+= Missing Threat Modeling :: غياب نمذجة التهديدات — الفشل في تحديد التهديدات المحتملة ومعالجتها في مرحلة التصميم.
+= Inflexibility :: عدم المرونة — تصميم أنظمة لا تتكيف مع التهديدات أو الثغرات الجديدة.
+
+@S 21|A07- Authentication Failures|X
+- تأكيد **هوية** المستخدم، والمصادقة، وإدارة الجلسات أمور حاسمة للحماية من الهجمات المتعلقة بالمصادقة. قد توجد نقاط ضعف إذا كان التطبيق:
+-- يسمح بالهجمات الآلية مثل **حشو بيانات الاعتماد** (credential stuffing)، حيث يملك المهاجم قائمة بأسماء مستخدمين وكلمات مرور صحيحة.
+-- يسمح بكلمات مرور افتراضية أو ضعيفة أو معروفة مثل "Password1" أو "admin/admin".
+-- يستخدم عمليات ضعيفة لاستعادة بيانات الاعتماد ونسيان كلمة المرور، مثل "الإجابات المعتمدة على المعرفة" (knowledge-based answers) التي لا يمكن جعلها آمنة.
+-- يخزّن كلمات المرور كنص صريح أو مشفّرة أو مُجزّأة (hashed) بشكل ضعيف.
+- **سيناريو**: مهلة انتهاء الجلسة (session timeouts) غير مضبوطة. مستخدم يدخل التطبيق من حاسوب عام، وبدل الضغط على "logout" يغلق التبويب ويذهب. يستخدم مهاجم نفس المتصفح بعد ساعة فيجد المستخدم **ما زال مسجّل الدخول**.
+
+@S 22|Cross-Site Request Forgery|X
+- لهجمات **تزوير الطلبات عبر المواقع** (Cross-Site Request Forgery) و**تزوير الطلبات من جهة الخادم** (Server-Side Request Forgery) أسماء متشابهة، وكلاهما يستغل طريقة معالجة الخوادم لعناوين URL، لكن أغراضهما وتأثيرهما **مختلفة جداً**.
+- غرض هجوم CSRF: **إجبار المستخدم** على تنفيذ إجراءات غير مرغوبة على حسابه.
+- ينجح CSRF لأن المستخدم **مُصادَق عليه مسبقاً** في الموقع المستهدف، والطلب المُجبَر يتضمن **ملف تعريف الارتباط (cookie)** المحتوي معلومات الجلسة.
+- يستهدف CSRF تحديداً **الطلبات التي تغيّر الحالة** (state-changing requests)، **لا سرقة البيانات**، لأن المهاجم لا يستطيع رؤية الاستجابة للطلب المزوّر.
+= CSRF :: Cross-Site Request Forgery — إجبار مستخدم مسجّل الدخول على إرسال طلب يغيّر الحالة دون علمه، مستغلاً cookie الجلسة.
+
+@S 23|How Cross Site Request Forgeries (CSRFs) Work|ST
+@D csrf
+IMG: الشريحة صورة فقط بأربع أيقونات مرقّمة وأسهم دائرية تعود من الخطوة 4 إلى 1.
+
+@S 24|Examples of CSRF|IM
+- يُستخدم CSRF عادة لتزييف طلبات HTTP من نوعي POST و GET إلى خوادم آمنة.
+- طلب GET نموذجي لتحويل بنكي:
+```txt http
+GET "https://bank.com/transfer.do?account=LegitUser&amount=$100" HTTP/1.1
+```
+- يمكن للمخترق تعديل الطلب قليلاً لتحويل الـ 100$ إلى حسابه:
+```txt http
+GET "https://bank.com/transfer.do?account=Attacker&amount=$100"  HTTP/1.1
+```
+- يمكن ببساطة تضمين هذا الطلب في رابط داخل صفحة ويب:
+```html
+<a href="https://bank.com/transfer.do?account=Attacker&amount=$100">Click Me!</a>
+```
+REF: lec6-s49=GET appends data to URL
+
+@S 25|How to prevent CSRF|CY
+- **رمز التحقق السري** (Secret Validation Token).
+- أي عملية تغيّر الحالة تتطلب **رمزاً عشوائياً آمناً** (secure random token) لمنع هجمات CSRF.
+- يجب أن يكون رمز CSRF **فريداً لكل جلسة مستخدم**، ومولّداً بمولّد أرقام عشوائية آمن تشفيرياً.
+- يُضاف رمز CSRF **كحقل مخفي** في النماذج، أو في الرؤوس/المعاملات.
+```html
+<form action="/transfer.do" method="post"> <input type="hidden" name="CSRFToken" value="OWY4NmQwODE4ODRjN2Q2NTlhMmZlYWEwYzU1YWQwMTVhM2JmNGYxYjJiMGI4MjJjZDE1ZDZMGYwMGEwOA=="> ... </form>
+```
+>CY المهاجم لا يعرف قيمة الرمز السري، فالطلب المزوّر سيكون بلا رمز صحيح ويُرفض.
+
+@S 26|Cross-site scripting, XSS|X
+- **البرمجة النصية عبر المواقع** (XSS): جعل سكربتات المهاجم تُضمَّن في صفحات من **خوادم موثوقة**.
+- متصفح المستخدم النهائي لا يملك طريقة لمعرفة أن السكربت غير موثوق، فينفّذه.
+- لأنه يظن أن السكربت جاء من مصدر موثوق، يستطيع السكربت الخبيث الوصول إلى أي cookies أو رموز جلسة (session tokens) أو معلومات حساسة يحتفظ بها المتصفح لذلك الموقع.
+= XSS :: Cross-site scripting — حقن سكربت المهاجم في صفحات موقع موثوق فينفّذه متصفح الضحية ويصل إلى cookies ورموز الجلسة.
+
+@S 27|Cross-site scripting — diagram|ST
+@D xss
+IMG: الشريحة صورة فقط: Attacker ← (Injects malicious script) ← vulnerable webpage/server ← (Saves malicious script into a database) ← Victim (User Request data from server) ← (Data Containing the Malicious script is loaded) ← (Malicious script may get executed and call back to the attacker).
+
+@S 28|Types of XSS|BW
+@H Stored XSS — المخزَّن
+- **الحمولة محفوظة في الخادم** (Payload saved in the server): السكربت المحقون يُخزَّن **بشكل دائم** على الخوادم المستهدفة، مثل قاعدة بيانات، أو منتدى رسائل، أو سجل زوار، أو حقل تعليقات.
+- **يُنفَّذ لكل المستخدمين** (Executed for all users): يسترجع الضحية السكربت الخبيث من الخادم عندما يطلب المعلومات المخزنة.
+@H Reflected XSS — المنعكس
+- **الحمولة في URL أو الطلب** (Payload in URL or request): عندما يُخدع المستخدم للنقر على رابط خبيث، ينتقل الكود المحقون إلى الموقع الضعيف.
+- **ينعكس فوراً** (Reflected immediately): السكربت ينعكس من خادم الويب، مثل رسالة خطأ أو نتيجة بحث أو أي استجابة تتضمن جزءاً من الإدخال المرسل في الطلب.
+@H DOM-Based XSS — المعتمد على DOM
+- يحدث **بالكامل في JavaScript**.
+- **لا تدخّل للخادم** (No server involvement).
+| المقارنة | Stored | Reflected | DOM-Based |
+| أين الحمولة؟ | مخزّنة على الخادم (قاعدة بيانات، تعليقات…) | في URL أو الطلب | في بيئة DOM في المتصفح |
+| من يتأثر؟ | كل المستخدمين | من ينقر الرابط الخبيث | من يفتح الرابط/الصفحة المعدّلة |
+| دور الخادم | يخزّن ويعيد | يعكس الإدخال فوراً | لا تدخّل للخادم |
+
+@S 29|DOM Based XSS|DS
+- DOM Based XSS هجوم XSS تُنفَّذ فيه الحمولة نتيجة **تعديل "بيئة" DOM** في متصفح الضحية التي يستخدمها السكربت الأصلي من جهة العميل، فيعمل كود العميل بطريقة "غير متوقعة".
+@H المصادر الشائعة (Common sources)
+= location.search :: تُرجع جزء الاستعلام (query string) من URL شاملاً علامة الاستفهام `?`: `www.example.com/?answer=yes`
+= location.hash :: تضبط أو تُرجع جزء المرساة (anchor) من URL شاملاً علامة `#`: `/js/js_es6.asp#mark_array_from`
+= document.cookie :: تضبط أو تُرجع قائمة cookies المستند مفصولة بفواصل منقوطة.
+= localStorage :: يسمح بحفظ أزواج مفتاح/قيمة (key/value) في المتصفح.
+
+@S 30|Dangerous JavaScript APIs|BW
+| High-Risk Sinks (تجنّبها مع مدخلات المستخدم) | Safer Alternatives (بدائل أكثر أماناً) |
+| `innerHTML` | `textContent` |
+| `document.write` | `createTextNode` |
+| `eval` | `addEventListener` |
+| `setTimeout(string)` | — |
+| event handlers (`onclick`) | — |
+! في الشريحة العمودان قائمتان منفصلتان (5 عناصر خطرة و 3 بدائل)، وليس كل صف زوجاً مقابلاً بالضرورة. وُضعت هنا في جدول للقراءة فقط.
+REF: lec3-s37=textContent vs innerHTML, lec3-s12=JS output methods
+
+@S 31|Example — vulnerable language selector|WV
+```html
+Select your language:
+<select><script>
+document.write("<OPTION value=1>"+decodeURIComponent(document.location.href.substring(document.location.href.indexOf("default=")+8))+"</OPTION>");
+document.write("<OPTION value=2>English</OPTION>");
+</script></select>
+```
+- الكود يأخذ ما بعد `default=` من عنوان URL ويكتبه مباشرة في الصفحة بـ `document.write`.
+
+@S 32|DOM Based XSS — the attack|WV
+- تُستدعى الصفحة بعنوان مثل:
+```txt url
+http://www.some.site/page.html?default=French
+```
+- يمكن تنفيذ هجوم DOM Based XSS بإرسال العنوان التالي للضحية:
+```txt url
+http://www.some.site/page.html?default=<script>alert(document.cookie)</script>
+```
+- عندما ينقر الضحية الرابط، يرسل المتصفح طلباً لـ:
+```txt url
+/page.html?default=<script>alert(document.cookie)</script>
+```
+~ الصفحة ستكتب السكربت داخلها بـ document.write، فينفّذه المتصفح ويعرض cookies الضحية.
+
+@S 33|Vulnerable vs Safe version|IM
+```html vulnerable
+<!-- ❌ Vulnerable-->
+<input id="name" placeholder="Enter your name">
+<div id="output"></div>
+<script> document.getElementById("name").addEventListener("input", function () { // This is unsafe: user input is directly injected into HTML
+document.getElementById("output").innerHTML = "Hello " + this.value; }); </script>
+```
+- إذا أدخل المستخدم: `<script>alert('XSS');</script>` سينفّذ المتصفح السكربت.
+```html safe
+<!-- ✅ Safe: Escaping or using textContent --> <input id="name" placeholder="Enter your name"> <div id="output"></div> <script> document.getElementById("name").addEventListener("input", function () { const safeValue = this.value; // Use textContent to prevent HTML execution
+document.getElementById("output").textContent = "Hello " + safeValue; }); </script>
+```
+- النسخة الآمنة تستخدم `textContent` فيُعرض الإدخال كنص ولا يُنفَّذ.
+! ملاحظة دقة تقنية: المتصفحات الحديثة لا تنفّذ وسم `<script>` المُدرج عبر innerHTML، لكن حمولات مثل `<img src=x onerror=alert(1)>` تُنفَّذ؛ فالمبدأ الذي تقرره الشريحة (innerHTML مع إدخال المستخدم خطر) صحيح. في الكود الأصلي جاء تعليق `//` في نفس السطر مع باقي الكود؛ قُسّم هنا إلى سطرين حتى لا يُعلّق باقي الكود.
+
+@S 34|Preventing XSS|CY
+- **الترشيح ضد XSS** (Filtering for XSS).
+- كل هجمات XSS تُصيب الموقع عبر شكل من أشكال **إدخال المستخدم** (User Input).
+- قد يأتي كود هجوم XSS مثلاً من `<FORM>` بسيط يرسله المستخدمون.
+- يجب أن يدرك مطوّر الويب أن البيانات تأتي من مصدر خارجي وبالتالي **يجب ألا يُوثق بها**.
+- أبسط شكل لحماية XSS هو تمرير كل البيانات الخارجية عبر **مرشِّح** يزيل الكلمات الخطرة، مثل وسم `<SCRIPT>` الشهير، وأوامر JavaScript، وأنماط CSS، وأي HTML خطِر آخر (مثل الوسوم التي تحتوي معالجات أحداث).
+
+@S 35|Book Chapter / References|CA
+- Fundamentals of Web Development, 3rd edition — Randy Connolly, Ricardo Hoar, Pearson Education، الفصل 16.
+
+@S 36|THANK YOU|CA
+>CA المفاتيح: الطبقات الأربع (8)، OWASP 2025 (10)، الحقن ومنعه (15–19)، CSRF ومنعه (22–25)، أنواع XSS وبدائل الـ sinks (28–34).

@@ -1,0 +1,36 @@
+#lec1
+MCQ: ماذا يعني الاختصار HTML؟ | Hyper Transfer Markup Language | *HyperText Markup Language | High Text Machine Language | HyperText Making Links || HTML = HyperText Markup Language، لغة توصيف لا لغة برمجة. || lec1-s5
+MCQ: ما أول سطر في مستند HTML5 حسب المحاضرة؟ | `<html>` | `<head>` | *`<!DOCTYPE html>` | `<meta charset="utf-8">` || `<!DOCTYPE html>` يحدد نوع المستند وإصداره. || lec1-s8
+MCQ: أي خاصية تعرض نصاً كتلميح (tooltip) عند مرور المؤشر فوق العنصر؟ | id | class | style | *title || title من الخصائص الأساسية الأربع (id, class, title, style)، ويظهر كتلميح. || lec1-s12
+MCQ: أي وسم يُنشئ خطاً أفقياً؟ | `<br>` | *`<hr>` | `<line>` | `<hl>` || `<br>` لسطر جديد و `<hr>` لخط أفقي. || lec1-s10
+MCQ: أي خاصية تدمج خلية جدول على عدة أعمدة؟ | rowspan | *colspan | merge | span || colspan للدمج الأفقي (أعمدة) و rowspan للدمج الرأسي (صفوف). || lec1-s24
+MCQ: أي وسم meta يعيد تحميل الصفحة كل 5 ثوانٍ؟ | `<meta name="refresh" content="5">` | *`<meta http-equiv="refresh" content="5">` | `<meta refresh="5">` | `<meta charset="5">` || http-equiv="refresh" و content = عدد الثواني. || lec1-s20
+MCQ: ما الفرق بين div و span في العرض؟ | كلاهما block | كلاهما inline | *div عنصر block و span عنصر inline | div عنصر inline و span عنصر block || div يبدأ سطراً جديداً بكامل العرض، span داخل السطر بقدر المحتوى. || lec1-s17
+MCQ: لكي يختار المستخدم زراً واحداً فقط من مجموعة أزرار radio يجب أن: | تختلف قيم name | *تتطابق قيم name | تتطابق قيم value | تُوضع داخل select || أزرار radio بنفس name تشكّل مجموعة لا يُختار منها إلا واحد. || lec1-s36
+MCQ: أي قيمة لـ target تفتح الرابط في تبويب/نافذة جديدة؟ | _self | *_blank | _new | _top || _blank نافذة جديدة، و _self نفس النافذة (الافتراضي). || lec1-s28
+MCQ: أي من التالي ليس من العناصر الدلالية الجديدة في HTML5 حسب الشريحة؟ | `<article>` | `<nav>` | *`<font>` | `<footer>` || العناصر الدلالية: article, aside, details, figcaption, figure, footer, header, main, mark, nav, section, summary. || lec1-s41
+MCQ: أي نوع input ظهر مع HTML5؟ | text | password | *color | checkbox || date و color و email و range وغيرها من أنواع HTML5 الجديدة. || lec1-s43
+MCQ: لإنشاء رابط ينقل إلى جزء داخل نفس الصفحة نستخدم: | `href="top"` | *`href="#top"` | `href="/top"` | `link="#top"` || الرمز # يشير إلى معرّف داخل الصفحة. || lec1-s29
+TF: HTML لغة برمجة كاملة مثل JavaScript. | F || HTML لغة توصيف (markup) تصف بنية المحتوى. || lec1-s5
+TF: أسماء العناصر والخصائص في HTML5 غير حساسة لحالة الأحرف. | T || HTML5 case insensitive، بعكس XML. || lec1-s7
+TF: الخاصية id يجب أن تكون فريدة داخل الصفحة. | T || id يميّز العنصر بشكل فريد. || lec1-s12
+TF: العنصر `<ol>` يُنشئ قائمة بنقاط (bullets). | F || ol قائمة مرقّمة؛ ul قائمة بنقاط. || lec1-s27
+TF: الخاصية maxlength تحدد عرض الحقل المرئي. | F || size = العرض المرئي، و maxlength = أقصى عدد أحرف. || lec1-s33
+TF: في HTML5 يمكن ترك قيمة الخاصية بلا علامات تنصيص مثل height=150. | T || مسموح في HTML5 (إن لم تحتوِ القيمة مسافات). || lec1-s42
+TF: الوسم `<title>` يوضع داخل `<body>`. | F || title مكانه head ويظهر في تبويب المتصفح. || lec1-s13
+TF: التعليق في HTML يُكتب بين `<!--` و `-->`. | T || ولا يظهر في الصفحة. || lec1-s16
+FC: Core attributes || الخصائص الأساسية الأربع: id و title و class و style. || lec1-s12
+FC: colspan مقابل rowspan || colspan يدمج أعمدة (أفقياً)، rowspan يدمج صفوفاً (رأسياً). || lec1-s24
+FC: size مقابل maxlength || size عرض الحقل المرئي بالأحرف؛ maxlength أقصى عدد أحرف يمكن كتابتها. || lec1-s33
+FC: div مقابل span || div = block (سطر جديد، كامل العرض)؛ span = inline (داخل السطر). || lec1-s17
+FC: `<meta http-equiv="refresh" content="N">` || يعيد تحميل الصفحة كل N ثانية. || lec1-s20
+FC: radio مقابل checkbox || radio: اختيار واحد من مجموعة بنفس name؛ checkbox: اختيار عدة خيارات. || lec1-s36
+FC: target="_blank" || يفتح الرابط في نافذة/تبويب جديد. || lec1-s28
+FC: عناصر HTML5 الدلالية || header, nav, section, article, aside, footer, figure, figcaption, main, mark, details, summary. || lec1-s41
+FILL: أكمل الوسم ليكون الحقل عرضه 50 ويقبل 5 أحرف فقط وإلزامياً. || html || <input name="fname" type="text" ____ ____ ____> || <input name="fname" type="text" size="50" maxlength="5" required> || هذا متطلب Lab 1 Part 2 Q3. || lab1-q2.3
+FILL: أكمل الجدول ليمتد "7" على عمودين. || html || <tr><td>Number of players</td><td>11</td><td>5</td><td>6</td><td ____>7</td></tr> || <td colspan="2">7</td> || 1+1+1+1+2 = 6 أعمدة. || lab1-q1.10
+FILL: أكمل رابط الصورة ليفتح البلاك بورد. || html || <a href="http://lms2.pnu.edu.sa">\n  ____\n</a> || <img src="download.jpg" alt="PNU" width="100" height="100"> || وضع img داخل a يجعل الصورة رابطاً. || lab1-q2.2
+BUG: لماذا تظهر القائمة الداخلية بشكل خاطئ؟ || html || <ul>\n  <li>Butter cake</li>\n  <ul><li>Pound cake</li></ul>\n</ul> || القائمة الداخلية يجب أن تكون **داخل** li قبل إغلاقه، لا ابناً مباشراً لـ ul. || <ul>\n  <li>Butter cake\n    <ul><li>Pound cake</li></ul>\n  </li>\n</ul> || lab1-q1.9
+BUG: اكتشف الخطأ: يمكن اختيار أكثر من زر. || html || <input type="radio" name="a" value="1">\n<input type="radio" name="b" value="2"> || أزرار radio بأسماء مختلفة لا تشكّل مجموعة. || <input type="radio" name="howtosite" value="1">\n<input type="radio" name="howtosite" value="2"> || lec1-s36
+BUG: اكتشف الخطأ في الحل الرسمي للمعمل. || html || <p><Comments:<br> || يوجد `<` زائد قبل Comments فيُفهم كوسم ولا يظهر النص. || <p>Comments:<br> || lab1-q2.3
+PRAC: اكتب صفحة HTML كاملة: عنوانها "This is a webpage"، فيها h3 بتلميح "my Section"، و 3 أسماء حمراء بينها br، وتُحدَّث كل ثانية. || html || <!DOCTYPE html>\n<html>\n<head>\n<meta name="keywords" content="pnu, it481, section">\n<meta http-equiv="refresh" content="1">\n<title>This is a webpage</title>\n</head>\n<body>\n<h3 title="my Section">7Wx</h3>\n<p style="color:red;">Andy<br>Anna<br>Bill</p>\n</body>\n</html> || حل نموذجي مُولَّد يطابق نص الأسئلة 2–8 من Lab 1 Part 1. || lab1-q1.11

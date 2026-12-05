@@ -1,0 +1,561 @@
+id: lec1
+kind: lecture
+badge: LECTURE 1 • ISSUE #01
+short: L1 HTML
+en: Lecture 1: HTML
+ar: المحاضرة 1: لغة HTML
+file: chap1-HTML.pptx
+hero: IM
+c1: #c8102e
+c2: #e8475d
+tag: مهمة آيرون مان الأولى: بناء هيكل صفحة الويب — الوسوم (Tags)، الخصائص (Attributes)، الصور، الجداول، القوائم، الروابط، النماذج (Forms)، وميزات HTML5. (46 شريحة)
+---
+@S 1|Faculty of Computer and Information Sciences|X
+كلية علوم الحاسب والمعلومات — قسم تقنية المعلومات (Information Technology Department).
+IMG: شريحة غلاف تحمل شعار الجامعة ورقم الشريحة 1، دون محتوى علمي.
+
+@S 2|Web Systems and Technologies — IT 481 T — Lecture 1: HTML|X
+مقرر **أنظمة وتقنيات الويب** (Web Systems and Technologies)، رمز المقرر `IT 481 T`، المحاضرة الأولى: **HTML**.
+>X مرحباً بكم في مدرسة إكزافيير. أول درس: اللغة التي تُبنى بها كل صفحة ويب.
+
+@S 3|Introduction|X
+- **اتحاد الشبكة العالمية** World Wide Web Consortium (`W3C`) هو مجتمع دولي يطوّر **معايير مفتوحة** (open standards) لضمان النمو طويل المدى للويب.
+- يقود `W3C` **تيم بيرنرز-لي** (Tim Berners-Lee)، مخترع الشبكة العالمية World Wide Web.
+= W3C :: World Wide Web Consortium — مجتمع دولي يضع المعايير المفتوحة للويب، يقوده Tim Berners-Lee.
+>X احفظوا الاسم: W3C هي الجهة التي تضع المعايير. ستتكرر في محاضرات DOM و XML أيضاً.
+
+@S 4|Software|IM
+ما الذي نحتاجه لإنشاء موقع ويب؟ (What we need to create a website?)
+- **محرر نصوص** (Text editor):
+-- Sublime Text
+-- Notepad++
+-- Brackets
+-- PSpad
+-- ConTEXT
+- **متصفح** (Browser):
+-- Google Chrome
+-- Mozilla FireFox
+-- Internet Explorer 9
+-- Microsoft Edge
+-- Opera
+-- Apple Safari
+-- لا تنسَ: متصفح iPhone ومتصفح Android (Don’t forget: iPhone browser and Android browser).
+>IM عدّة العمل بسيطة: محرر تكتب فيه الكود، ومتصفح يعرض النتيجة. لا تحتاج إلى بدلة بمليار دولار.
+
+@S 5|HyperText Markup Language (HTML)|X
+- **HTML** نوع خاص من لغات الحاسب يسمى **لغة توصيف** (markup language)، صُممت لتحديد **محتوى وبنية** صفحات الويب (content and structure of web pages).
+- **لغة التوصيف** (Markup Language): "تعليم" (mark-up) مستند نصي بوسوم (tags) تُخبر متصفح الويب كيف يُنظّمه ليعرضه.
+- **النص التشعبي** (Hypertext): الطريقة التي تُربط بها صفحات الويب ببعضها.
+- المواصفة الرسمية (Official specification): `https://html.spec.whatwg.org/`
+= HTML :: HyperText Markup Language — لغة توصيف تحدد محتوى صفحات الويب وبنيتها.
+= Markup Language :: لغة تضيف وسوماً (tags) إلى النص لتخبر المتصفح كيف يُنظّمه ويعرضه.
+= Hypertext :: الطريقة التي تُربط بها صفحات الويب معاً (الروابط).
+~ HTML ليست لغة برمجة تحسب أو تتخذ قرارات؛ هي "علامات" حول النص تقول للمتصفح: هذا عنوان، هذه فقرة، هذا رابط.
+
+@S 6|HTML versions|BE
+التسلسل الزمني لإصدارات HTML:
+| السنة | الحدث (English original) |
+| 1989 | Tim Berners-Lee invented www — اخترع تيم بيرنرز-لي الشبكة العالمية |
+| 1991 | Tim Berners-Lee invented HTML — اخترع HTML |
+| 1993 | Dave Raggett drafted HTML+ — صاغ ديف راجيت مسودة HTML+ |
+| 1995 | HTML Working Group defined HTML 2.0 — عرّفت مجموعة عمل HTML الإصدار 2.0 |
+| 1997 | W3C Recommendation: HTML 3.2 — توصية W3C |
+| 1999 | W3C Recommendation: HTML 4.01 |
+| 2008 | HTML5 First Public Draft — أول مسودة عامة لـ HTML5 |
+| 2014 | W3C Recommendation: HTML5 |
+| 2016 | W3C Recommendation: HTML5.1 |
+| 2017 | W3C Recommendation: HTML5.1 2nd Edition (الإصدار الثاني) |
+| 2017 | W3C Recommendation: HTML5.2 |
+| منذ 2019 | Since 2019: their will be one version of HTML — سيكون هناك إصدار واحد فقط من HTML |
+! الشريحة تكتب "HTML5.12ndEdition" (أي HTML5.1 2nd Edition ملتصقة)، وتكتب "their will be" والصحيح لغوياً "there will be". نُقلت كما هي.
+>BE لاحظوا أن 1989 هو اختراع الـ www نفسها، و1991 هو اختراع HTML. سؤال امتحان كلاسيكي!
+
+@S 7|Tags|IM
+- تستخدم HTML **وسوماً** (tags) متنوعة لتنسيق المحتوى.
+- مستندات HTML تحدّد معظم العناصر بـ**وسم بداية** (start tag) و**وسم نهاية** (end tag).
+- هذه الوسوم محاطة بأقواس زاوية (angle braces): `<Tag Name>`
+- باستثناء وسوم قليلة، معظم الوسوم لها وسوم إغلاق: وسم البداية `<html>` ووسم النهاية `</html>`.
+- هناك عدة عناصر تسمى **"العناصر الفارغة"** (void elements) ليس لها وسوم نهاية.
+- أسماء العناصر والخصائص في HTML5 **غير حساسة لحالة الأحرف** (case insensitive).
+- تعلّم HTML يعني: تعلّم استخدام الوسوم المختلفة لتنسيق النص أو الصور.
+= Start tag / End tag :: وسم البداية `<html>` ووسم النهاية `</html>` (بشرطة مائلة).
+= Void elements :: عناصر ليس لها وسم إغلاق، مثل `<br>` و `<hr>` و `<img>` و `<meta>` و `<input>`.
+= Case insensitive :: في HTML5، `<P>` و `<p>` متماثلان.
+XX لا تخلط: HTML5 غير حساسة لحالة الأحرف، أما XML (المحاضرة 7) فهي **حساسة** لحالة الأحرف.
+REF: lec7-s11=XML case sensitive
+
+@S 8|This a HTML document|IM
+```html hello world.html
+<!DOCTYPE html>
+<html>
+<head>
+<title>This is document title</title>
+</head>
+<body>
+<h1>This is a heading</h1>
+<p>Document content goes here.....
+</p>
+</body>
+</html>
+```
+IMG: لقطة متصفح: عنوان التبويب "This is document title"، وفي الصفحة عنوان كبير "This is a heading" وتحته فقرة "Document content goes here.....".
+```out
+[Tab title]  This is document title
+This is a heading            ← (h1 كبير وعريض)
+Document content goes here.....
+```
+>IM هذا هو الهيكل العظمي لكل صفحة: `<!DOCTYPE html>` ثم `<html>` يحتوي `<head>` و `<body>`. احفظه كما تحفظ رمز تشغيل البدلة.
+
+@S 9|Tags table|X
+| الوسم Tag | الوصف بالعربية |
+| `<!DOCTYPE html>` | يحدد نوع المستند وإصدار HTML (الإصدار الحالي 5). |
+| `<html>` | يحيط بمستند HTML كاملاً، ويتكون أساساً من رأس المستند `<head>` وجسمه `<body>`. |
+| `<head>` | يمثل رأس المستند، ويمكن أن يحتوي وسوماً أخرى مثل `<title>` و `<link>`… |
+| `<title>` | يُستخدم داخل `<head>` لذكر عنوان المستند. |
+| `<body>` | يمثل جسم المستند، ويحتوي وسوماً أخرى مثل `<h1>` و `<div>` و `<p>`… |
+| `<h1>` | يمثل عنواناً (heading)، والأحجام من 1 إلى 6. |
+| `<p>` | يمثل فقرة (paragraph). |
+! الأصل يكتب "(size from 1 6)" بدون "to"؛ المقصود من `<h1>` إلى `<h6>`.
+
+@S 10|Line break and horizontal lines|IM
+- `<br >`: أي شيء يأتي بعده يبدأ من **السطر التالي**.
+- `<hr >`: يُنشئ **خطاً أفقياً** من الموضع الحالي.
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<title>Line Break Example</title>
+</head>
+<body>
+<p>Hello  <br />
+You delivered your assignment on time.
+<br>
+Thanks
+</p>
+<hr />
+<p>This paragraph should be at bottom</p>
+</body>
+</html>
+```
+```out
+Hello
+You delivered your assignment on time.
+Thanks
+──────────────────────────────
+This paragraph should be at bottom
+```
+>SM `<br />` و `<br>` كلاهما صحيح في HTML5. الشريحة تستخدم الشكلين عمداً.
+
+@S 11|HTML attributes|X
+- تُستخدم **الخصائص** (Attributes) لتعريف صفات عنصر HTML.
+- تُوضع الخاصية داخل **وسم البداية** للعنصر.
+- كل الخصائص تتكون من جزأين:
+-- **اسم** (name): الخاصية التي نريد ضبطها.
+-- **قيمة** (value): ما نريد أن تكون عليه قيمة الخاصية، وتوضع دائماً بين علامتي تنصيص (خصوصاً في حال وجود مسافات).
+-- الصيغة: `<element name=“value” > some content here </element>`
+- مثال: `<p align="right">  This is right aligned</p>`
+= Attribute :: خاصية تُعرّف صفة لعنصر، تُكتب داخل وسم البداية بصيغة name="value".
+! الصيغة العامة في الشريحة تستخدم علامات تنصيص منحنية “value”؛ في الكود الحقيقي استخدم علامات التنصيص المستقيمة "value".
+
+@S 12|Core Attributes|X
+الخصائص الأساسية الأربع التي يمكن استخدامها مع غالبية عناصر HTML:
+= id :: لتمييز أي عنصر بشكل **فريد** داخل صفحة HTML.
+= title :: يعطي عنواناً مقترحاً للعنصر، ويُعرض غالباً كـ **تلميح** (tooltip) عند مرور المؤشر فوق العنصر.
+= class :: لربط عنصر بورقة أنماط CSS (Cascading Style Sheet).
+= style :: لكتابة قواعد CSS **داخل العنصر** نفسه.
+>DP احفظها بكلمة: **ICTS** — Id, Class, Title, Style. أربعة أبطال في فريق واحد.
+REF: lec2-s10=Class selectors, lec2-s11=ID selectors, lec2-s22=Inline CSS
+
+@S 13|Title and style|IM
+```html
+<h3 title="Hello HTML!" id="title3">
+Titled Heading Tag Example</h3>
+<p style="font-family: arial; color:#FF0000;">Some text...</p>
+```
+IMG: الصورة الأولى: العنوان "Titled Heading Tag Example" وعند مرور الفأرة يظهر تلميح "Hello HTML!". الصورة الثانية: النص "Some text..." باللون الأحمر بخط arial.
+>ST التلميح يظهر فقط عند وضع المؤشر فوق العنوان؛ و `#FF0000` هو الأحمر.
+
+@S 14|Color names and HEX codes|ST
+جدول ألوان (صورة في الشريحة):
+| Color Name | HEX Code |
+| Black | `#000000` |
+| Red | `#FF0000` |
+| Green | `#00FF00` |
+| Blue | `#0000FF` |
+| Yellow | `#FFFF00` |
+| Aqua | `#00FFFF` |
+| Fuchsia | `#FF00FF` |
+| Silver | `#C0C0C0` |
+| White | `#FFFFFF` |
+>BB الكود HEX ثلاثة أزواج: أحمر ثم أخضر ثم أزرق (RR GG BB). `FF` أقصى قيمة و `00` صفر.
+REF: lec2-s5=CSS Colors, lec2-s6=Shorthand hex
+
+@S 15|Nested HTML Elements|IM
+يُسمح بوضع عنصر HTML داخل عنصر HTML آخر (التداخل Nesting):
+```html
+<body>
+<h1> This is <i>italic</i> heading </h1>
+<p> This is <u>underlined</u> paragraph </p>
+</body>
+```
+```out
+This is italic heading        (كلمة italic مائلة، والسطر عنوان h1)
+This is underlined paragraph  (كلمة underlined تحتها خط)
+```
+
+@S 16|HTML formatting|IM
+| التنسيق | الكود |
+| عريض Bold | `<b> text </b>` |
+| مائل Italic | `<i> text </i>` |
+| تحته خط Underlined | `<u> text </u>` |
+- تُوضع **التعليقات** (comments) في HTML بين `<!--` و `-->`:
+```html
+<!-- this is a comment -->
+```
+XX التعليق لا يظهر في الصفحة. إن نسيت `-->` سيختفي كل ما بعده!
+
+@S 17|Grouping Content|BW
+العنصران `<div>` و `<span>` يسمحان بتجميع عدة عناصر معاً.
+@H سلوك العرض (Display Behavior)
+- `<div>` عنصر **كتلي** (block-level) يبدأ في **سطر جديد** ويأخذ **كامل العرض** المتاح.
+- `<span>` عنصر **سطري** (inline) **لا يبدأ سطراً جديداً** ويشغل فقط العرض الذي يحتاجه محتواه.
+@H الغرض (Purpose)
+- `<div>` لتجميع **كتل أكبر** من المحتوى أو أقسام الصفحة.
+- `<span>` لتنسيق أو استهداف **أجزاء أصغر** من النص أو عناصر سطرية أخرى.
+| المقارنة | `<div>` | `<span>` |
+| النوع | block-level | inline |
+| سطر جديد؟ | نعم، يبدأ في سطر جديد | لا |
+| العرض | كامل العرض المتاح | بقدر المحتوى فقط |
+| الاستخدام | أقسام وكتل كبيرة | أجزاء صغيرة من النص |
+! عنوان الأصل مكتوب "Display Behavio" (ناقص حرف r)، وبعد "webpage" يوجد رمز زائد "[." من مرجع منسوخ.
+>BW المقارنة الحاسمة: div = صندوق كامل العرض، span = قلم تظليل داخل السطر.
+
+@S 18|Grouping content (cont.)|IM
+```html
+<div id="content" align="center">
+<h5  >Content Articles  </h5>
+<p>Actual content goes here.....</p>
+<p>Another paragraph</p>  </div>
+This is the example of <span style="color:blue;">inline elements </span> . We continue in the same line.
+```
+IMG: المخرجات: العنوان والفقرتان في المنتصف (لأن الـ div له align="center")، ثم سطر عادي تظهر فيه عبارة "inline elements" باللون الأزرق ويستمر النص في نفس السطر.
+
+@S 19|HTML meta tags|X
+- **وسوم Meta**: لتحديد **البيانات الوصفية** (metadata)، أي معلومات إضافية مهمة عن المستند.
+- `<meta>` **ليس له وسم إغلاق**، لكنه يحمل معلومات داخل خصائصه.
+- يوضع `<meta>` داخل رأس المستند، أي بين `<head>` و `</head>`.
+= Metadata :: بيانات عن البيانات — معلومات إضافية تصف المستند (الترميز، الكلمات المفتاحية، الوصف…).
+
+@S 20|<meta> tag attributes|BE
+| Attribute | Value | الوصف |
+| `charset` | character_set | يحدد ترميز الأحرف للمستند. مثال: `utf-8` (Unicode Transformation Format). |
+| `content` | text | يحدد القيمة المرتبطة بالخاصية `http-equiv` أو `name`. |
+| `http-equiv` | content-security-policy, content-type, default-style, refresh | تُستخدم لرؤوس رسائل استجابة HTTP. الـ `content-security-policy` تساعد على تقليل خطر هجمات XSS. أنواع المحتوى (Content type): text/plain, image/jpeg, audio/mpeg, video/mp4 |
+| `name` | application-name, author, description, generator, keywords, viewport | يحدد اسماً للخاصية. |
+REF: lec5-s26=XSS
+
+@S 21|Example — meta tags|IM
+```html
+<head>
+<title>Meta Tags Example</title>
+<meta name="keywords" content="HTML, Meta Tags, Metadata" />
+#keywords are used by the search engine like Google
+<meta name="description" content="Learning about Meta Tags." />
+<meta http-equiv="refresh" content="5" />
+</head>
+```
+- الكلمات المفتاحية (keywords) تستخدمها محركات البحث مثل Google.
+- هذه الصفحة **ستُحدَّث كل 5 ثوانٍ** (This page will refresh every 5 seconds) بسبب `http-equiv="refresh" content="5"`.
+! السطر `#keywords are used by…` في الشريحة ملاحظة توضيحية وليس كود HTML صحيحاً؛ لو كُتب في الملف سيظهر كنص. التعليق الصحيح في HTML هو `<!-- ... -->`.
+REF: lab1-q1.7=Lab 1 Q7 refresh, lab1-q1.8=Lab 1 Q8 keywords
+
+@S 22|Images|IM
+- وسم `<img>`: `<img src="Image URL" ... attributes-list/>`
+```html
+<img src= "images/test.png" alt="Test Image" width="150" height="100" />
+```
+- الخاصية `alt` **إلزامية** (mandatory) وتحدد **نصاً بديلاً** للصورة إذا تعذّر عرضها.
+- `width` و `height` بالبكسل (pixels).
+- حدود الصورة ومحاذاتها (Image border and alignment):
+```html
+<img src="test.png" alt="Test Image" border="3" align="right"/>
+```
+= src :: مسار/عنوان الصورة.
+= alt :: نص بديل إلزامي يظهر إن لم تُعرض الصورة.
+
+@S 23|Tables|IM
+- تُنشأ الجداول باستخدام الوسم `<table>`.
+- الوسم `<tr>` لإنشاء **صفوف** الجدول (table rows)، والوسم `<td>` لإنشاء **خلايا البيانات** (data cells).
+```html
+<table border="1">
+<tr>
+<td>Row 1, Column 1</td>
+<td>Row 1, Column 2</td>
+</tr>
+<tr>
+<td>Row 2, Column 1</td>
+<td>Row 2, Column 2</td>
+</tr>
+</table>
+```
+```out
+┌────────────────┬────────────────┐
+│Row 1, Column 1 │Row 1, Column 2 │
+├────────────────┼────────────────┤
+│Row 2, Column 1 │Row 2, Column 2 │
+└────────────────┴────────────────┘
+```
+
+@S 24|Colspan and Rowspan Attributes|DS
+- `colspan`: لدمج عمودين أو أكثر في عمود واحد.
+- `rowspan`: لدمج صفين أو أكثر.
+- الوسم `<th>`: عنوان الجدول (table heading).
+```html
+<table border="2">
+<tr>
+<th>Column 1</th>
+<th>Column 2</th>
+<th>Column 3</th>
+</tr>
+<tr> <td rowspan="2">Row 1 Cell 1</td><td>Row 1 Cell 2</td><td>Row 1 Cell 3</td></tr>
+<tr><td>Row 2 Cell 2</td><td>Row 2 Cell 3</td></tr> <tr><td colspan="3">Row 3 Cell 1</td></tr>
+</table>
+```
+| Column 1 | Column 2 | Column 3 |
+| Row 1 Cell 1 (يمتد صفين ↓ rowspan=2) | Row 1 Cell 2 | Row 1 Cell 3 |
+| (مشغولة بالخلية أعلاه) | Row 2 Cell 2 | Row 2 Cell 3 |
+| Row 3 Cell 1 (تمتد 3 أعمدة → colspan=3) | ← | ← |
+>DS الصف الثاني يحتوي خليتين فقط، لأن الخلية "Row 1 Cell 1" تمتد إليه من الأعلى. عدّ الخلايا دائماً مع حساب الامتدادات.
+REF: lab1-q1.10=Lab 1: ball games table
+
+@S 25|Lists|X
+تقدّم HTML ثلاث طرق لتحديد القوائم:
+= <ul> :: قائمة غير مرتبة (unordered list) — تعرض العناصر بنقاط عادية (bullets).
+= <ol> :: قائمة مرتبة (ordered list) — تستخدم أنظمة ترقيم مختلفة.
+= <dl> :: قائمة تعريفات (definition list) — ترتّب العناصر كما في القاموس.
+
+@S 26|Unordered Lists|IM
+مجموعة من العناصر المرتبطة ليس لها ترتيب أو تسلسل خاص.
+```html
+<ul>
+<li>Tomato</li>
+<li>Pepper</li>
+<li>Potato</li>
+</ul>
+```
+- لتحديد نوع النقطة (الافتراضي **disc**):
+```html
+<ul type="square">
+<ul type="disc">
+<ul type="circle">
+```
+IMG: المخرجات: Tomato / Pepper / Potato بنقاط دائرية ممتلئة، ومثال آخر بنقاط مربعة.
+
+@S 27|Ordered Lists|IM
+يبدأ الترقيم من **واحد** ويزداد بمقدار واحد لكل عنصر.
+```html
+<ol >
+<li>Tomato</li>
+<li>Pepper</li>
+<li>Potato</li>
+</ol>
+```
+| الكود | النتيجة |
+| `<ol type="1">` | أرقام عادية (Default-Case Numerals) 1, 2, 3 |
+| `<ol type=I>` | أرقام رومانية كبيرة (Upper-Case Numerals) I, II, III |
+| `<ol type=i>` | أرقام رومانية صغيرة (Lower-Case Numerals) i, ii, iii |
+| `<ol type="a">` | حروف صغيرة (Lower-Case Letters) a, b, c |
+| `<ol type="A">` | حروف كبيرة (Upper-Case Letters) A, B, C |
+| `<ol type="A" start =4>` | يبدأ من **D** |
+>BB `start=4` مع `type="A"`: الحرف الرابع A,B,C,**D**. حساب سهل وسؤال متكرر.
+
+@S 28|Hyperlinks|IM
+- الروابط التشعبية (Hyperlinks) تسمح للزوار بالتنقل بين المواقع بالنقر على كلمات أو عبارات أو صور.
+- `<a>`: وسم المرساة (anchor tag).
+- الصيغة: `<a href="Document URL" ... attributes-list>Link Text</a>`
+```html
+<p>Click following link</p>
+<a href="http://www.pnu.edu.sa" > Princess Noura University </a>
+```
+IMG: المخرجات: "Click following link" ثم رابط أزرق تحته خط "Princess Noura University".
+
+@S 29|Linking to a Page Section|DS
+يمكنك إنشاء رابط لقسم معيّن من صفحة باستخدام الخاصية `name`.
+>> أولاً أنشئ "مرساة" في المكان الذي تريد الوصول إليه داخل الصفحة: `<a name="top"></a>`
+>> ثانياً أنشئ رابطاً يربط المستند بالمكان المطلوب: `<a href="helloWorld.html#top">Go to the Top</a>`
+>SM الرمز `#` يعني "اذهب إلى العلامة التي اسمها top داخل الصفحة".
+REF: lab1-q2.5=Lab 1 part 2: internal linking
+
+@S 30|Image links|IM
+نستخدم صورة داخل الرابط مكان النص:
+```html
+<a href="http://www.pnu.edu.sa" target="_self">
+<img src="pnu.jpeg" alt="PNU logo" border= "2" height="100" width=200/>
+</a>
+```
+- جرّب أيضاً (Try also with): `target="_blanck">`
+! الأصل يكتب `_blanck`؛ القيمة المعيارية هي `_blank` (فتح في تبويب جديد). مع `_blanck` يعامل المتصفح القيمة كاسم نافذة مُسمّاة، فيفتح أيضاً نافذة جديدة، لكن الكتابة الصحيحة `_blank`. أما `_self` فتفتح الرابط في نفس النافذة.
+REF: lab1-q2.2=Lab 1 part 2: image link
+
+@S 31|Forms|X
+- تُستخدم نماذج HTML (Forms) عندما تريد جمع بيانات من زائر الموقع.
+- الوسم `<form>`:
+```html
+<form action="Script URL" method="GET|POST">
+form elements like input, textarea etc.
+</form>
+```
+= action :: سكربت خلفي (Backend script) جاهز لمعالجة البيانات المُرسلة.
+= method :: الطريقة المستخدمة لرفع البيانات. الأكثر استخداماً GET و POST.
+REF: lec6-s42=PHP form processing, lec6-s49=GET vs POST
+
+@S 32|Form Controls|X
+أنواع عناصر التحكم (form controls) لجمع البيانات:
+- إدخال نص (Text Input)
+- مربعات اختيار (Checkboxes)
+- أزرار راديو (Radio Box)
+- قائمة اختيار (Select Box)
+- مربعات اختيار ملف (File Select boxes)
+- أزرار قابلة للنقر (Clickable Buttons)
+- زرّا الإرسال وإعادة الضبط (Submit and Reset Button)
+
+@S 33|Single-line text input|IM
+للعناصر التي تتطلب سطراً واحداً من إدخال المستخدم، ولكلمات المرور. الوسم `<input>`.
+| Attribute | الوصف |
+| `type` | يحدد نوع عنصر الإدخال؛ لإدخال النص يكون text. |
+| `name` | يعطي اسماً للعنصر يُرسل إلى الخادم ليتعرف عليه ويأخذ قيمته. |
+| `value` | يمكن استخدامه لإعطاء قيمة ابتدائية داخل العنصر. |
+| `size` | يحدد عرض حقل النص بعدد الأحرف. |
+| `maxlength` | يحدد أقصى عدد من الأحرف يستطيع المستخدم إدخاله. |
+>BW انتبه: `size` = العرض الظاهر، `maxlength` = الحد الأقصى للأحرف المكتوبة. ليسا نفس الشيء.
+REF: lab1-q2.3=Lab 1 form: size and maxlength
+
+@S 34|Example — text and password|IM
+```html
+<form >
+First name: <input type="text" name="first_name" /> <br> <br>
+Last name: <input type="text" name="last_name" /> <br> <br>
+Password: <input type="password" name="password" /> </form>
+```
+- **فقط** عناصر النموذج التي لها خاصية `name` تُرسل قيمها عند إرسال النموذج.
+IMG: ثلاثة حقول: First name و Last name و Password (حقل كلمة المرور يُظهر نقاطاً بدل الأحرف).
+XX نسيان `name` في حقل الإدخال = قيمته لن تصل إلى PHP عبر `$_POST` أو `$_GET`.
+REF: lec6-s48=$_POST name/value pairs
+
+@S 35|Multiple-Line Text Input|IM
+الوسم `<textarea>`:
+```html
+<form>
+Description: <br >
+<textarea rows="5" cols="50" name="description">
+Enter description here...
+</textarea>
+</form>
+```
+= rows / cols :: عدد الأسطر الظاهرة وعرض المربع بالأحرف.
+IMG: مربع نص كبير متعدد الأسطر يحتوي "Enter description here...".
+
+@S 36|Checkbox/radio Control|IM
+الوسم `<input>` مع ضبط `type` على checkbox:
+| Attribute | الوصف |
+| `type` | يحدد نوع عنصر الإدخال؛ لمربع الاختيار يكون checkbox. |
+| `name` | اسم العنصر الذي يُرسل للخادم ليتعرف عليه ويأخذ قيمته. |
+| `value` | القيمة التي ستُستخدم إذا تم تحديد المربع. |
+| `checked` | اضبطه على checked إذا أردت أن يكون محدداً افتراضياً. |
+
+@S 37|Checkbox, radio and select example|BW
+```html
+<form>
+<input type="checkbox" name="First_Subject" value="maths"> Maths
+<input type="checkbox" name="Second_Subject" value="physics"  checked > Physics
+<br /><br />
+<input type="radio" name="subject" value="maths"> Maths
+<input type="radio" name="subject" value=physics checked > Physics <br /><br />
+<select name="dropdown">
+<option value="1" selected >Maths</option>
+<option value="2">Physics</option>
+</select>
+</form>
+```
+| المقارنة | checkbox | radio | select |
+| عدد الاختيارات | يمكن تحديد عدة مربعات | اختيار واحد فقط من المجموعة | خيار من قائمة منسدلة |
+| سر المجموعة | أسماء مختلفة (أو مصفوفة) | **نفس** قيمة `name` | العنصر `<option>` |
+| الاختيار الافتراضي | `checked` | `checked` | `selected` |
+>BW أزرار الراديو تتصرف كمجموعة واحدة لأنها تشترك في `name="subject"`. هذا هو السر.
+
+@S 38|File Upload Box|IM
+للسماح للمستخدم برفع ملف نستخدم مربع رفع الملفات:
+```html
+<input type = "file" name = "fileupload" accept = "image/*" /> <br>
+<input type = "file" name = "myCV" accept = ".pdf" /><br>
+<input type = "file" name = "fileupload" accept = "image/png" /> <br>
+```
+| Attribute | الوصف |
+| `name` | يعطي اسماً للعنصر يُرسل للخادم ليتعرف عليه ويأخذ قيمته. |
+| `accept` | يحدد أنواع الملفات التي يقبلها الخادم. يجب أن تمنع برامج المستخدم (User agents) اختيار ملفات غير مقبولة حسب هذه القيم. |
+
+@S 39|Button Controls|IM
+| Attribute (type) | الوصف |
+| `submit` | ينشئ زراً **يرسل** النموذج تلقائياً. |
+| `reset` | ينشئ زراً **يعيد** عناصر النموذج إلى قيمها الابتدائية تلقائياً. |
+```html
+<form>
+<input type = "submit" name = "submitData" value = "Send" />
+<input type = "reset" name = "reset" value = "Reset" />
+</form>
+```
+IMG: زران: "Send" و "Reset".
+
+@S 40|HTML5 features|X
+أكثر عناصر HTML5 الجديدة إثارة:
+- عناصر **دلالية** جديدة (semantic elements) مثل `<header>` و `<footer>` و `<article>` و `<section>`.
+- خصائص جديدة لعناصر النماذج مثل number و date و time و calendar و range.
+- عناصر **وسائط متعددة** جديدة: `<audio>` و `<video>`.
+
+@S 41|New Semantic Elements|ST
+عناصر دلالية جديدة لتعريف أجزاء صفحة الويب المختلفة:
+KEY: <article>, <aside>, <details>, <figcaption>, <figure>, <footer>, <header>, <main>, <mark>, <nav>, <section>, <summary>
+@D semantic
+IMG: في الشريحة تظهر `<details>` و `<main>` و `<mark>` و `<summary>` باللون الأخضر، و `<figcaption>` و `<figure>` باللون الأحمر، والباقي بالأسود، مع مخطط لتوزيع header/nav/section/article/aside/footer.
+= Semantic element :: عنصر اسمه يصف معناه/دوره في الصفحة (رأس، تنقل، قسم، مقال…).
+
+@S 42|Figure caption|IM
+```html
+<figure>
+<img src="pnu.jpeg" alt="pnu" height=150 width=150 />
+<figcaption>
+This is an image of PNU logo.
+</figcaption>
+</figure>
+```
+- مع HTML5 يمكن **عدم وضع علامات تنصيص** حول قيم الخصائص (With HTML5, it is possible not to quote the value of the attributes)، مثل `height=150`.
+IMG: صورة شعار الجامعة وتحتها التعليق "This is an image of PNU logo."
+XX بدون تنصيص لا تعمل القيمة إن احتوت مسافات؛ لذلك القاعدة في الشريحة 11: ضع القيمة بين علامتي تنصيص.
+
+@S 43|New input types|IM
+أضافت HTML5 عدة أنواع إدخال جديدة:
+KEY: color, date, datetime-local, email, month, number, range, search, tel, time, url, week
+- جرّبها بنفسك: `https://www.w3schools.com/html/html_form_input_types.asp`
+```html
+<input type=date >
+```
+IMG: صورة لحقل تاريخ بصيغة jj/mm/aaaa (يوم/شهر/سنة بالفرنسية) وشريط تمرير (range).
+REF: lab1-q2.3=Lab 1 form: date/color/email, lab1-q2.4=Lab 1 form: range
+
+@S 44|Audio and video|IM
+- قبل HTML5 كان تشغيل الفيديو والصوت في المتصفح ممكناً فقط عبر **إضافة** (plug-in) مثل flash.
+- العنصران `<video>` و `<audio>` في HTML5 يحددان طريقة **معيارية** لتضمين الفيديو والصوت في صفحة الويب.
+```html
+<video width="320" height="240" controls>  <source src="movie.mp4" type="video/mp4"></video>
+<audio controls>
+<source src="horse.mp3" type="audio/mpeg">
+</audio>
+```
+= controls :: خاصية تُظهر أزرار التشغيل/الإيقاف/الصوت.
+REF: lab1-q2.6=Lab 1 audio, lab1-q2.7=Lab 1 video
+
+@S 45|Book Chapter / References|CA
+- المرجع: Fundamentals of Web Development, 3rd edition — Randy Connolly, Ricardo Hoar, Pearson Education، الفصلان 1 و 5.
+
+@S 46|THANK YOU|CA
+>CA انتهت المهمة الأولى. راجع جدول الوسوم (الشريحة 9) والنماذج (الشرائح 31–39) قبل أن تنتقل إلى CSS.

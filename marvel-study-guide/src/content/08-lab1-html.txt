@@ -1,0 +1,649 @@
+id: lab1
+kind: lab
+badge: LAB 1 • DANGER ROOM
+short: Lab1 HTML
+en: Lab 1: HTML (Part 1 & Part 2)
+ar: المعمل 1: HTML (الجزء 1 والجزء 2)
+file: Lab1_HTML_part_1_2.docx + lab1_HTML_part_3.docx + lab1part1HTML_2.pdf + lab1part2HTML_2.pdf
+hero: IM
+c1: #8a0b1f
+c2: #e23636
+tag: آيرون مان في مختبرات ستارك: صفحة ويب أولى (title, h3, meta, style)، قائمة متداخلة، جدول بدمج خلايا، روابط وصور، نموذج Feedback كامل، روابط داخلية، صوت وفيديو.
+---
+@H أهداف المعمل وأدواته
+- **الهدف:** تطبيق أساسيات HTML من المحاضرة 1: بنية الصفحة، العناوين، الخصائص (title و style)، وسوم meta، القوائم المتداخلة، الجداول مع colspan، الروابط، الصور، النماذج، الروابط الداخلية، والوسائط المتعددة.
+- **الأدوات:** أي محرر نصوص (Notepad++ أو VS Code) + متصفح ويب. احفظ الملف بامتداد `.html` ثم افتحه بالمتصفح (نقرة مزدوجة أو سحب الملف إلى المتصفح).
+- **مصادر الحل:** الحلول الرسمية من `lab1part1HTML_2.pdf` (الجزء 1) و `lab1part2HTML_2.pdf` (الجزء 2). نصوص الأسئلة من `Lab1_HTML_part_1_2.docx` و `lab1_HTML_part_3.docx`.
+>CY الحل الرسمي للجزء الأول **ملف واحد** يحتوي إجابات الأسئلة 1–10 معاً. لذلك نعرض الكود الرسمي الكامل في نهاية الجزء الأول، ونشرح كل سؤال مع السطر الخاص به.
+REF: lec1-s1=Lecture 1 HTML
+
+@Q 1.1|Part 1 — Q1: Create a web page that displays your name|IM
+SRC: Lab1_HTML_part_1_2.docx — Part 1, Q1
+EN: Create a web page that displays your name
+**الترجمة:** أنشئ صفحة ويب تعرض اسمك.
+?? المطلوب: هيكل صفحة HTML (html, head, body) وبداخل body نص فيه اسمك.
+>> أنشئ ملفاً جديداً باسم مثل `lab1.html`.
+>> اكتب الهيكل `<html><head>…</head><body>…</body></html>`.
+>> داخل body ضع اسمك داخل فقرة `<p>`.
+```html الحل الرسمي (الأسطر 1–2، 8–12، 95–96)
+<html>
+<head>
+...
+</head>
+<body>
+<p >
+monia
+</p>
+...
+</body>
+</html>
+```
+- الحل الرسمي يكتب الاسم **monia** (اسم مثال) داخل `<p>`؛ ضع اسمك أنت مكانه.
+! الحل الرسمي لا يحتوي `<!DOCTYPE html>` في بدايته، بينما المحاضرة 1 (الشريحة 9) تعتبر DOCTYPE أول سطر في مستند HTML5. الصفحة تعمل بدونه لكن المتصفح يدخل وضع quirks mode.
+REF: lec1-s8=DOCTYPE + html/head/body, lec1-s9=Tags table
+
+@Q 1.2|Part 1 — Q2: Set its title to "This is a webpage"|IM
+SRC: Part 1, Q2
+EN: Set its title to "This is a webpage”
+**الترجمة:** اجعل عنوان الصفحة "This is a webpage".
+?? المطلوب: عنصر `<title>` داخل `<head>`، ويظهر نصه في شريط/تبويب المتصفح.
+```html الحل الرسمي (السطر 7)
+<title>This is a webpage</title>
+```
+XX وضع `<title>` داخل body خطأ؛ مكانه الصحيح head.
+REF: lec1-s13=Title and style
+
+@Q 1.3|Part 1 — Q3: Add a heading size 3 announcing your section|IM
+SRC: Part 1, Q3
+EN: Add a heading size 3 announcing your section
+**الترجمة:** أضف عنواناً من الحجم 3 يعلن عن شعبتك (section).
+```html الحل الرسمي (السطر 14)
+<h3 title="My Section">7Wx</h3>
+```
+- `<h3>` عنوان من المستوى الثالث. النص **7Wx** في الحل الرسمي هو رمز الشعبة (مثال)؛ ضع رمز شعبتك.
+REF: lec1-s9=Headings h1–h6
+
+@Q 1.4|Part 1 — Q4: Add a title for your heading element (tooltip)|SM
+SRC: Part 1, Q4
+EN: Add a title for your heading element, displaying the text “my Section “ as a tooltip when cursor comes over the heading
+**الترجمة:** أضف خاصية title لعنصر العنوان، تعرض النص "my Section" كتلميح (tooltip) عندما يمر مؤشر الفأرة فوق العنوان.
+?? المطلوب: الخاصية العامة `title` على عنصر h3 (وليس عنصر `<title>`).
+```html الحل الرسمي (السطر 14)
+<h3 title="My Section">7Wx</h3>
+```
+~ مرّر الفأرة فوق 7Wx وانتظر ثانية… سيظهر مربع صغير مكتوب فيه My Section!
+! نص السؤال يطلب "my Section" (حرف m صغير)، والحل الرسمي يكتب "My Section" (حرف M كبير).
+XX لا تخلط بين **العنصر** `<title>` (عنوان الصفحة في head) و**الخاصية** `title="…"` (تلميح على أي عنصر).
+
+@Q 1.5|Part 1 — Q5: Write 5 names, with a line break between each name|IM
+SRC: Part 1, Q5
+EN: Write 5 names , with a line break between each name
+**الترجمة:** اكتب 5 أسماء مع فاصل سطر بين كل اسم والآخر.
+```html الحل الرسمي (الأسطر 17–21)
+<p style="color:#FF0000;">
+Andy <br />Anna <br />Bill<br />Jane
+<br />
+Roger
+</p>
+```
+- `<br />` عنصر فارغ يكسر السطر. خمسة أسماء ← أربعة فواصل `<br />`.
+```out
+Andy
+Anna
+Bill
+Jane
+Roger
+```
+(تظهر كلها باللون الأحمر — انظر Q6)
+REF: lec1-s10=Line break
+
+@Q 1.6|Part 1 — Q6: Use the attribute style to change the colors of the names to red|ST
+SRC: Part 1, Q6
+EN: Use the attribute style to change the colors of the names to red
+**الترجمة:** استخدم الخاصية style لتغيير لون الأسماء إلى الأحمر.
+```html الحل الرسمي (السطر 17)
+<p style="color:#FF0000;">
+```
+- `#FF0000` هو الأحمر بالنظام الست عشري (أحمر كامل FF، أخضر 00، أزرق 00). يمكن أيضاً كتابة `color:red`.
+- هذا **inline style** (نمط مضمن) — المحاضرة 2 تشرحه بالتفصيل.
+REF: lec2-s22=Inline CSS
+
+@Q 1.7|Part 1 — Q7: Make the page refresh each second|DS
+SRC: Part 1, Q7
+EN: Make the page refresh each second
+**الترجمة:** اجعل الصفحة تُحدَّث (refresh) كل ثانية.
+```html الحل الرسمي (السطر 4)
+<meta http-equiv="refresh" content="100" />
+```
+- `http-equiv="refresh"` يطلب من المتصفح إعادة تحميل الصفحة، و `content` = عدد الثواني.
+! السؤال يطلب التحديث **كل ثانية**، أي `content="1"`، بينما الحل الرسمي يكتب `content="100"` (كل 100 ثانية). الإجابة المطابقة لنص السؤال:
+```html إجابة مطابقة لنص السؤال (مُولَّدة — ليست من الحل الرسمي)
+<meta http-equiv="refresh" content="1" />
+```
+REF: lec1-s19=meta tags, lec1-s20=meta attributes
+
+@Q 1.8|Part 1 — Q8: Add keywords: pnu, it481, section|BE
+SRC: Part 1, Q8
+EN: Add keywords: pnu, it481, section
+**الترجمة:** أضف الكلمات المفتاحية: pnu و it481 و section.
+```html الحل الرسمي (السطر 3)
+<meta name="keywords" content=" pnu, it481, section " />
+```
+- وسم meta بالاسم keywords يساعد محركات البحث على فهرسة الصفحة؛ القيم مفصولة بفواصل داخل content.
+REF: lec1-s21=meta keywords example
+
+@Q 1.9|Part 1 — Q9: Nested list|DS
+SRC: Part 1, Q9
+EN: Write an html document that displays the following list:
+**الترجمة:** اكتب مستند HTML يعرض القائمة التالية:
+IMG: القائمة المطلوبة في الملف: نقاط (•) Butter cake تحتها دوائر (o) Pound cake و Red velvet cake (وتحته مربع ▪ Red velvet with raspberries and blueberries) و Chocolate cake؛ ثم • Sponge cake تحتها o Chocolate sponge cake و o Angel food cake؛ ثم • Fruit cake تحتها قائمة مرقمة 1–6: Pineapple, Apple, Carrot, Banana, Avocado, Apricot cake.
+?? المطلوب: قوائم متداخلة — ul داخل li — بثلاثة مستويات (المتصفح يغيّر شكل النقطة تلقائياً: disc ثم circle ثم square)، وقائمة مرقمة ol داخل Fruit cake.
+>> افتح `<ul>` خارجية للأصناف الثلاثة.
+>> داخل `<li>Butter cake` افتح `<ul>` جديدة **قبل** إغلاق `</li>`.
+>> داخل Red velvet cake افتح مستوى ثالثاً `<ul>`.
+>> في Fruit cake استخدم `<ol>` لأن الأصناف مرقمة.
+```html الحل الرسمي (الأسطر 25–46)
+<ul >
+        <li>Butter cake
+           <ul>
+            <li>Pound cake</li>
+            <li>Red velvet cake
+            <ul><li>Red velvet with raspberries and blueberries</li></ul></li>
+            <li>Chocolate cake</li>
+            </ul></li>
+           <li>Sponge cake
+           <ul> <li>Chocolate sponge cake</li>
+             <li>Angel food cake</li>
+           </ul></li>
+        <li>Fruit cake
+           <ol> <li>Pineapple cake</li>
+             <li>Apple cake</li>
+             <li>Carrot cake</li>
+             <li>Banana cake</li>
+             <li>Avocado cake</li>
+             <li>Apricot cake</li>
+           </ol></li>
+
+    </ul>
+```
+```out
+• Butter cake
+    ○ Pound cake
+    ○ Red velvet cake
+        ▪ Red velvet with raspberries and blueberries
+    ○ Chocolate cake
+• Sponge cake
+    ○ Chocolate sponge cake
+    ○ Angel food cake
+• Fruit cake
+    1. Pineapple cake
+    2. Apple cake
+    3. Carrot cake
+    4. Banana cake
+    5. Avocado cake
+    6. Apricot cake
+```
+XX إغلاق `</li>` قبل فتح القائمة الداخلية يجعلها ابناً لـ ul مباشرة (تداخل غير صحيح).
+REF: lec1-s25=Lists, lec1-s26=ul, lec1-s27=ol
+
+@Q 1.10|Part 1 — Q10: Construct the ball-games table|BW
+SRC: Part 1, Q10
+EN: Construct the following table using html table tags  Table showing a comparison of ball games
+**الترجمة:** أنشئ الجدول التالي باستخدام وسوم جداول HTML — "Table showing a comparison of ball games" (جدول يقارن بين ألعاب الكرة).
+| Ball game | football | basketball | volleyball | handball | Water polo |
+| Game duration in minutes | 90 | 40 | 60 -90 | 60 | 32 |
+| Number of players | 11 | 5 | 6 | 7 (يمتد على عمودين) | ← |
+| Game field | rectangular court (يمتد على 4 أعمدة) | ← | ← | ← | pool |
+| Played | outdoor | indoor (يمتد على 4 أعمدة) | ← | ← | ← |
+?? المطلوب: caption + صف عناوين th + خلايا مدموجة أفقياً بـ `colspan`.
+>> `<table border=1>` ثم `<caption>` بالعنوان.
+>> الصف الأول `<th>` لكل لعبة.
+>> صف Number of players: خلية 7 بـ `colspan="2"` (handball و Water polo).
+>> صف Game field: rectangular court بـ `colspan="4"`، ثم pool.
+>> صف Played: outdoor ثم indoor بـ `colspan="4"`.
+```html الحل الرسمي (الأسطر 50–87)
+<table border=1   style="text-align:center">
+        <caption>Table showing a comparison of ball games</caption>
+
+            <tr    >
+                  <th>Ball game</th>
+                  <th>football</th>
+                  <th>basketball</th>
+                  <th>volleyball</th>
+                  <th>Handball</th>
+                  <th>Water polo</th>
+
+            </tr>
+             <tr>
+                 <td>Game duration in minutes</td>
+                 <td>90</td> <td>60</td> <td>60-90</td> <td>60</td> <td>32</td>
+
+             </tr>
+             <tr >
+                 <td>Number of players</td>
+                 <td>11</td> <td>5</td> <td>6</td> <td colspan="2">7</td>
+             </tr>
+             <tr>
+                 <td>Game field</td>
+                 <td colspan="4">rectangular court</td> <td>pool</td>
+             </tr>
+                      <tr>
+                  <td>Played</td>
+                  <td>outdoor</td>
+                  <td colspan="4">indoor</td>
+              </tr>
+          </table>
+```
+>BB عدّ الأعمدة في كل صف: 1 + 5 = 6. صف اللاعبين: 1+1+1+1+**2** = 6 ✓. صف الملعب: 1+**4**+1 = 6 ✓. صف Played: 1+1+**4** = 6 ✓.
+! صورة السؤال تكتب مدة basketball **40** دقيقة، بينما الحل الرسمي يكتب **60**. وصورة السؤال تكتب "handball" بحرف صغير بينما الحل يكتب "Handball"، و "60 -90" مقابل "60-90". اعتمد أرقام السؤال إن طُلب منك مطابقة الصورة.
+XX نسيان أن مجموع colspan في كل صف يجب أن يساوي عدد الأعمدة يُنتج جدولاً مشوّهاً.
+REF: lec1-s23=Tables, lec1-s24=colspan/rowspan
+
+@Q 1.11|Part 1 — Complete official solution file (Q1–Q10 together)|IM
+SRC: lab1part1HTML_2.pdf (الكود الرسمي كاملاً)
+- هذا هو الملف الرسمي كاملاً كما ورد (بعد حذف الأسطر الفارغة الزائدة). يحقق الأسئلة 1–10.
+```html lab1part1.html — الحل الرسمي
+<html>
+<head>
+<meta name="keywords" content=" pnu, it481, section " />
+<meta http-equiv="refresh" content="100" />
+<title>This is a webpage</title>
+</head>
+<body>
+<p >
+monia
+</p>
+
+<h3 title="My Section">7Wx</h3>
+
+<p style="color:#FF0000;">
+Andy <br />Anna <br />Bill<br />Jane
+<br />
+Roger
+</p>
+
+    <ul >
+            <li>Butter cake
+               <ul>
+                <li>Pound cake</li>
+                <li>Red velvet cake
+                <ul><li>Red velvet with raspberries and blueberries</li></ul></li>
+                <li>Chocolate cake</li>
+                </ul></li>
+               <li>Sponge cake
+               <ul> <li>Chocolate sponge cake</li>
+                 <li>Angel food cake</li>
+               </ul></li>
+            <li>Fruit cake
+               <ol> <li>Pineapple cake</li>
+                 <li>Apple cake</li>
+                 <li>Carrot cake</li>
+                 <li>Banana cake</li>
+                 <li>Avocado cake</li>
+                 <li>Apricot cake</li>
+               </ol></li>
+        </ul>
+
+<table border=1   style="text-align:center">
+        <caption>Table showing a comparison of ball games</caption>
+            <tr    >
+                  <th>Ball game</th>
+                  <th>football</th>
+                  <th>basketball</th>
+                  <th>volleyball</th>
+                  <th>Handball</th>
+                  <th>Water polo</th>
+            </tr>
+             <tr>
+                 <td>Game duration in minutes</td>
+                 <td>90</td> <td>60</td> <td>60-90</td> <td>60</td> <td>32</td>
+             </tr>
+             <tr >
+                 <td>Number of players</td>
+                 <td>11</td> <td>5</td> <td>6</td> <td colspan="2">7</td>
+             </tr>
+             <tr>
+                 <td>Game field</td>
+                 <td colspan="4">rectangular court</td> <td>pool</td>
+             </tr>
+                      <tr>
+                  <td>Played</td>
+                  <td>outdoor</td>
+                  <td colspan="4">indoor</td>
+              </tr>
+          </table>
+</body>
+</html>
+```
+>> احفظه باسم `lab1part1.html` وافتحه بالمتصفح.
+>> اختبر: مرّر الفأرة فوق 7Wx (التلميح)، تحقق من لون الأسماء، انتظر 100 ثانية لترى التحديث (أو غيّر القيمة إلى 1).
+
+@Q 2.1|Part 2 — Q1: Add a hyperlink to the blackboard website|IM
+SRC: lab1_HTML_part_3.docx — Lab 1 part 2, Q1
+EN: Add a hyperlink to the blackboard website
+**الترجمة:** أضف رابطاً تشعبياً إلى موقع البلاك بورد.
+```html الحل الرسمي (السطر 17)
+<a href="http://lms2.pnu.edu.sa" target=_blanck > Princess Noura University blackboard
+</a>
+```
+- `href` العنوان الهدف، والنص بين `<a>` و `</a>` هو ما يضغط عليه المستخدم.
+- `target="_blank"` يفتح الرابط في تبويب/نافذة جديدة.
+! الحل الرسمي يكتب `target=_blanck` (خطأ إملائي). القيمة الصحيحة `_blank`. المتصفح يعامل `_blanck` كاسم نافذة مخصّص، فيفتح الرابط في نافذة جديدة اسمها _blanck (الضغطة الثانية تعيد استخدام نفس النافذة).
+REF: lec1-s28=Hyperlinks
+
+@Q 2.2|Part 2 — Q2: Make the hyperlink an image|SW
+SRC: Part 2, Q2
+EN: Make the hyperlink an image, you click on the image you will be transferred to the blackboard
+**الترجمة:** اجعل الرابط صورة؛ عند الضغط على الصورة تنتقل إلى البلاك بورد.
+?? المطلوب: وضع `<img>` **داخل** `<a>` بدلاً من النص.
+```html الحل الرسمي (الأسطر 21–23)
+<a href="http://lms2.pnu.edu.sa" target="_self">
+<img src="download.jpg" alt="PNU" border="0" height="100" width="100" />
+ </a>
+```
+- `target="_self"` يفتح الرابط في نفس النافذة (القيمة الافتراضية).
+- `alt` نص بديل إذا لم تظهر الصورة. يجب أن تكون download.jpg في نفس مجلد ملف HTML.
+XX إذا وضعت الصورة في مجلد آخر ولم تعدّل المسار في src ستظهر أيقونة صورة مكسورة + نص alt.
+REF: lec1-s22=Images, lec1-s30=Image links
+
+@Q 2.3|Part 2 — Q3: Create the Feedback Form|CY
+SRC: Part 2, Q3
+EN: Create the following form using html form tags
+**الترجمة:** أنشئ النموذج التالي باستخدام وسوم نماذج HTML.
+IMG: صورة "Feedback Form": فقرة "Please fill out this form to help us improve our site."، ثم First Name (Size=50؛ Maxlength=5؛ required بحدود حمراء)، Last Name (Size=28؛ Maxlength=25؛ required)، Password (Size=30؛ required)، Comments (textarea فيها "Enter comments here.")، E-mail Address بنص تلميحي name@domain.com وبعده (Your.name@domain.com) (Size=25؛ required)، Date بحقل تاريخ mm/dd/yyyy، choose color بمربع لون، Upload your file بزر Choose File.
+| الحقل | النوع | الخصائص المطلوبة |
+| First Name | text | size=50، maxlength=5، required، حدود حمراء |
+| Last Name | text | size=28، maxlength=25، required |
+| Password | password | size=30، required |
+| Comments | textarea | نص افتراضي "Enter comments here." |
+| E-mail Address | email | size=25، required، placeholder |
+| Date | date | — |
+| choose color | color | — |
+| Upload your file | file | — |
+```html الحل الرسمي (الأسطر 25–62)
+<h1> Feedback Form</h1>
+<p>Please fill out this form to help
+    us improve our site.</p>
+<form>
+<p>First Name:
+<input name = "fname" type = "text" size = "50"
+    maxlength = "5" required    style="border:solid red;">
+</p>
+<p>Last Name:
+<input name = "lname" type = "text" size = "28"
+    maxlength = "25" required>
+</p>
+
+<p>Password:
+<input name = "mypassword" type = "password" size = "30" required>
+</p>
+
+<p><Comments:<br>
+    <textarea name = "comments"
+     rows = "5" cols = "50">Enter comments here.</textarea>
+</p>
+
+<p>E-mail Address:
+<input type = "email" placeholder="name@domain.com"
+        required size=25 > (Your.name@domain.com)
+</p>
+
+<br><p>
+ Date<input type= "date" name=birthday >    </p>
+ <br><p>
+ choose color <input type= "color" name=favoriteColor></p>
+
+<p>Upload your file   <input type="file" name="myFile"></p>
+```
+@H شرح سطر بسطر
+- `size` = عرض الحقل المرئي بالأحرف، `maxlength` = أقصى عدد أحرف يمكن كتابتها. لذلك الحقل fname عريض (50) لكنه يقبل 5 أحرف فقط.
+- `required` يمنع الإرسال إذا كان الحقل فارغاً (المتصفح يعرض رسالة).
+- `style="border:solid red;"` يضيف الحدود الحمراء المطلوبة.
+- `type="password"` يخفي الأحرف بنقاط.
+- `<textarea rows cols>` مربع نص متعدد الأسطر، والنص بين الوسمين هو القيمة الابتدائية.
+- `type="email"` يتحقق من وجود @؛ `placeholder` نص رمادي يختفي عند الكتابة.
+- `date` و `color` و `file` أنواع HTML5 تعرض منتقي تاريخ ومنتقي ألوان وزر اختيار ملف.
+! في الحل الرسمي السطر 42 مكتوب `<p><Comments:<br>` — يوجد `<` زائد قبل Comments، فيفسّره المتصفح كوسم مجهول اسمه `comments:` ولا تظهر كلمة Comments على الشاشة. الصحيح: `<p>Comments:<br>`.
+! حقل email في الحل الرسمي **بلا خاصية name**، لذلك لن تُرسل قيمته مع النموذج عند الإرسال. يُفضّل إضافة `name="email"`.
+XX `maxlength="5"` على حقل الاسم الأول متطلب من السؤال نفسه (ليس خطأ)، لكن انتبه أنه يمنع كتابة أكثر من 5 أحرف.
+REF: lec1-s31=Forms, lec1-s33=text input, lec1-s34=password, lec1-s35=textarea, lec1-s38=file, lec1-s43=HTML5 input types
+
+@Q 2.4|Part 2 — Q4: Extend the previous form by the following fields|CY
+SRC: Part 2, Q4
+EN: Extend the previous form by the following fields:
+**الترجمة:** وسّع النموذج السابق بالحقول التالية:
+IMG: صورة الحقول: "Things you liked:" ومربعات اختيار Site design و Links و Ease of use؛ "How did you get to our site?:" وأزرار راديو Search engine (محدد) و Links from another site و Friend recommendation و Reference in a book و Other؛ "Rate our site:" قائمة منسدلة تظهر Amazing؛ "Your opinion 0 [شريط تمرير] 20"؛ ثم أزرار Submit و Clear و Cancel (أزرق داكن بخط أبيض).
+```html الحل الرسمي (الأسطر 66–121)
+<b>Things you liked:</b><br>
+
+Site design<input name = "thingsliked" type = "checkbox"
+     value = "Design"><br>
+
+Links<input name = "thingsliked" type = "checkbox"
+     value = "Links"><br>
+
+Ease of use<input name = "thingsliked" type = "checkbox"
+         value = "Ease"><br><br>
+
+<b>How did you get to our site?:</b><br>
+
+Search engine
+<input name = "howtosite" type = "radio"
+    value = "search engine" checked><br>
+
+Links from another site
+    <input name = "howtosite" type = "radio"
+    value = "link"><br>
+Friend recommendation
+    <input name = "howtosite" type = "radio"
+    value = "Friend recomendation"><br>
+Reference in a book
+    <input name = "howtosite" type = "radio"
+    value = "book"><br>
+Other
+    <input name = "howtosite" type = "radio"
+    value = "other">
+
+<p>
+Rate our site:
+<select name = "rating">
+    <option >Amazing</option>
+    <option>5</option>
+    <option selected>4</option>
+    <option>3</option>
+    <option>3</option>
+    <option>1</option>
+    <option>Awful</option>
+</select>
+</p>
+
+<p>Your opinion 0 <input type = "range" min = "0" max = "20"   value = "2"
+name=myrange/> 20
+
+</p>
+
+<input type = "submit" value = "Submit" style="font-size:1.1em">
+<input type = "reset" value = "Clear" style="font-size:1.1em">
+
+<input type = "button" value ="Cancel" style="font-size:1.1em;
+background-color:darkblue; color:#FFFFFF">
+</p>
+
+</form>
+```
+@H شرح سطر بسطر
+- **checkbox**: كل المربعات تحمل نفس `name="thingsliked"`، ويمكن اختيار أكثر من واحد. `value` هي القيمة المرسلة.
+- **radio**: كل الأزرار لها نفس `name="howtosite"` لذلك يمكن اختيار **واحد فقط**. `checked` يجعل Search engine محدداً مسبقاً.
+- **select/option**: قائمة منسدلة؛ `selected` على الخيار 4 يجعله المختار افتراضياً.
+- **range**: شريط تمرير من 0 إلى 20 وقيمته الابتدائية 2.
+- **submit** يرسل النموذج، **reset** (Clear) يعيد الحقول لقيمها الأولى، **button** (Cancel) زر عادي بلا سلوك افتراضي، ولونه أزرق داكن بخط أبيض.
+! في الحل الرسمي: `<option selected>4</option>` يجعل الخيار الظاهر افتراضياً **4**، بينما صورة السؤال تُظهر **Amazing**. وتوجد قيمة **3 مكررة مرتين** ولا يوجد خيار 2.
+! `name=myrange/>` بدون علامات تنصيص: المحلّل يقرأ قيمة name على أنها `myrange/` (الشرطة المائلة تصبح جزءاً من الاسم). الأفضل `name="myrange" />`.
+! الإملاء: `value = "Friend recomendation"` (الصحيح recommendation) — يؤثر فقط على القيمة المرسلة.
+! وسم `</p>` في السطر 119 لا يقابله `<p>` مفتوح (الفقرة السابقة أُغلقت في السطر 111).
+XX نسيان توحيد name بين أزرار radio يسمح باختيار أكثر من زر — وهذا عكس المقصود.
+REF: lec1-s36=checkbox/radio, lec1-s37=select, lec1-s39=buttons, lec1-s43=range
+
+@Q 2.5|Part 2 — Q5: Internal linking (top ↔ bottom)|DS
+SRC: Part 2, Q5
+EN: Use internal linking to get from the beginning of the page to the end of the form in your document and vice versa.
+**الترجمة:** استخدم الروابط الداخلية للانتقال من بداية الصفحة إلى نهاية النموذج في مستندك والعكس.
+```html الحل الرسمي (الأسطر 11–13 و 135–136)
+<a href="#bottom"> Go to the end of the page</a>
+<br>
+<a name="top">
+...
+<a href="#top"> Go to the top of the page</a>
+<a name=bottom>
+```
+- الرابط `href="#bottom"` يقفز إلى المرساة (anchor) التي اسمها bottom. المرساة تُعرّف بـ `<a name="…">`.
+- في HTML5 الطريقة الحديثة هي `id`: مثلاً `<p id="bottom">` ثم `href="#bottom"`.
+! المرساتان `<a name="top">` و `<a name=bottom>` **غير مغلقتين** بـ `</a>` في الحل الرسمي. المتصفح يُصلح ذلك تلقائياً، لكنه يجعل المرساة top تحتضن الرابط التالي (رابط داخل رابط — تداخل غير صالح). الأصح `<a name="top"></a>`.
+! السؤال يطلب الانتقال إلى **نهاية النموذج**، والحل الرسمي يضع المرساة bottom في **نهاية الصفحة** (بعد الصوت والفيديو).
+REF: lec1-s29=Linking to a section
+
+@Q 2.6|Part 2 — Q6: Add an audio file|SW
+SRC: Part 2, Q6
+EN: Add an audio file to your document.
+**الترجمة:** أضف ملفاً صوتياً إلى مستندك.
+```html الحل الرسمي (الأسطر 123–127)
+<h1>You can play mp3 audio here</h1>
+<audio controls>
+<source src="song.mp3" type="audio/mpeg">
+
+</audio>
+```
+- `controls` يُظهر أزرار التشغيل/الإيقاف وشريط الصوت. `<source>` يحدد الملف ونوعه MIME.
+XX بدون `controls` لن يظهر مشغّل على الصفحة.
+REF: lec1-s44=Audio and video
+
+@Q 2.7|Part 2 — Q7: Add a video file|SW
+SRC: Part 2, Q7
+EN: Add a video file to your document.
+**الترجمة:** أضف ملف فيديو إلى مستندك.
+```html الحل الرسمي (الأسطر 129–133)
+<h1>You can play mp4 video here</h1>
+<video width="200" height="200" controls>
+<source src="VIDEO.mp4" type="video/mp4">
+
+</video>
+```
+- width و height بالبكسل. ضع الملفين song.mp3 و VIDEO.mp4 بجانب ملف HTML.
+XX أسماء الملفات حساسة لحالة الأحرف على الخوادم (Linux): `VIDEO.mp4` ≠ `video.mp4`.
+
+@Q 2.8|Part 2 — Complete official solution file|IM
+SRC: lab1part2HTML_2.pdf (الكود الرسمي كاملاً)
+```html lab1part2.html — الحل الرسمي
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset= "utf-8">
+        <title>Lab 2 HTML</title>
+    </head>
+    <body>
+<a href="#bottom"> Go to the end of the page</a>
+<br>
+<a name="top">
+
+<a href="http://lms2.pnu.edu.sa" target=_blanck > Princess Noura University blackboard
+</a>
+<br>
+<a href="http://lms2.pnu.edu.sa" target="_self">
+<img src="download.jpg" alt="PNU" border="0" height="100" width="100" />
+ </a>
+
+            <h1> Feedback Form</h1>
+        <p>Please fill out this form to help
+            us improve our site.</p>
+        <form>
+        <p>First Name:
+        <input name = "fname" type = "text" size = "50"
+            maxlength = "5" required    style="border:solid red;">
+        </p>
+        <p>Last Name:
+        <input name = "lname" type = "text" size = "28"
+            maxlength = "25" required>
+        </p>
+        <p>Password:
+        <input name = "mypassword" type = "password" size = "30" required>
+        </p>
+        <p><Comments:<br>
+            <textarea name = "comments"
+             rows = "5" cols = "50">Enter comments here.</textarea>
+        </p>
+        <p>E-mail Address:
+        <input type = "email" placeholder="name@domain.com"
+                required size=25 > (Your.name@domain.com)
+        </p>
+    <br><p>
+         Date<input type= "date" name=birthday >    </p>
+         <br><p>
+         choose color <input type= "color" name=favoriteColor></p>
+        <p>Upload your file   <input type="file" name="myFile"></p>
+
+                    <b>Things you liked:</b><br>
+            Site design<input name = "thingsliked" type = "checkbox"
+                 value = "Design"><br>
+            Links<input name = "thingsliked" type = "checkbox"
+                 value = "Links"><br>
+            Ease of use<input name = "thingsliked" type = "checkbox"
+                     value = "Ease"><br><br>
+<b>How did you get to our site?:</b><br>
+         Search engine
+         <input name = "howtosite" type = "radio"
+             value = "search engine" checked><br>
+         Links from another site
+             <input name = "howtosite" type = "radio"
+             value = "link"><br>
+         Friend recommendation
+             <input name = "howtosite" type = "radio"
+             value = "Friend recomendation"><br>
+         Reference in a book
+             <input name = "howtosite" type = "radio"
+             value = "book"><br>
+         Other
+             <input name = "howtosite" type = "radio"
+             value = "other">
+    <p>
+        Rate our site:
+        <select name = "rating">
+            <option >Amazing</option>
+            <option>5</option>
+            <option selected>4</option>
+            <option>3</option>
+            <option>3</option>
+            <option>1</option>
+            <option>Awful</option>
+        </select>
+    </p>
+              <p>Your opinion 0 <input type = "range" min = "0" max = "20"   value = "2"
+                 name=myrange/> 20
+    </p>
+    <input type = "submit" value = "Submit" style="font-size:1.1em">
+    <input type = "reset" value = "Clear" style="font-size:1.1em">
+    <input type = "button" value ="Cancel" style="font-size:1.1em;
+       background-color:darkblue; color:#FFFFFF">
+    </p>
+    </form>
+          <h1>You can play mp3 audio here</h1>
+          <audio controls>
+          <source src="song.mp3" type="audio/mpeg">
+          </audio>
+    <h1>You can play mp4 video here</h1>
+           <video width="200" height="200" controls>
+           <source src="VIDEO.mp4" type="video/mp4">
+           </video>
+<a href="#top"> Go to the top of the page</a>
+<a name=bottom>
+</body>
+</html>
+```
+! عنوان الصفحة في الحل الرسمي "Lab 2 HTML" بينما الملف هو Lab 1 part 2.
+>> ضع في نفس المجلد: lab1part2.html و download.jpg و song.mp3 و VIDEO.mp4.
+>> افتح الصفحة، جرّب إرسال النموذج فارغاً: ستظهر رسالة required على First Name.
+>> جرّب كتابة 6 أحرف في First Name: يتوقف بعد 5 (maxlength).
+>> اضغط "Go to the end of the page" ثم "Go to the top of the page".
+{{more ماذا يحدث عند الضغط على Submit؟
+- النموذج لا يحتوي `action` ولا `method`، فيُرسل بالطريقة الافتراضية **GET** إلى **نفس الصفحة**. ستلاحظ أن شريط العنوان أصبح يحتوي `?fname=...&lname=...&mypassword=...` (بما فيها كلمة المرور ظاهرة!). هذا يربط بالمحاضرة 6 (GET مقابل POST).
+}}
+REF: lec6-s49=GET vs POST

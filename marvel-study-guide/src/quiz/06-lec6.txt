@@ -1,0 +1,45 @@
+#lec6
+MCQ: أين يُنفَّذ كود PHP؟ | في المتصفح | *على الخادم قبل إرسال الصفحة للعميل | في قاعدة البيانات | في نظام التشغيل للعميل || السكربتات يفسّرها الخادم قبل تسليمها. || lec6-s7
+MCQ: ما عامل ربط النصوص (concatenation) في PHP؟ | + | & | *. (النقطة) | , || في JS الدمج بـ +، وفي PHP بالنقطة. || lec6-s9
+MCQ: ماذا يحدث عند نسيان الفاصلة المنقوطة في نهاية جملة PHP؟ | تحذير فقط | يُضاف تلقائياً | *خطأ صياغي (syntax error) | لا شيء || Forgetting to terminate a statement with ; is a syntax error. || lec6-s9
+MCQ: ما ناتج `echo $y;` بعد `$x=5; $y=10; function myTest(){ global $x, $y; $y = $x + $y; } myTest();`؟ | 10 | 5 | *15 | خطأ || الكلمة global تسمح باستخدام المتغيرات العامة داخل الدالة. || lec6-s15
+MCQ: ماذا تُرجع `50 === "50"` في PHP؟ | true | *false | 50 | null || === تقارن القيمة والنوع؛ integer ≠ string. || lab5-q1
+MCQ: ماذا يفعل العامل `<=>` (spaceship)؟ | يقارن النوع فقط | *يُرجع عدداً أقل من أو يساوي أو أكبر من صفر | يُرجع true دائماً | يدمج نصين || $x <=> $y. || lec6-s18
+MCQ: الدالة count في PHP تُرجع: | آخر عنصر | *عدد عناصر المصفوفة | مجموع القيم | أكبر قيمة || count($arr). || lec6-s20
+MCQ: ماذا يُرجع `strcmp("bus", "car")`؟ | 0 | 1 | *-1 | "bus" || "bus" يأتي قبل "car" أبجدياً ← قيمة سالبة (تم التحقق: -1). || lec6-s22
+MCQ: النمط `[^abc]` يطابق: | a أو b أو c | النص الذي يبدأ بـ abc | *أي حرف واحد غير a و b و c | لا شيء || ^ داخل الأقواس = نفي. || lec6-s27
+MCQ: النمط `p{2,3}` يطابق: | p مرتين بالضبط | *p على الأقل مرتين ولا يزيد عن ثلاث | p ثلاث مرات أو أكثر | صفر أو أكثر || {n,m}. || lec6-s30
+MCQ: ماذا يفعل المعدّل (modifier) `i` بعد التعبير النمطي؟ | يجعله يتجاهل المسافات | *يجعل المطابقة غير حساسة لحالة الأحرف | يبحث في كل الأسطر | يعكس النمط || /pattern/i. || lec6-s31
+MCQ: ما ناتج `preg_match("/[a-m]{4}/", "Success is not finAL, failure ...", $m)` في $m[0]؟ | Succ | *fail | final | not || أول 4 أحرف متتالية كلها بين a و m (تم التحقق). || lab5-q5
+MCQ: أي مصفوفة تستقبل بيانات نموذج method="get"؟ | $_POST | *$_GET | $_COOKIE | $_FORM || $_GET و $_POST superglobals. || lec6-s41
+MCQ: النمط `/^00966[0-9]{9}$/` يقبل: | 00966 123456789 | *00966123456789 | 966123456789 | 0096612345 || 00966 ثم 9 أرقام بالضبط حتى نهاية النص، بلا مسافات. || lec6-s50
+MCQ: cookie بلا تاريخ انتهاء تسمى: | persistent cookie | *session cookie | secure cookie | tracking cookie || تبقى حتى نهاية الجلسة. || lec6-s60
+MCQ: أي دالة تُرجع عدد الصفوف في نتيجة الاستعلام؟ | mysqli_count | *mysqli_num_rows | mysqli_rows | count_rows || mysqli_num_rows($result). || lec6-s67
+TF: أسماء المتغيرات في PHP حساسة لحالة الأحرف. | T || $Name و $name مختلفان. || lec6-s8
+TF: متغيرات PHP قوية الأنواع (strongly typed). | F || مثل JS، ضعيفة الأنواع (loosely typed). || lec6-s8
+TF: عند عرض مصدر صفحة PHP في المتصفح يظهر كود PHP. | F || الكود المرسل للعميل لا يحتوي أي PHP. || lec6-s11
+TF: settype يغيّر نوع المتغير الأصلي نفسه بينما casting يُنتج قيمة مؤقتة. | T || تم التحقق في Lab 5 Ex2. || lab5-q2
+TF: فئة الأحرف `[abc]` تطابق دائماً حرفاً واحداً. | T || character class matches one character. || lec6-s26
+TF: يستطيع الخادم قراءة cookies التي وضعتها مواقع أخرى. | F || فقط cookies التي وضعها هو. || lec6-s58
+TF: يجب ألا تُخزّن أرقام البطاقات الائتمانية أو كلمات المرور في cookies. | T || لأسباب أمن وخصوصية. || lec6-s57
+TF: PHP مستقلة عن المنصة وتدعم MySQL. | T || platform independent و MySQL. || lec6-s7
+FC: `.` مقابل `+` || PHP تربط النصوص بالنقطة، و JavaScript بـ +. || lec6-s9
+FC: global || كلمة تسمح باستخدام المتغيرات العامة داخل الدالة. || lec6-s15
+FC: == مقابل === || == القيمة فقط (50 == "50" true)؛ === القيمة والنوع (false). || lec6-s17
+FC: strcmp(a, b) || سالب إن a قبل b، 0 إن تساويا، موجب إن a بعد b. || lec6-s22
+FC: Character classes || [abc] واحد منها؛ [^abc] ليس منها؛ [a-z]؛ [0-9]؛ [[:alpha:]]، [[:digit:]]، [[:alnum:]]، [[:space:]]. || lec6-s27
+FC: Quantifiers || p+ واحد أو أكثر؛ p* صفر أو أكثر؛ p? صفر أو واحد؛ p{2}؛ p{2,3}؛ p{2,}. || lec6-s30
+FC: ^ و $ و \b || ^ بداية النص (خارج الأقواس)؛ $ نهاية النص؛ \b حد كلمة. || lec6-s35
+FC: Cookies — intended uses || Session management، Personalization، Tracking. || lec6-s56
+FC: setcookie() || setcookie(name, value, expire) — مثل time() + (86400 * 30) لشهر. || lec6-s59
+FC: خطوات mysqli || connect ← select_db ← query ← fetch_row ← num_rows ← close. || lec6-s62
+FC: die() || يطبع رسالة ويوقف تنفيذ السكربت فوراً. || lec6-s51
+FILL: أكمل foreach لطباعة المفاتيح والقيم. || php || foreach ( $third ____ $element ____ $value )\n  print( "<p>Element $element is $value</p>" ); || foreach ( $third as $element => $value ) || Lab 5 Ex3. || lab5-q3
+FILL: أكمل شرط الترتيب الأبجدي والتبديل. || php || if (strcmp(____, ____) > 0) {\n  $swap = $animals[$i];\n  ____\n  ____\n} || if (strcmp($animals[$i], $animals[$j]) > 0) {\n  $swap = $animals[$i];\n  $animals[$i] = $animals[$j];\n  $animals[$j] = $swap;\n} || Lab 5 Ex4. || lab5-q4
+FILL: أكمل الاتصال بقاعدة school وتنفيذ الاستعلام. || php || $conn = ____("localhost", "root", "");\nmysqli_select_db($conn, "school");\n$result = ____($conn, "select * from students"); || $conn = mysqli_connect("localhost", "root", "");\n$result = mysqli_query($conn, "select * from students"); || Lab 5 Ex7. || lab5-q7
+FILL: اكتب نمطاً يطابق كلمة كاملة تنتهي بـ al بغض النظر عن حالة الأحرف. || php || preg_match("____", $search, $match); || /\b([a-zA-Z]*al)\b/i || النتيجة على نص Lab 5: finAL. || lab5-q5
+BUG: لماذا لا يُطبع أي نص؟ || php || <?php\n$name = "Sara"\nprint("Hello " + $name);\n?> || خطآن: نقص `;` بعد السطر الأول، واستخدام + بدل النقطة للربط. || <?php\n$name = "Sara";\nprint("Hello " . $name);\n?> || lec6-s9
+BUG: الحل الرسمي يقول إن السطر يطبع "boolean". ما الصحيح؟ || php || print(var_dump($orange === $banana)."<br/>"); || var_dump يطبع `bool(false)` بنفسه (ولا يُرجع قيمة). "boolean" هو ناتج gettype. || print(gettype($orange === $banana)."<br/>");  // boolean || lab5-q1
+BUG: نسخة GET تعرض حقلاً فارغاً دون تنبيه. أضف التحقق. || php || print("Your name: ".$_GET["myname"]."<br>"); || لا يوجد فحص للقيم الفارغة قبل الطباعة. || foreach($_GET as $k => $v)\n{\n  if ($v=="")\n    print ("The field $k must be filled<br>");\n}\nprint("Your name: ".$_GET["myname"]."<br>"); || lab5-q6
+PRAC: اكتب نموذج POST بثلاثة حقول (name, phone, email) وملف display.php يعرضها. || php || <!-- form.html -->\n<form method="post" action="display.php">\n  Name: <input type="text" name="myname"/>\n  Phone: <input type="text" name="myphone"/>\n  Email: <input type="email" name="myemail"/>\n  <input type="submit" value="Display"/>\n</form>\n\n<!-- display.php -->\n<?php\nprint ("Your Name :".$_POST["myname"]."<br>");\nprint ("Your Phone :".$_POST["myphone"]."<br>");\nprint ("Your email :".$_POST["myemail"]."<br>");\n?> || الحل الرسمي لـ Lab 5 Ex6 (POST). || lab5-q6
+PRAC: اكتب سكربتاً يعرض كل صفوف جدول students ثم عدد الصفوف. || php || <?php\n$conn=mysqli_connect("localhost","root","");\nmysqli_select_db($conn,"school");\n$result=mysqli_query($conn,"select * from students");\nwhile($row=mysqli_fetch_row($result)){\n  foreach($row as $key=>$value)\n    print ($value. " ");\n  print("<br>");\n}\nprint("number of rows");\nprint(mysqli_num_rows($result));\nmysqli_close($conn);\n?> || الحل الرسمي لـ Lab 5 Ex7. الناتج: 1 Amal 95 / 2 Sara 90 / 3 Nora 85 / number of rows3. || lab5-q7

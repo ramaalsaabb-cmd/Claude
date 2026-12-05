@@ -1,0 +1,643 @@
+id: lec4
+kind: lecture
+badge: LECTURE 4 • ISSUE #04
+short: L4 DOM
+en: Lecture 4: Host Objects: Browsers and the DOM
+ar: المحاضرة 4: كائنات المضيف — المتصفحات و DOM
+file: Chap4-DOM.pptx
+hero: DS
+c1: #ff8a1a
+c2: #1b3fa0
+tag: دكتور سترينج يرى شجرة الأبعاد كاملة: نموذج كائن المستند، إيجاد العناصر وتغييرها، إنشاء عناصر جديدة، الأحداث، كائن window، ومعالجة الأخطاء. (53 شريحة)
+---
+@S 1|Faculty of Computer and Information Sciences|X
+كلية علوم الحاسب والمعلومات — قسم تقنية المعلومات. شريحة غلاف.
+
+@S 2|Web Systems and Technologies — IT 481 T — Lecture 4: Host Objects: Browsers and the DOM|X
+المحاضرة الرابعة: **كائنات المضيف: المتصفحات و DOM** (Host Objects: Browsers and the DOM).
+
+@S 3|Overview|X
+- **نموذج كائن المستند** Document Object Model (`DOM`) هو **واجهة برمجة تطبيقات** (application programming interface — API) لمستندات HTML و XML.
+- يمثّل الصفحة بحيث تستطيع البرامج تغيير **بنية** المستند و**نمطه** و**محتواه**.
+- توصيات `W3C` (World Wide Web Consortium) تعرّف DOM القياسي.
+= DOM :: Document Object Model — واجهة برمجة (API) لمستندات HTML و XML تمثّل الصفحة ككائنات يمكن للبرامج تغيير بنيتها ونمطها ومحتواها.
+= API :: Application Programming Interface — واجهة تسمح للبرامج بالتعامل مع نظام أو مكوّن.
+
+@S 4|Overview (cont.)|X
+- صفحة الويب هي **مستند** (document).
+- يمثّل DOM هذا المستند بحيث يمكن **التعامل معه وتعديله**.
+- DOM تمثيل **كائني التوجه** (object-oriented representation) لصفحة الويب، ويمكن تعديله بلغة سكربت مثل JavaScript.
+
+@S 5|Document representation|X
+- كل عنصر في المستند — المستند ككل، والرأس head، والجسم body، والجداول، والفقرات — هو **جزء** من نموذج كائن المستند لذلك المستند.
+- يمكن الوصول إليها جميعاً والتعامل معها باستخدام DOM ولغة سكربت مثل JavaScript و Python.
+
+@S 6|The HTML DOM Tree of Objects|ST
+@D domtree
+IMG: الشريحة صورة فقط: شجرة تبدأ بـ Window (وبجانبه frame و parent و self و top)، ثم history و document و location، ثم link و form و anchor، ثم عناصر النموذج.
+>DS كل صندوق في الشجرة كائن. الصفحة ليست نصاً، بل شجرة كائنات أستطيع الوصول إلى أي فرع منها.
+
+@S 7|DOM and scripting languages|X
+- صُمم DOM ليكون **مستقلاً عن أي لغة برمجة** بعينها.
+- رغم أننا نركز في هذه المحاضرة على JavaScript فقط، يمكن بناء تطبيقات لـ DOM بأي لغة.
+- مثال بلغة Python:
+```txt python
+import xml.dom.minidom as m
+doc = m.parse("C:\\Projects\\Py\\chap4.xml");
+p_list = doc.getElementsByTagName("para");
+```
+~ نفس الدالة `getElementsByTagName` موجودة في Python أيضاً، لأن DOM معيار وليس جزءاً من JavaScript.
+
+@S 8|DOM and Javascript|IM
+- المثال التالي مكتوب بـ JavaScript لكنه يستخدم DOM للوصول إلى المستند وعناصره:
+```js
+var paragraphs = document.getElementsByTagName("p");
+// paragraphs[0] is the first <p> element
+// paragraphs[1] is the second <p> element, etc.
+//typeof paragraphs : object
+paragraphs[0].innerHTML="it 481";
+```
+- DOM **ليس لغة برمجة** (إنه واجهة interface)، لكن بدونه لن يكون لدى JavaScript أي نموذج أو مفهوم لصفحات الويب وأجزائها.
+- محتوى الصفحة **مخزّن في DOM**، ويمكن الوصول إليه والتعامل معه عبر JavaScript.
+XX DOM ليس لغة برمجة؛ هو واجهة (interface). سؤال صح/خطأ متكرر.
+
+@S 9|getElementsByTagName — before / after|ST
+```html
+<p>  hello </p>
+<p>  world</p>
+<script>
+var paragraphs = document.getElementsByTagName("p");
+paragraphs[0].innerHTML="it 481";
+</script>
+```
+| قبل تنفيذ السكربت | بعد تنفيذ السكربت (Execute the script) |
+| hello | it 481 |
+| world | world |
+>ST الفهرس `[0]` هو الفقرة الأولى فقط، لذلك تغيّرت hello وبقيت world.
+
+@S 10|HTML DOM|X
+يعرّف HTML DOM:
+- عناصر HTML **ككائنات** (The HTML elements as objects).
+- **خصائص** كل عناصر HTML (The properties of all HTML elements).
+- **الدوال/الطرق** للوصول إلى كل عناصر HTML (The methods to access all HTML elements).
+- **الأحداث** لكل عناصر HTML (The events for all HTML elements).
+>DP كائنات، خصائص، طرق، أحداث: **O-P-M-E**.
+
+@S 11|Finding HTML Elements — Properties|IM
+| Property | الوصف |
+| `document.anchors` | يُرجع كل عناصر `<a>` التي لها خاصية **name** |
+| `document.body` | يُرجع العنصر `<body>` |
+| `document.forms` | يُرجع كل عناصر `<form>` |
+| `document.head` | يُرجع العنصر `<head>` |
+| `document.images` | يُرجع كل عناصر `<img>` |
+| `document.links` | يُرجع كل عناصر `<a>` التي لها خاصية **href** |
+| `document.scripts` | يُرجع كل عناصر `<script>` |
+| `document.title` | يُرجع العنصر `<title>` |
+| `document.URL` | يُرجع عنوان URL الكامل للمستند |
+>BW الفرق الدقيق: `anchors` = روابط لها **name**، و `links` = روابط لها **href**.
+! الشريحة تقول إن `document.title` "Returns the <title> element"؛ عملياً هي تُرجع **نص** العنوان (string). نُقل كما في الأصل.
+
+@S 12|Example — document.anchors|IM
+```html
+<a name="plants">Plants</a>
+```
+- اكتب كود JavaScript يغيّر العرض من Plants إلى Veggies **باستخدام خاصية document**:
+```html
+<script>
+document.anchors[0].innerHTML='Veggies'; </script>
+```
+- وليس:
+```js
+document.getElementsbyTagName("a'')[0].innerHTML='Veggies';
+```
+- المثال الكامل في الشريحة:
+```html
+<a name="plants">Plants</a>
+<script>
+document.anchors[0].innerHTML='Veggies';
+document.getElementsByTagName("a")[0].innerHTML='Veggie';</script>
+```
+! السطر "وليس" يحتوي خطأين متعمدين/مطبعيين: `getElementsbyTagName` (حرف b صغير والصحيح B كبير) و `"a''` (تنصيص غير متطابق). كما أن المثال الكامل ينتهي بتنفيذ السطر الثاني الذي يكتب 'Veggie' (بدون s)، فالنتيجة النهائية الظاهرة هي **Veggie**.
+>WV السؤال طلب "using document property" أي `document.anchors`، وليس دالة `getElementsByTagName`.
+
+@S 13|Finding HTML Elements — Methods (1/2)|IM
+| Method | الوصف |
+| `document.getElementById(id)` | يجد عنصراً بواسطة **id** |
+| `document.getElementsByTagName(name_of_the_element)` | يجد العناصر بواسطة **اسم الوسم** (div, p, form …) |
+| `document.getElementsByClassName(name_of_the_class)` | يجد العناصر بواسطة **اسم الفئة** |
+| `document.getElementsByName(name_attribute)` | يجد العناصر ذات خاصية **name** المحددة |
+```html
+<div class=bold>  </div>
+<p class=bold> hi</p>
+<script>
+document.getElementsByClassName("bold")[0].innerHTML="hello";
+</script>
+```
+~ لاحظ: `getElementById` بصيغة **المفرد** (Element) لأن id فريد، والبقية بصيغة **الجمع** (Elements) لأنها تُرجع مجموعة.
+{{more ماذا يحدث في المثال؟ (شرح مولّد)
+العنصر رقم [0] من فئة bold هو أول عنصر في المستند يحمل الفئة، أي `div`، فيصبح محتواه "hello"، وتبقى الفقرة "hi" كما هي.
+}}
+
+@S 14|Finding HTML Elements — Methods (2/2)|IM
+| Method | الوصف |
+| `document.querySelector(CSS selectors)` | يُرجع **أول** عنصر يطابق محدد CSS |
+| `document.querySelectorAll(CSS selectors)` | يُرجع **كل** العناصر المطابقة لمحدد/محددات CSS |
+- للمحددات المتعددة، افصل بينها بفاصلة.
+REF: lec2-s17=Grouping selectors (comma)
+
+@S 15|The querySelectorAll Method|IM
+```html
+<!DOCTYPE html>
+<html>
+<body>
+<h2>The querySelectorAll Method</h2>
+<p>Add a background color all elements with class="example":</p>
+<h2 class="example">A heading</h2>
+<p class="example">A paragraph.</p>
+<script>
+nodeList = document.querySelectorAll(".example");
+for (let i = 0; i < nodeList.length; i++) {
+nodeList[i].style.backgroundColor = "lightblue";
+}
+</script>
+</body>
+</html>
+```
+IMG: المخرجات: "A heading" و "A paragraph." بخلفية زرقاء فاتحة.
+>CY خطوات: (1) اجمع العناصر بمحدد CSS `.example` (2) كرّر على القائمة بـ `length` (3) غيّر `style.backgroundColor` لكل عنصر.
+
+@S 16|NodeList vs. HTMLCollection|BW
+- NodeList و HTMLCollection **متشابهان جداً**.
+- كلاهما مجموعة **شبيهة بالمصفوفة** (array-like) من العقد (العناصر) المستخرجة من المستند.
+- لكليهما خاصية `length` تُرجع عدد العناصر.
+- HTMLCollection مجموعة من **عناصر** المستند (document elements).
+- NodeList مجموعة من **عقد** المستند (element nodes, attribute nodes, text nodes).
+- عناصر HTMLCollection يمكن الوصول إليها **بالاسم أو id أو رقم الفهرس**.
+- عناصر NodeList يمكن الوصول إليها **برقم الفهرس فقط**.
+| المقارنة | HTMLCollection | NodeList |
+| يحتوي | عناصر فقط | عقد: عناصر، خصائص، نصوص |
+| الوصول | name أو id أو index | index فقط |
+| length | نعم | نعم |
+| من يُرجعه | getElementsByClassName, getElementsByTagName | querySelectorAll, getElementsByName |
+
+@S 17|Who Returns a NodeList?|BW
+- الدالتان `getElementsByClassName()` و `getElementsByTagName()` تُرجعان **HTMLCollection**.
+- الدالتان `querySelectorAll()` و `getElementsByName()` تُرجعان **NodeList**.
+>DP "Class & Tag → Collection" (حرفا C)، و "query & Name → NodeList" (حرفا N... تقريباً!).
+
+@S 18|Changing HTML Elements|IM
+| Method & property | الوصف |
+| `element.innerHTML = new html content` | تغيير محتوى HTML الداخلي للعنصر |
+| `element.attribute = new value` | تغيير قيمة خاصية لعنصر HTML (name, src, type, id …) |
+| `element.setAttribute(attribute, value)` | تغيير قيمة خاصية لعنصر HTML (name, src, type, id …) |
+| `element.style.property = new style` | تغيير نمط CSS لعنصر HTML |
+```html
+<input type=text name=inp1>
+<script>
+document.getElementsByTagName("input")[0].type="file";
+document.getElementsByTagName("input")["inp1"].setAttribute("type", "file");
+</script>
+```
+~ السطران يفعلان نفس الشيء: الأول بالفهرس [0] والإسناد المباشر، والثاني بالاسم ["inp1"] (ممكن لأن getElementsByTagName تُرجع HTMLCollection) مع `setAttribute`.
+REF: lab4-q1=Lab 4 Q1
+
+@S 19|Form elements — document.forms|IM
+```html
+<!DOCTYPE html>
+<html>
+<body>
+<form id="frm1">
+First name: <input type="text" name="fname" value=Donald><br>
+<input type="submit" value="Submit">  </form>
+<button onclick="myFunction()">Try it</button>
+<p id="demo">hello </p>
+<script> function myFunction() {
+var x = document.forms["frm1"]; // document.write(typeof x);  object
+//we can also use document.forms[0];
+var text = ""; // text is string
+var i;     //  is undefined
+for (i = 0; i < x.length ;i++) {
+text = text+ x[i].value + "<br>";    }
+document.getElementById("demo").innerHTML = text;}
+</script> </body> </html>
+```
+- يمكننا أيضاً استخدام `name=frm1` (We can use name=frm1).
+- `document.forms["frm1"]` يمكن كتابتها أيضاً `document.forms[0]`.
+
+@S 20|Form elements (cont.)|DS
+```html
+<!DOCTYPE html>
+<html>
+<body>
+<form id="frm1" action="/action_page.php">
+First name: <input type="text" name="fname" value=“Donald"><br>
+<input type="submit" value="Submit">  </form>
+<button onclick="myFunction()">Try it</button>
+<p id="demo"></p>
+<script> function myFunction() {
+var x = document.forms["frm1"];
+var text = "";
+var i;
+for (i = 0; i < x.length ;i++) {
+text += x.elements[i].value + "<br>“;    }
+document.getElementById("demo").innerHTML = text;}
+</script> </body> </html>
+```
+- `document.forms["frm1"]` يجد عنصر النموذج الذي `id="frm1"`.
+- المتغير `x` يحمل النموذج.
+! في الشريحة علامات تنصيص منحنية: `value=“Donald"` و `"<br>“`. لو نسختها كما هي ستكسر الكود؛ استبدلها بعلامات مستقيمة `"`.
+
+@S 21|Form elements (cont.) — x.elements[i].value|DS
+(نفس كود الشريحة 20)
+- `x.elements[i].value` **يُرجع قيمة كل عنصر** في النموذج.
+- الحلقة تمر على كل عناصر النموذج (`x.length` = عدد العناصر) وتجمع قيمها مفصولة بـ `<br>`.
+
+@S 22|Form elements — output|ST
+IMG: المخرجات: حقل "First name: Donald" وزر Submit وزر "Try it". بعد النقر على "Try it" يظهر تحته: "Donald" ثم "Submit" — أي قيمتا العنصرين في النموذج (حقل النص وزر الإرسال).
+```out
+Donald
+Submit
+```
+
+@S 23|Create New elements|IM
+= createElement() :: تنشئ **عقدة عنصر** (element node).
+= createTextNode() :: تنشئ **عقدة نص** (text node).
+= appendChild() :: تُلحق عقدة (عنصراً) **كآخر ابن** لعنصر.
+```html
+<body>
+<script>
+const newHeading= document.createElement("h1");
+const textNode = document.createTextNode("Hello World");
+newHeading.appendChild(textNode);
+document.body.appendChild(newHeading);
+</script>
+</body>
+```
+>CY (1) أنشئ العنصر h1 (2) أنشئ عقدة النص (3) ألحق النص بالعنصر (4) ألحق العنصر بالـ body.
+REF: lab4-q2=Lab 4 Q2 DynamicTable.js
+
+@S 24|Exercice|SM
+```html
+<!DOCTYPE html>
+<html>
+<body>
+<h1>The Element Object</h1>
+<h2>The appendChild() Method</h2>
+<ul id="myList">
+<li>Coffee</li>
+<li>Tea</li>
+</ul>
+<p>Click "Append" to append an item to the end of the list:</p>
+<button onclick="myFunction()">Append</button>
+```
+! عنوان الشريحة "Exercice" مكتوب بالتهجئة الفرنسية؛ الإنجليزية "Exercise". حل التمرين موجود في ملاحظات الشريحة وفي الشريحة 26.
+
+@S 25|Exercise question|SM
+- بناءً على كود HTML السابق، اكتب كود JavaScript لإضافة عنصر اسمه **Water** إلى القائمة.
+
+@S 26|Exercise — solution|IM
+```html
+<ul id="myList">
+<li>Coffee</li>
+<li>Tea</li>
+</ul>
+<button onclick="myFunction()">Append</button>
+<script>
+function myFunction() {
+// Create an "li" node:
+node = document.createElement("li");
+// Create a text node:
+textnode = document.createTextNode("Water");
+// Append the text node to the "li" node:
+node.appendChild(textnode);
+// Append the "li" node to the list:
+document.getElementById("myList").appendChild(node);
+}
+</script>
+```
+```out
+• Coffee
+• Tea
+• Water      ← يُضاف عند كل نقرة على Append
+```
+
+@S 27|Adding an input dynamically|IM
+```html
+<form id="myForm">
+Existing Input:
+<input type="text" id="existingInput" name="existingInput">
+<button type="button" id="addInputButton" onclick="AddInput()">Add Input</button>
+</form>
+<script>
+function AddInput(){
+// Create a new input element
+newInput = document.createElement('input');
+newInput.type = 'text';
+newInput.name = 'newInput'; // You can give it a unique name
+newInput.placeholder = 'New Input'; // Optional placeholder
+// Append the new input to the form
+document.getElementById('myForm').appendChild(newInput);
+};
+</script>
+```
+- يُنشئ عنصر input جديداً، ويضبط type و name و placeholder (اختياري)، ثم يُلحقه بالنموذج.
+XX `type="button"` على الزر مهم: بدونها يكون زر داخل form من نوع submit افتراضياً فيُرسل النموذج.
+
+@S 28|Changing the Value of an Attribute|IM
+```html
+<!DOCTYPE html>
+<html><body>
+<img id="myImage" src="smiley.gif">
+<script>
+document.getElementsByTagName("img")[0].src = "landscape.jpg";
+//document.images[0].src = "landscape.jpg";
+//document.getElementById("myImage").src = "landscape.jpg";
+document.getElementById("myImage").setAttribute("src", "landscape.jpg");
+</script>
+</body>
+</html>
+```
+- أربع طرق للوصول إلى نفس الصورة وتغيير `src`: بالوسم، بـ `document.images`، بالـ id، وبـ `setAttribute`.
+IMG: صورتان: الوجه المبتسم smiley.gif قبل، ثم صورة منظر طبيعي landscape.jpg بعد.
+
+@S 29|Changing HTML Style|ST
+```html
+<!DOCTYPE html>
+<html>
+<body>
+<p id="p1">Hello World!</p>
+<p id="p2">Hello World!</p>
+<script>
+document.getElementById("p2").style.color = "blue";
+document.getElementById("p2").style.fontFamily = "Arial";
+document.getElementById("p2").style.fontSize = "larger";
+</script>
+<p>The paragraph above was changed by a script.</p>
+</body>
+</html>
+```
+IMG: المخرجات: "Hello World!" الأولى عادية، والثانية زرقاء بخط Arial وأكبر حجماً.
+REF: lab4-q1=Lab 4 Q1 (style of p2)
+
+@S 30|Event Handling|X
+- **الحدث** (event) هو وقوع شيء قد يهم السكربت:
+-- مثال: حدثا mouseover و mouseout.
+- تُستخدم **خاصية حدث HTML** لتحديد سكربت يُستدعى عند وقوع الحدث:
+-- مثال: `onmouseover`.
+-- اسم الخاصية = `on` متبوعة باسم الحدث.
+
+@S 31|DOM Events (1/3)|X
+| Event | الوصف |
+| `change` | يقع عند تغيّر محتوى عنصر نموذج أو الاختيار أو حالة التحديد (لـ `<input>` و `<select>` و `<textarea>`) |
+| `click` | يقع عند نقر المستخدم على عنصر |
+| `copy` | يقع عند نسخ المستخدم لمحتوى عنصر |
+| `dblclick` | يقع عند النقر المزدوج على عنصر |
+
+@S 32|DOM Events (2/3)|X
+| Event | الوصف |
+| `keydown` | يقع أثناء ضغط المستخدم على مفتاح |
+| `keyup` | يقع عند رفع المستخدم إصبعه عن المفتاح |
+| `load` | يقع عند انتهاء تحميل كائن |
+| `mousedown` | يقع عند ضغط المستخدم زر الفأرة فوق عنصر |
+| `mouseleave` / `mouseout` | يقع عند تحريك المؤشر خارج عنصر |
+| `mouseover` | يقع عند تحريك المؤشر فوق عنصر أو أحد أبنائه |
+REF: lab4-q4=Lab 4 Q4 onmouseleave
+
+@S 33|DOM Events (3/3)|X
+| Event | الوصف |
+| `paste` | يقع عند لصق المستخدم محتوى في عنصر |
+| `pause` | يقع عند إيقاف الوسائط مؤقتاً من المستخدم أو برمجياً |
+| `play` | يقع عند بدء الوسائط أو استئنافها |
+| `resize` | يقع عند تغيير حجم عرض المستند |
+| `reset` | يقع عند إعادة ضبط نموذج |
+| `submit` | يقع عند إرسال نموذج |
+
+@S 34|Assign Events Using the HTML DOM|IM
+```html
+<!DOCTYPE html> <html>
+<body onload="checkCookies()">
+<p id="demo"></p>
+<script>
+function checkCookies() {
+var text = "";
+if (navigator.cookieEnabled == true) {
+text = "Cookies are enabled.";
+} else {
+text = "Cookies are not enabled.";
+}
+document.getElementById("demo").innerHTML = text;
+}
+</script></body></html>
+```
+- `navigator.cookieEnabled` خاصية في كائن navigator تخبرنا هل ملفات تعريف الارتباط (cookies) مفعّلة.
+
+@S 35|The load event|ST
+(نفس كود الشريحة 34) — **حدث التحميل** (The load event): يُستدعى `checkCookies()` عند انتهاء تحميل الصفحة.
+IMG: المخرجات: "Cookies are enabled."
+REF: lec6-s55=Cookies
+
+@S 36|The onchange Event|IM
+```html
+<!DOCTYPE html><html>
+<head>
+<script>
+function myFunction() {
+var x = document.getElementById("fname");
+x.value = x.value.toUpperCase();
+}
+</script> </head>
+<body>
+Enter your name: <input type="text" id="fname" onchange="myFunction()">
+</body> </html>
+```
+- `toUpperCase()` يحوّل النص إلى أحرف كبيرة.
+
+@S 37|The onchange Event (cont.)|ST
+IMG: ثلاث لقطات: كتابة "nora" في الحقل، ثم الخروج من الحقل (تغيير التركيز)، فيتحول النص إلى "NORA".
+- يُستخدم الحدث `onchange` غالباً **مع التحقق من صحة حقول الإدخال** (validation of input fields).
+~ onchange لا يعمل مع كل حرف تكتبه؛ يعمل عندما تُنهي التغيير وتخرج من الحقل.
+
+@S 38|Object hierarchy|DS
+- **الكائن window هو العنصر الجذر في DOM** (The window is the root element in DOM).
+@D domtree
+
+@S 39|Window Object - Properties (1/2)|X
+| Property | الوصف |
+| `closed` | يُرجع قيمة منطقية: هل أُغلقت النافذة أم لا |
+| `document` | يُرجع كائن Document للنافذة |
+| `innerHeight` | يُرجع الارتفاع الداخلي لمنطقة محتوى النافذة |
+| `innerWidth` | يُرجع العرض الداخلي لمنطقة محتوى النافذة |
+| `location` | يُرجع كائن Location للنافذة: معلومات عن عنوان URL الحالي |
+| `name` | يضبط أو يُرجع اسم النافذة |
+| `navigator` | يُرجع كائن Navigator للنافذة (يحتوي معلومات عن المتصفح) |
+
+@S 40|Window Object - Properties (2/2)|X
+| Property | الوصف |
+| `outerHeight` | يُرجع الارتفاع الخارجي للنافذة، **شاملاً** أشرطة الأدوات/التمرير |
+| `outerWidth` | يُرجع العرض الخارجي للنافذة، شاملاً أشرطة الأدوات/التمرير |
+| `screen` | يُرجع كائن Screen للنافذة |
+| `screenX` | يُرجع الإحداثي الأفقي للنافذة بالنسبة للشاشة |
+| `screenY` | يُرجع الإحداثي الرأسي للنافذة بالنسبة للشاشة |
+>BW inner = منطقة المحتوى فقط، outer = النافذة كلها مع الأشرطة.
+
+@S 41|Window Object - Methods|IM
+| Method | الوصف |
+| `alert()` | يعرض نافذة تنبيه برسالة وزر OK |
+| `close()` | يغلق النافذة الحالية |
+| `confirm()` | يعرض مربع حوار برسالة وزرّي OK و Cancel |
+| `moveTo()` | ينقل النافذة إلى موضع محدد |
+| `moveBy()` | ينقل النافذة عدداً محدداً من البكسلات نسبةً إلى إحداثياتها الحالية |
+| `open()` | يفتح نافذة متصفح جديدة: `window.open(URL, name, specs, replace)` |
+| `print()` | يطبع محتوى النافذة الحالية |
+| `prompt()` | يعرض مربع حوار يطلب من الزائر إدخالاً |
+| `resizeTo()` | يغيّر حجم النافذة إلى عرض وارتفاع محددين |
+| `resizeBy()` | يغيّر حجم النافذة بمقدار محدد نسبةً إلى حجمها الحالي |
+| `scrollTo()` | يمرّر المستند إلى إحداثيات محددة: `window.scrollTo(xpos, ypos)` |
+| `scrollBy()` | يمرّر المستند بعدد محدد من البكسلات: `window.scrollBy(xnum, ynum)` |
+| `stop()` | يوقف تحميل النافذة |
+- الدالة `prompt()` تُرجع قيمة الإدخال **كسلسلة نصية (string)** إذا نقر المستخدم "OK".
+| المقارنة | ...To | ...By |
+| المعنى | إلى موضع/حجم **مطلق** | بمقدار **نسبي** للموضع/الحجم الحالي |
+| أمثلة | moveTo, resizeTo, scrollTo | moveBy, resizeBy, scrollBy |
+REF: lab4-q3=Lab 4 Q3 scrollBy
+
+@S 42|prompt example|IM
+```html
+<!DOCTYPE html><html>
+<body><script>
+var x= window.prompt();
+document.write(x);
+</script>
+</body></html>
+```
+~ تظهر نافذة إدخال؛ ما يكتبه المستخدم يُخزَّن في x كنص ثم يُطبع على الصفحة.
+
+@S 43|scrollBy example|IM
+```html
+<!DOCTYPE html>
+<html>
+<style>
+body {width: 5000px; height:5000px}
+button {position:fixed}
+</style>
+<body>
+<p>Look at the horizontal scrollbar to see the effect.</p>
+<button onclick="window.scrollBy(100, 0);">click me to scroll horizontally!</button>
+</body>
+</html>
+```
+- الصفحة عرضها 5000px فيظهر شريط تمرير أفقي، والزر `position:fixed` يبقى ثابتاً. كل نقرة تمرّر الصفحة 100px أفقياً.
+
+@S 44|scrollBy — result|ST
+IMG: صورتان: قبل النقر النص "Look at the horizontal scrollbar to see the effect." كاملاً، وبعد النقر انزاحت الصفحة أفقياً فظهر "ar to see the effect." بينما بقي الزر في مكانه.
+
+@S 45|The open(), close() and print() Methods|IM
+```html
+<!DOCTYPE html>
+<html>
+<body>
+<h1>The Window Object</h1>
+<h2>The open(), close() and print () Methods</h2>
+<button onclick="openWin()">Open "myWindow"</button>
+<button onclick="closeWin()">Close "myWindow"</button>
+<button onclick="PrintWin()">Print "myWindow"</button>
+<button onclick="window.print()">Print current window</button>
+<script>
+let myWindow;
+function openWin() {
+myWindow = window.open("", "", "width=600,height=600");
+}
+function closeWin() {
+myWindow.close();
+}
+function PrintWin() {
+myWindow.print();
+}
+</script>
+</body>
+</html>
+```
+- `window.open("", "", "width=600,height=600")` تفتح نافذة فارغة بحجم 600×600 وتُرجع مرجعاً لها نحفظه في myWindow.
+
+@S 46|open/close/print — result|ST
+IMG: المخرجات: العنوانان "The Window Object" و "The open() and close() Methods" وأربعة أزرار: Open "myWindow"، Close "myWindow"، Print "myWindow"، Print current window.
+
+@S 47|Error Reference|DS
+= try :: تعرّف كتلة كود للتنفيذ (للمحاولة).
+= catch :: تعرّف كتلة كود لمعالجة أي خطأ.
+= finally :: تعرّف كتلة كود تُنفَّذ **بغض النظر** عن النتيجة.
+= throw :: تعرّف خطأً مخصصاً (custom error).
+@D trycatch
+
+@S 48|Error Names|X
+| Error Name | الوصف |
+| `RangeError` | حدث رقم "خارج النطاق" |
+| `ReferenceError` | حدثت إشارة (مرجع) غير صالحة — مثل استخدام متغير غير موجود |
+| `SyntaxError` | حدث خطأ في الصياغة |
+| `TypeError` | حدث خطأ في النوع |
+| `URIError` | حدث خطأ في `encodeURI()` |
+
+@S 49|ReferenceError|WV
+- لا يمكنك استخدام قيمة متغير غير موجود:
+```html
+<p>You cannot use the value of a non-existing variable:</p>
+<p id="P1"></p>
+<script>
+let x = 5;
+try {
+x = y + 1;
+}
+catch(err) {
+document.getElementById("P1").innerHTML = err.name;
+}
+</script>
+```
+```out
+You cannot use the value of a non-existing variable:
+ReferenceError
+```
+- `err.name` يحتوي اسم الخطأ.
+
+@S 50|TypeError — Example 1: Accessing a Property of undefined|WV
+```html
+<p id="test"></p>
+<script>
+let x=10;
+try {  document.getElementById("demo").innerHTML =x;}
+catch(err) {
+document.getElementById("test").innerHTML = err.name;
+}</script>
+```
+- لا يوجد عنصر id="demo"، فمحاولة الوصول إلى `innerHTML` تسبب **TypeError**.
+```out
+TypeError
+```
+! الشريحة تقول إن `document.getElementById("demo")` "returns undefined". الصحيح تقنياً أن getElementById تُرجع **null** عندما لا تجد العنصر؛ والنتيجة (TypeError) صحيحة في الحالتين.
+
+@S 51|TypeError — Examples 2 and 3|WV
+- **المثال 2: استدعاء شيء ليس دالة** (Calling a Non-Function):
+```js
+let f = 42;
+f();
+// TypeError: f is not a function
+```
+- **المثال 3: تعديل خاصية للقراءة فقط** (Modifying a Read-Only Property):
+```html
+<p id="test"></p>
+<script>
+const x=10;
+try {  x=5;}
+catch(err) {
+document.getElementById("test").innerHTML = err.name;
+}</script>
+```
+```out
+TypeError
+```
+~ `const` لا يمكن إعادة إسناده؛ محاولة `x=5` ترمي TypeError (Assignment to constant variable).
+
+@S 52|Book Chapter / References|CA
+- Fundamentals of Web Development, 3rd edition — Randy Connolly, Ricardo Hoar, Pearson Education، الفصول 8–10.
+
+@S 53|THANK YOU|CA
+>CA راجع: جداول إيجاد العناصر (11، 13، 14)، NodeList مقابل HTMLCollection (16–17)، تغيير العناصر (18)، الإنشاء (23)، الأحداث (31–33)، window (39–41)، والأخطاء (47–51).

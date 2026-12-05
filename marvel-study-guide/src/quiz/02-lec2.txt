@@ -1,0 +1,38 @@
+#lec2
+MCQ: ما الصيغة المختصرة (shorthand) للون `#ffcc00`؟ | #fc00 | *#fc0 | #ffc | لا يمكن اختصاره || كل زوج متماثل يُختصر لحرف: ff→f، cc→c، 00→0. || lec2-s6
+MCQ: أي لون **لا يمكن** اختصاره؟ | #ff6600 | #33cc99 | *#ff6601 | #000000 || 01 ليسا حرفين متماثلين. || lec2-s6
+MCQ: القاعدة `p em { color: red; }` تطبق على: | كل p و كل em | *em الموجود داخل p فقط | p الموجود داخل em | أول em فقط || هذا descendant selector — المسافة تعني "داخل". || lec2-s9
+MCQ: أي محدد يطابق العنصر `<p id="extpara">`؟ | .extpara | *#extpara | p.extpara | [extpara] || # لمحدد ID، و . لمحدد class. || lec2-s11
+MCQ: القاعدة `input[type="text"]` مثال على: | Class selector | Grouping | *Attribute selector | Descendant selector || تطابق عناصر input التي type فيها text. || lec2-s15
+MCQ: في `h1, p { color: red; }` ماذا تعني الفاصلة؟ | p داخل h1 | *تطبيق القاعدة على h1 و p معاً | p بعد h1 | لا شيء || الفاصلة = تجميع المحددات (grouping). || lec2-s17
+MCQ: أي طريقة إدراج CSS لها **أعلى** أولوية؟ | External | Embedded | *Inline | كلها متساوية || الترتيب: Inline > Embedded > External. || lec2-s29
+MCQ: أي خاصيتين **إلزاميتان** في وسم `<link>` حسب الشريحة؟ | type و media | *rel و href | href و media | rel و type || rel و href إلزاميتان، و media اختيارية. || lec2-s24
+MCQ: div بحجم خط 30px وبداخله span بحجم 0.5em. ما حجم خط الـ span؟ | 0.5px | 30px | *15px | 60px || em نسبي لحجم خط العنصر: 0.5 × 30 = 15px. || lec2-s28
+MCQ: ما ترتيب طبقات box model من الداخل للخارج؟ | margin, border, padding, content | *content, padding, border, margin | content, border, padding, margin | padding, content, border, margin || المحتوى ثم الحشو ثم الحدود ثم الهامش. || lec2-s21
+MCQ: في الخاصية المختصرة `font` أي قيمتين إلزاميتان؟ | font-style و font-weight | *font-size و font-family | font-variant و font-size | font-weight و font-family || حسب الشريحة: font-size و font-family required. || lec2-s35
+MCQ: ما الترتيب الصحيح لحالات الروابط في CSS ليعمل hover و active؟ | hover, link, visited, active | *link, visited, hover, active | active, hover, visited, link | link, hover, visited, active || LoVe HAte: link, visited, hover, active. || lec2-s37
+MCQ: أي قيمة لـ font-variant تحوّل الأحرف إلى small caps؟ | italic | oblique | *small-caps | uppercase || font-variant: small-caps. || lec2-s32
+TF: محدد class يُكتب بالرمز #. | F || class بالنقطة (.)، و ID بالرمز #. || lec2-s10
+TF: القواعد في الملف الخارجي تأخذ أدنى أولوية. | T || External أدنى من Embedded و Inline. || lec2-s29
+TF: `1in = 96px = 2.54cm` حسب جدول الوحدات. | T || ومن ذلك `1px = 1/96th of 1in`. || lec2-s27
+TF: وحدة em وحدة مطلقة مثل px. | F || em نسبية لحجم خط العنصر. || lec2-s27
+TF: القيم الممكنة لـ font-weight تشمل bold و bolder و lighter و normal. | T || كما في شريحة Font Weight. || lec2-s34
+TF: الأنماط المدمجة (embedded) تُكتب داخل `<style>` في head. | T || Embedded CSS داخل وسم style. || lec2-s19
+TF: ملف CSS الخارجي يجب أن يبدأ بوسم `<style>`. | F || الملف الخارجي يحتوي القواعد فقط بلا وسوم HTML. || lec2-s23
+FC: ترتيب أولوية CSS || Inline > Embedded (style) > External (link) — I-E-E. || lec2-s29
+FC: محدد ID مقابل محدد class || #id لعنصر واحد فريد؛ .class لمجموعة عناصر. || lec2-s10
+FC: Descendant selector || `p em` = em الموجود داخل p. || lec2-s9
+FC: Shorthand hex || #ff6600 → #f60 (كل زوج متماثل يصبح حرفاً). || lec2-s6
+FC: em || وحدة نسبية = مضاعف حجم خط العنصر (0.5em من 30px = 15px). || lec2-s28
+FC: Box model || content ← padding ← border ← margin (من الداخل للخارج). || lec2-s21
+FC: `<link>` attributes || rel (إلزامي)، type، href (إلزامي)، media (اختياري: all, print, screen, speech). || lec2-s24
+FC: font shorthand || font: style variant weight size family؛ size و family إلزاميتان. || lec2-s35
+FC: Link pseudo-classes || :link غير مزار، :visited مزار، :hover تحت المؤشر، :active أثناء النقر. || lec2-s36
+FILL: أكمل لربط ملف CSS خارجي اسمه q1style.css. || html || <link ____="stylesheet" type="text/css" ____="q1style.css" /> || <link rel="stylesheet" type="text/css" href="q1style.css" /> || rel و href إلزاميتان. || lab2-q1c
+FILL: أكمل القاعدة لتطبيق خلفية زرقاء فاتحة على خلايا td التي لها class="right" فقط. || css || ____ {\n  background-color: lightblue;\n} || td.right || بلا مسافة بين td و .right. || lab2-q2
+FILL: أكمل لتظهر صورة الشعار في أعلى يمين الصفحة مرة واحدة. || css || body {\n  background-image: url('logo.png');\n  background-repeat: ____;\n  background-position: ____;\n} || background-repeat: no-repeat;\nbackground-position: top right; || من الحل الرسمي لـ Lab 2 Q2. || lab2-q2
+BUG: لماذا لا يظهر أي تنسيق؟ (ملف CSS اسمه q2style.css) || html || <link rel="stylesheet" type="text/css" href="q2styles.css" /> || اسم الملف في href (q2styles) لا يطابق اسم الملف الفعلي (q2style). || <link rel="stylesheet" type="text/css" href="q2style.css" /> || lab2-q2
+BUG: لماذا لا يعمل :hover؟ || css || a:hover {color: blue}\na:link {color: red}\na:visited {color: green} || hover يجب أن يأتي بعد link و visited. || a:link {color: red}\na:visited {color: green}\na:hover {color: blue}\na:active {color: pink} || lec2-s37
+BUG: لماذا لا يؤثر z-index؟ || css || #blue { background: blue; top: 290px; left: 80px; z-index: 3; } || z-index و top/left تعمل فقط مع عنصر مُموضع (positioned). || #blue { background: blue; position: absolute; top: 290px; left: 80px; z-index: 3; } || lab2-q3
+PRAC: اكتب "Hello World" بخط Times New Roman حجم 20px عريض أخضر مع ظل رمادي 2px يمين و 2px أسفل باستخدام embedded CSS. || html || <!doctype html>\n<html>\n<head>\n<title>Lab 2 Q1 b</title>\n<style>\n#embpara {\n  font-family: 'times new roman';\n  font-size: 20px;\n  font-weight: bold;\n  color: green;\n  text-shadow: 2px 2px 8px Gray;\n}\n</style>\n</head>\n<body>\n<p id="embpara">Hello World</p>\n</body>\n</html> || هذا الحل الرسمي (بعد حذف `<body>` المكرر). || lab2-q1b
+PRAC: اكتب ثلاثة صناديق متداخلة 200×200، كل منها بحدود ولون مختلف، بحيث يكون الأخضر في الأعلى. || html || <style>\n.box { width:200px; height:200px; position:absolute; }\n#blue  { background:blue;  border:5px dotted black; top:290px; left:80px;  z-index:1; }\n#red   { background:red;   border:5px dashed black; top:310px; left:110px; z-index:2; }\n#green { background:green; border:5px solid black;  top:340px; left:140px; z-index:3; }\n</style>\n<div class="box" id="red"></div>\n<div class="box" id="blue"></div>\n<div class="box" id="green"></div> || تعديل مُولَّد على الحل الرسمي: عكسنا قيم z-index ليصبح الأخضر (3) في الأعلى. || lab2-q3

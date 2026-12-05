@@ -1,0 +1,352 @@
+id: lab2
+kind: lab
+badge: LAB 2 • DANGER ROOM
+short: Lab2 CSS
+en: Lab 2: CSS
+ar: المعمل 2: CSS
+file: lab2_CSS.docx + Lab2_CSS.pdf (الحل الرسمي) + Css_styles.docx (ملخص المراجع)
+hero: ST
+c1: #0b4fa8
+c2: #2a7de1
+tag: ستورم تتحكم في الطقس… والأنماط: Hello World بثلاث طرق (inline/embedded/external)، نموذج تسجيل بتنسيق خارجي، وثلاث صناديق متداخلة بـ z-index.
+---
+@H أهداف المعمل وأدواته
+- **الهدف:** تطبيق طرق إدراج CSS الثلاث (inline و embedded و external)، خصائص الخطوط والظلال، الحدود والهوامش والحشو، الخلفيات، التموضع (position) و z-index.
+- **الأدوات:** محرر نصوص + متصفح. في السؤال 1(c) والسؤال 2 ستحتاج **ملفين**: ملف HTML وملف CSS في **نفس المجلد**.
+- **مصادر الحل:** الحل الرسمي في `Lab2_CSS.pdf` (صور كود). ملف `Css_styles.docx` ملخص مرجعي للخصائص — معروض كاملاً في القسم الأخير.
+REF: lec2-s18=CSS inclusion
+
+@Q 1|Question 1 — "Hello World" with inline, embedded and external CSS|ST
+SRC: lab2_CSS.docx — Question 1
+EN: Create a webpage which displays "Hello World" with font size 20 pixels, bold format, in "Times New Roman" font and green in color and add a text shadow (position: 2px to the right and 2px to the bottom ; color: gray) using
+EN: a. inline CSS   b. embedded CSS   c. external CSS.
+**الترجمة:** أنشئ صفحة ويب تعرض "Hello World" بحجم خط 20 بكسل، وبتنسيق عريض (bold)، وبخط "Times New Roman"، وباللون الأخضر، وأضف ظلاً للنص (الموضع: 2px إلى اليمين و 2px إلى الأسفل؛ اللون: رمادي) باستخدام:
+- (a) CSS مضمّن (inline)
+- (b) CSS مدمج (embedded)
+- (c) CSS خارجي (external)
+?? المطلوب: نفس التنسيق الخمسي (font-family, font-size, font-weight, color, text-shadow) مكتوباً بثلاث طرق مختلفة.
+| الخاصية | القيمة | المعنى |
+| `font-family` | 'times new roman' | نوع الخط |
+| `font-size` | 20px | حجم الخط |
+| `font-weight` | bold | عريض |
+| `color` | green | لون النص |
+| `text-shadow` | 2px 2px 8px Gray | إزاحة أفقية 2px، رأسية 2px، تمويه 8px، لون رمادي |
+>BW الفرق بين الطرق الثلاث هو **مكان** كتابة القواعد فقط: داخل الوسم (style=) أم داخل `<style>` في head أم في ملف `.css` مستقل مربوط بـ `<link>`.
+
+@Q 1a|Question 1 (a) — inline CSS|ST
+SRC: Lab2_CSS.pdf — Question 1 (a)
+```html الحل الرسمي — Q1 (a)
+<html>
+    <head>
+        <title> Lab 2 CSS Q1 - a - Your name </title>
+
+    </head>
+    <body>
+
+        <p style="font-family:'times new roman';font-size:20px;
+        font-weight:bold;color:green;text-shadow: 2px 2px 8px Gray;">
+        Hello World</p>
+
+
+    </body>
+</html>
+```
+- الخاصية `style` داخل وسم `<p>` نفسه. التصريحات مفصولة بـ `;`.
+- لاحظ استخدام علامات تنصيص **مفردة** حول اسم الخط `'times new roman'` لأن قيمة style كلها محاطة بعلامات **مزدوجة**.
+IMG: السطر الأول في صورة الحل الرسمي مقصوص (يبدو أنه `<!doctype html>`).
+```out
+Hello World   ← أخضر، عريض، 20px، Times New Roman، مع ظل رمادي ضبابي أسفل-يمين
+```
+! السؤال يحدد موضع الظل ولونه فقط (2px يمين، 2px أسفل، رمادي) ولا يذكر التمويه، والحل الرسمي يضيف تمويهاً **8px**. كلا الشكلين `2px 2px Gray` و `2px 2px 8px Gray` صحيح نحوياً.
+XX `style="font-family:"times new roman""` بعلامات مزدوجة داخل مزدوجة يُنهي قيمة الخاصية مبكراً.
+REF: lec2-s22=Inline CSS, lec2-s31=Font Family, lec2-s33=Font size, lec2-s34=Font Weight
+
+@Q 1b|Question 1 (b) — embedded CSS|ST
+SRC: Lab2_CSS.pdf — Question 1 (b)
+```html الحل الرسمي — Q1 (b)
+<!doctype html>
+<html>
+    <head>
+        <title> Lab 2 CSS Q1 -b - Your name </title>
+        <style>
+            #embpara <!-- you can also here use p tag as a selector -->
+            {
+                font-family:'times new roman';
+                font-size:20px;
+                font-weight:bold;
+                color:green;
+                text-shadow: 2px 2px 8px Gray;
+            }
+        </style>
+
+    </head>
+    <body>
+
+    <body>
+        <p id="embpara">Hello World</p>
+    </body>
+
+</html>
+```
+- `<style>` داخل head، والمحدِّد `#embpara` محدّد ID يطابق `<p id="embpara">`.
+- التعليق يقول: يمكنك أيضاً استخدام وسم p كمحدّد (type selector) بدلاً من الـ id.
+! في الحل الرسمي يوجد وسم `<body>` **مكرر مرتين** (واحد مفتوح بلا إغلاق). المتصفح يتجاهل التكرار، لكنه خطأ في البنية.
+! التعليق `<!-- … -->` داخل `<style>` ليس تعليق CSS. التعليق الصحيح داخل CSS هو `/* … */`. يعمل هنا بالصدفة لأن المتصفحات تتجاهل `<!--` و `-->` في CSS، لكن الأسلم استخدام `/* */`.
+REF: lec2-s19=Embedded CSS, lec2-s11=ID Selectors
+
+@Q 1c|Question 1 (c) — external CSS (two files)|IM
+SRC: Lab2_CSS.pdf — Question 1 (c)
+- **ملفان:** `q1c.html` (اسم مقترح) و `q1style.css` في نفس المجلد.
+```html الحل الرسمي — Q1 (c) — HTML document
+<!doctype html>
+<html>
+    <head>
+        <title> Lab 2 CSS Q1 -c - Your name </title>
+        <link rel="stylesheet" type="text/css" href="q1style.css" />
+
+    </head>
+
+    <body>
+        <p id="extpara">Hello World</p>
+    </body>
+
+</html>
+```
+```css الحل الرسمي — CSS file (q1style.css)
+#extpara
+{
+    font-family:'times new roman';
+    font-size:20px;
+    font-weight:bold;
+    color:green;
+    text-shadow: 2px 2px 8px Gray;
+}
+```
+>> أنشئ مجلداً واحفظ فيه الملفين.
+>> اسم الملف في `href="q1style.css"` يجب أن يطابق اسم ملف CSS حرفياً.
+>> افتح ملف HTML في المتصفح.
+- `<link rel="stylesheet" type="text/css" href="…">` يربط ملف الأنماط الخارجي. ملف CSS **لا يحتوي** وسوم `<style>`.
+XX كتابة `<style>…</style>` داخل ملف .css الخارجي خطأ — الملف يحتوي القواعد فقط.
+XX إذا لم يظهر التنسيق: تأكد من المسار والامتداد (أحياناً يحفظ Notepad الملف باسم q1style.css.txt).
+REF: lec2-s23=External CSS, lec2-s24=link attributes, lec2-s25=External CSS example
+
+@Q 2|Question 2 — Registration form styled with external CSS|ST
+SRC: lab2_CSS.docx — Question 2
+EN: Create a webpage to manage personal details like name and email using tables and other suitable HTML tags. Apply the following style information using external CSS.
+**الترجمة:** أنشئ صفحة ويب لإدارة البيانات الشخصية مثل الاسم والبريد الإلكتروني باستخدام الجداول ووسوم HTML مناسبة أخرى. طبّق معلومات التنسيق التالية باستخدام CSS خارجي.
+IMG: صورة توضيحية: مربع "Registration Form" بحدود زرقاء، جدول فيه Name: و Email ID: بخلفية زرقاء فاتحة، زرا Register و Clear، وشعار الكلية في أعلى يمين الصفحة، مع أسهم تشير إلى صناديق المتطلبات.
+@H المتطلبات (من صناديق الصورة)
+- **Heading with size 3 (h3)** — عنوان من الحجم 3:
+-- Border (color: blue; width: 3px; style: dashed) — حدود زرقاء بعرض 3px **متقطعة**
+-- Width equals 150px — العرض 150px
+-- Height equals 20px — الارتفاع 20px
+-- Padding for all directions equals 10 px — الحشو 10px من كل الجهات
+-- Margin for all directions equals 10px — الهامش 10px من كل الجهات
+- **for the left side cells in the table which contains field names** — للخلايا اليسرى في الجدول التي تحتوي أسماء الحقول:
+-- Align all the field names to center in the table — توسيط أسماء الحقول
+-- Make text underlined — وضع خط تحت النص
+-- Apply light blue as background color — خلفية زرقاء فاتحة
+- **Display your college logo as background image in the top right position of the web page** — اعرض شعار كليتك كصورة خلفية في أعلى يمين الصفحة.
+```html الحل الرسمي — Q2 — HTML document
+<!doctype html>
+<html>
+    <head>
+        <title> Lab 2 CSS Question 2 - Anfal </title>
+        <link  rel="stylesheet" type="text/css" href="q2styles.css"      />
+    </head>
+    <body>
+        <h3 id="heading"> Registration Form </h3>
+        <form>
+            <table>
+            <tr>
+                <td class="right">Name:</td>
+                <td><input type="text" name="fname"/> </td>
+            </tr>
+
+            <tr>
+                <td class="right">Email ID </td>
+                <td><input type="email" name="myemail" />  </td>
+            </tr>
+
+            <tr>
+                <td class="right"> </td>
+                <td>
+                    <input  type="submit" value="Register" />
+                    <input type="reset" value="Clear" />
+                </td>
+
+            </tr>
+            </table>
+
+        </form>
+
+    </body>
+</html>
+```
+```css الحل الرسمي — CSS file (q2style.css)
+#heading{
+border:3px solid blue;
+width:150px;
+height:20px;
+margin:10px;
+padding:10px;
+
+}
+
+td.right
+{
+    text-align: center;
+    text-decoration:underline;
+    background-color: lightblue;
+}
+
+body
+{
+
+    background-image: url('logo.png');
+    background-repeat: no-repeat;
+    background-position: top right;
+}
+```
+@H شرح سطر بسطر
+- `#heading` يطابق `<h3 id="heading">`. `border:3px solid blue` اختصار (shorthand) للعرض والنمط واللون.
+- `td.right` يعني: عناصر td **التي لها** class="right" فقط (الخلايا اليسرى التي فيها أسماء الحقول).
+- `text-decoration:underline` يضع خطاً تحت النص (انظر ملخص Css_styles في الأسفل).
+- `background-image: url('logo.png')` صورة الخلفية؛ `no-repeat` يمنع تكرارها؛ `top right` يضعها أعلى اليمين.
+! السؤال يطلب حدوداً **dashed** (متقطعة)، والحل الرسمي يكتب `border:3px solid blue` (متصلة). المطابق للسؤال: `border:3px dashed blue;`.
+! ملف HTML يربط `href="q2styles.css"` (بحرف s)، بينما عنوان ملف CSS في الحل "q2style.css" (بدون s). يجب أن يتطابق الاسمان وإلا لن يُطبّق أي تنسيق.
+! الكلاس اسمه `right` بينما الخلايا المقصودة هي **اليسرى** (left side cells) — الاسم لا يؤثر على العمل، لكنه مربك.
+! الخلية الثالثة `<td class="right"> </td>` فارغة لكنها تأخذ الخلفية الزرقاء الفاتحة أيضاً (تظهر في صورة السؤال كذلك).
+XX `td .right` (بمسافة) = عنصر بكلاس right **داخل** td — مختلف تماماً عن `td.right`.
+REF: lec2-s10=Class Selectors, lec2-s11=ID Selectors, lec2-s21=Box model, lec2-s23=External CSS
+
+@Q 3|Question 3 — Three overlapping boxes with z-index|SW
+SRC: lab2_CSS.docx — Question 3
+EN: Create three overlapping boxes using the div element and z-index attribute in an embedded style sheet. Change the value of the z-index to see the effect. Each box should have different border and background color.
+**الترجمة:** أنشئ ثلاثة صناديق متداخلة باستخدام العنصر div والخاصية z-index في ورقة أنماط مدمجة (embedded). غيّر قيمة z-index لترى التأثير. يجب أن يكون لكل صندوق حدود ولون خلفية مختلفان.
+IMG: صورة السؤال: ثلاثة مربعات متداخلة — أزرق في الأعلى، ثم أحمر تحته مزاحاً قليلاً، ثم أخضر في الأسفل.
+```html الحل الرسمي — Q3
+<!doctype html>
+<html>
+    <head>
+        <title>Lab 2 CSS Question 3 </title>
+        <style>
+            .box{
+                width:200px;
+                height:200px;
+            }
+            #blue{
+                background:blue;
+                border:5px dotted black;
+                position:absolute;
+                top:290px;
+                left:80px;
+                z-index:3;
+
+            }
+
+            #red{
+                background:red;
+                border:5px dashed black;
+                position:absolute;
+                top:310px;
+                left:110px;
+                z-index:2;
+
+            }
+
+            #green{
+                background:green;
+                border:5px solid black;
+                position:absolute;
+                top:340px;
+                left:140px;
+                z-index:1;
+
+            }
+
+        </style>
+    </head>
+    <body>
+        <div class="box" id="red"></div>
+        <div class="box" id="blue"></div>
+        <div class="box" id="green"></div>
+
+    </body>
+</html>
+```
+| الصندوق | z-index | الحدود | top / left | الترتيب الظاهر |
+| blue | 3 | 5px dotted | 290 / 80 | في الأعلى (فوق الكل) |
+| red | 2 | 5px dashed | 310 / 110 | في الوسط |
+| green | 1 | 5px solid | 340 / 140 | في الأسفل |
+@H لماذا يظهر الأزرق فوق رغم أنه الثاني في الكود؟
+- بدون z-index، العنصر **المتأخر في الكود** يظهر فوق. لكن z-index يتجاوز ترتيب الكود: **القيمة الأعلى فوق**.
+- z-index يعمل فقط مع العناصر **المُموضعة** (positioned) — هنا `position:absolute`.
+- `position:absolute` + top/left: كل صندوق يوضع في إحداثيات محددة من أعلى ويسار الحاوية (هنا الصفحة)، فيتداخل مع الآخرين بإزاحة 30px تقريباً.
+>SW غيّر z-index الأخضر إلى 4 وأعد التحميل… سيقفز الأخضر فوق الجميع! هذا ما يطلبه السؤال "Change the value of the z-index to see the effect".
+! صورة الحل الرسمي يظهر فيها السطر الأول `!doctype html>` والثاني `html>` مقصوصين من اليسار (الصورة مقطوعة)؛ الأصل `<!doctype html>` و `<html>`.
+! كلمة "z-index attribute" في السؤال: z-index **خاصية CSS** (property) وليست خاصية HTML (attribute).
+XX نسيان `position` يجعل z-index و top/left بلا أي تأثير.
+
+@Q 4|Css_styles reference — Borders, margin and padding (Lab 2)|BW
+SRC: Css_styles.docx
+EN: Borders, margin and padding (Lab 2)
+- `border-style`: القيم يمكن أن تكون **solid, dotted, dashed, double, groove, ridge, inset, outset**.
+IMG: صورة توضح شكل كل نمط من أنماط الحدود الثمانية.
+- `border-color` — لون الحدود.
+- `border-width` — عرض الحدود.
+- `border`: خاصية مختصرة (shorthand) للخصائص الفردية: border-width، و border-style (**إلزامية** required)، و border-color.
+```css
+border: 5px solid red;
+```
+@H Margin
+- خاصية **margin** تحدد هامشاً (مساحة) **خارج** الحدود:
+-- **قيمة واحدة** = الاتجاهات الأربعة متساوية.
+-- **قيمتان**: الأولى للأعلى والأسفل، الثانية لليسار واليمين.
+@H Padding
+- **padding** يحدد المسافة بين النص والحدود (داخل الحدود).
+@D boxmodel
+REF: lec2-s21=Box model
+
+@Q 5|Css_styles reference — Texts|ST
+SRC: Css_styles.docx — Texts (lecture 2) + Texts (Lab 2)
+@H Texts (lecture 2)
+| الخاصية | التأثير |
+| `text-transform: capitalize` | يحوّل أول حرف من كل كلمة إلى حرف كبير |
+| `text-transform: uppercase` | يحوّل كل النص إلى أحرف كبيرة |
+| `text-transform: lowercase` | يحوّل كل النص إلى أحرف صغيرة |
+| `text-transform: none` | بدون تحويل |
+| `text-align` | محاذاة النص داخل العنصر (left, right, center, justify) |
+@H Texts (Lab 2) — text-decoration
+| القيمة | التأثير |
+| `underline` | خط يُرسم **تحت** النص |
+| `overline` | خط يُرسم **فوق** النص |
+| `line-through` | خط يمر **في منتصف** النص |
+| `none` | بلا خط — يُستخدم مثلاً لحذف الخط الذي يظهر افتراضياً تحت الروابط |
+@H text-shadow و box-shadow
+```css
+text-shadow: horizontal-shadow vertical-shadow blur-radius color;
+/* example: */
+text-shadow: 25px 30px 50px dimgrey;
+```
+- **القيم السالبة مسموحة** للإزاحة الأفقية والرأسية (سالب أفقي = يسار، سالب رأسي = أعلى).
+- `box-shadow` بنفس الصياغة لكنه يظلل **الصندوق** كاملاً لا النص.
+! ملف Css_styles يضع text-transform تحت عنوان "Texts (lecture 2)"، لكن شرائح المحاضرة 2 المرفقة لا تحتوي شريحة عن text-transform (تحتوي الخطوط والروابط). نقلناها كما وردت في الملف.
+REF: lec2-s36=Links (text-decoration)
+
+@Q 6|Css_styles reference — Background and Positions|SW
+SRC: Css_styles.docx — Background (Lab 2) + Positions (lab 2)
+@H Background (Lab 2)
+| الخاصية | الشرح |
+| `background` | مع قيمة لون |
+| `background-image:url('URL')` | رابط الصورة؛ لأكثر من صورة افصل الروابط بفاصلة |
+| `background-repeat` | repeat أو no-repeat |
+| `background-position: value;` | القيمة مثلاً left top |
+@H Positions (lab 2)
+| القيمة | الشرح |
+| `position: relative` | يتموضع العنصر **نسبةً إلى موضعه الطبيعي** |
+| `position: fixed` | يبقى **دائماً في نفس المكان** حتى لو مُرّرت الصفحة |
+| `position: absolute` | يتموضع نسبةً إلى **أقرب أب متموضع** (positioned parent / container) |
+- **z-index**: القيمة الأعلى = العنصر في الأعلى (فوق غيره).
+>DP حيلة للحفظ: relative = "نسبة لنفسي"، absolute = "نسبة لأبي المتموضع"، fixed = "مسمار في الشاشة"!
+REF: lab2-q3=Q3 z-index

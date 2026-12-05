@@ -1,0 +1,763 @@
+id: lec6
+kind: lecture
+badge: LECTURE 6 • ISSUE #06
+short: L6 PHP
+en: Lecture 6: Server Scripting PHP
+ar: المحاضرة 6: البرمجة من جهة الخادم — PHP
+file: Chap6_Server_Scripting.pptx
+hero: BE
+c1: #2b4fc9
+c2: #5d7fe8
+tag: مختبر بيست العلمي على الخادم: صياغة PHP، أنواع البيانات والتحويل، المصفوفات، مقارنة النصوص، التعابير النمطية، معالجة النماذج، ملفات تعريف الارتباط، وقراءة قاعدة بيانات MySQL. (71 شريحة)
+---
+@S 1|Faculty of Computer and Information Sciences|X
+كلية علوم الحاسب والمعلومات — قسم تقنية المعلومات. شريحة غلاف.
+
+@S 2|Web Systems and Technologies — IT 481 T — Lecture 6: Server Scripting PHP|X
+المحاضرة السادسة: **البرمجة من جهة الخادم بلغة PHP** (Server Scripting PHP).
+
+@S 3|Overview|ST
+@D server
+IMG: الشريحة صورة فقط: حاسوب العميل يرسل Request عبر Internet ويستقبل Response؛ على الخادم (Server) توجد APIs، وبرمجيات جهة الخادم (server-side software: scripts & frameworks) التي تعالج الطلبات وتسحب ما تحتاجه من قاعدة البيانات (Database). نص الصورة: "server-side scripts process requests and pull what they need from the database" و "APIs structure how data is exchanged between a database and any software accessing it."
+
+@S 4|Client-side scripting|BW
+- **البرمجة من جهة العميل** (Client-side scripting) تُنفَّذ على **حاسوب العميل** داخل المتصفح.
+- يمكن استخدامها لجعل الصفحات أكثر تفاعلية، أو **للتحقق من بيانات النموذج قبل إرسالها** إلى الخادم.
+- سكربتات جهة الخادم (Server-side scripts) تُنفَّذ على **خادم الويب**.
+- يمكن استخدام البرمجة من جهة الخادم لمعالجة معلومات النماذج المرسلة من العميل، أو الاستعلام عن قاعدة بيانات على الخادم أو تحديثها.
+| المقارنة | Client-side (مثل JavaScript) | Server-side (مثل PHP) |
+| مكان التنفيذ | المتصفح على حاسوب العميل | خادم الويب |
+| الاستخدام | التفاعلية، التحقق قبل الإرسال | معالجة النماذج، الاستعلام عن قاعدة البيانات وتحديثها |
+REF: lec3-s4=JS advantages
+
+@S 5|Let’s ask AI assistant!|BE
+IMG: لقطة من مساعد ذكاء اصطناعي (Poe Assistant) تعدّد لغات البرمجة الشائعة لتعليم البرمجة من جهة الخادم.
+| # | اللغة | ما ورد في الصورة |
+| 1 | PHP | واسعة الاستخدام في تطوير الويب، لغة سكربت من جهة الخادم سهلة التعلم وتتكامل مع قواعد البيانات. |
+| 2 | Python | معروفة بالبساطة والوضوح، تُستخدم غالباً مع أطر مثل Django و Flask. |
+| 3 | Node.js (JavaScript) | بيئة تتيح استخدام JavaScript على الخادم، شائعة لتطوير الـ full-stack. |
+| 4 | Ruby | مع إطار Ruby on Rails، معروفة بمبدأ "convention over configuration". |
+| 5 | Java | تُدرّس غالباً في المقررات التقليدية، تُستخدم في تطبيقات المؤسسات مع أطر مثل Spring. |
+| 6 | C# | تُستخدم مع إطار ASP.NET، شائعة في البيئات التي تعتمد تقنيات Microsoft. |
+- خلاصة الصورة: اختيرت هذه اللغات لأهميتها في الصناعة وسهولة التعلم ودعم المجتمع، ما يجعلها مناسبة للأغراض الأكاديمية.
+
+@S 6|PHP: Introduction|BE
+- **PHP**: لغة سكربت من جهة الخادم، أنشأها **Rasmus Lerdorf**.
+- في **1995** أطلقها Lerdorf كحزمة باسم "Personal Home Page Tools".
+- في **1997** صدرت PHP 3 بعد إعادة كتابة جوهرية، ما أدى إلى زيادة كبيرة في الأداء وانفجار في استخدام PHP.
+- الإصدار الحالي **8.1 / سبتمبر 2022** (حسب الشريحة).
+- PHP بديل **مجاني** وواسع الاستخدام وفعّال لمنافسين مثل ASP من Microsoft.
+= PHP :: لغة سكربت من جهة الخادم أنشأها Rasmus Lerdorf (1995: Personal Home Page Tools).
+
+@S 7|PHP: Introduction (cont.)|BE
+- PHP تقنية **مفتوحة المصدر** (open-source).
+- PHP **مستقلة عن المنصة** (platform independent): توجد تطبيقات لها على كل أنظمة UNIX و Linux و Mac و Windows الرئيسية.
+- تدعم PHP قواعد بيانات كثيرة، منها **MySQL**.
+- يُضمَّن كود PHP **مباشرة** في المستندات النصية مثل HTML.
+- السكربتات **يفسّرها الخادم** قبل تسليمها إلى العميل.
+- أسماء ملفات سكربت PHP تنتهي بـ **.php**.
+
+@S 8|PHP Syntax|IM
+- يُدرج كود PHP بين المحدِّدين `<?php` و `?>`، ويمكن وضعه في أي مكان من مستند HTML.
+- كل المتغيرات تُسبق بالرمز **$**، وتُنشأ عندما يصادفها مفسّر PHP **لأول مرة**.
+- أسماء المتغيرات في PHP **حساسة لحالة الأحرف** (case sensitive).
+- مثل JavaScript، متغيرات PHP **ضعيفة الأنواع** (loosely typed).
+- يمكن أن تحتوي أنواع بيانات مختلفة (مثل integers أو doubles أو strings) في أوقات مختلفة.
+XX `$Name` و `$name` متغيران مختلفان في PHP.
+
+@S 9|PHP Syntax (cont.)|WV
+- **نسيان إنهاء الجملة بفاصلة منقوطة (;) خطأ صياغي** (syntax error).
+- **عامل الربط/الدمج** (concatenation operator) هو النقطة `.`، ويدمج عدة سلاسل في نفس جملة print.
+- كل العمليات تُنفَّذ على الخادم **قبل** إرسال مستند HTML إلى العميل.
+- عند عرض مصدر مستند PHP في المتصفح، ستجد أن الكود المرسل للعميل **لا يحتوي أي كود PHP**.
+XX في JavaScript الدمج بـ `+`، أما في PHP فبالنقطة `.`.
+
+@S 10|Simple PHP Program|IM
+```php
+<html lang="en">
+<?php
+$name = "Noha"; // declaration and initialization
+?>
+<head>
+<meta charset = "utf-8">
+<title>Simple PHP document</title>
+</head>
+<body>
+<h1> <?php print( "Welcome to PHP, $name! Today is" .date("l jS \of F Y") ); ?> </h1>
+</body>
+</html>
+```
+- داخل علامتي التنصيص المزدوجتين يُستبدل `$name` بقيمته تلقائياً.
+- `date("l jS \of F Y")` تُرجع التاريخ بصيغة مثل: Saturday 28th of September 2019.
+
+@S 11|When displaying the source|ST
+IMG: لقطة "view-source" في المتصفح لملف PHP المعالَج: يظهر HTML فقط، والسطر `<h1>Welcome to PHP, Noha! Today is Saturday 28th of September 2019</h1>` بدون أي كود PHP، مع سهم يشير إليه.
+```out
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset = "utf-8">
+<title>Simple PHP document</title>
+</head>
+<body>
+<h1>Welcome to PHP, Noha! Today is Saturday 28th of September 2019</h1>
+</body>
+</html>
+```
+>BE هذا دليل عملي على الشريحة 9: الخادم يُرسل النتيجة فقط، والكود يبقى على الخادم.
+
+@S 12|Data types|X
+| Type | الوصف |
+| `integer` | أعداد صحيحة (Whole numbers) |
+| `float`, `double` | أعداد حقيقية (Real numbers) |
+| `string` | نص بين علامتي تنصيص مفردتين (' ') أو مزدوجتين (" ") |
+| `boolean` | true أو false |
+| `array` | مجموعة من العناصر (Group of elements) |
+| `object` | مجموعة من البيانات والدوال المترابطة |
+| `NULL` | لا قيمة (No value) |
+
+@S 13|Converting Between Data Types|BW
+- قد يكون التحويل بين أنواع البيانات ضرورياً عند إجراء عمليات حسابية على المتغيرات.
+- يمكن إجراء تحويلات النوع باستخدام الدالة **settype**.
+- الدالة `settype` تأخذ **وسيطين**: المتغير المراد تغيير نوعه، والنوع الجديد.
+- خيار آخر للتحويل هو **التحويل القسري** (casting).
+- الـ Casting **لا يغيّر محتوى المتغير**؛ بل ينشئ **نسخة مؤقتة** من قيمة المتغير في الذاكرة.
+= settype() :: دالة تغيّر نوع المتغير نفسه (ومحتواه) بشكل دائم: settype($var, "type").
+= Casting :: تحويل مؤقت مثل (double) $var ينشئ نسخة مؤقتة دون تغيير المتغير الأصلي.
+
+@S 14|Converting Between Data Types (cont.)|BB
+- مع الـ Cast: نوع المتغير وقيمته **يبقيان دون تغيير** حتى بعد تحويله عدة مرات.
+```php
+$testString = "3.5 seconds";
+settype( $testString, "double" );
+settype( $testString, "integer" );
+settype( $testString, "string" );
+$data = "98.6 degrees";
+print( "<p>Using type casting instead: as a double: "
+. (double) $data ."</p>" ;
+print( "<p >After casting: $data is a " . gettype( $data ). "</p>" );
+```
+- باستخدام settype، إعادة المتغير إلى string ينتج عنها **فقدان بيانات** (loss of data).
+- الـ Casting يُبقي نوع المتغير وقيمته **دون تغيير**.
+>BB تتبّع settype: "3.5 seconds" → double **3.5** → integer **3** → string **"3"**. ضاعت كلمة seconds وضاع الكسر .5.
+| المقارنة | settype | Casting |
+| يغيّر المتغير الأصلي؟ | نعم، دائماً | لا، نسخة مؤقتة |
+| فقدان البيانات | ممكن (3.5 seconds → "3") | لا يحدث للمتغير الأصلي |
+| الصيغة | `settype($x, "double")` | `(double) $x` |
+! في الشريحة سطر print الأول ينقصه قوس الإغلاق `)` قبل `;` — أي `print( "..." . (double) $data ."</p>" ;` ← الصحيح `... ."</p>" );`.
+REF: lab5-q2=Lab 5 Ex2 settype vs casting
+
+@S 15|Global and Local Variables|IM
+```php
+<?php
+$x = 5;
+$y = 10;
+//You can use global variables inside a function if the key //word global is used.
+function myTest() {
+    global $x, $y;
+    $y = $x + $y;
+}
+myTest();
+echo $y; // outputs 15
+?>
+```
+- يمكن استخدام المتغيرات العامة داخل دالة إذا استُخدمت الكلمة المفتاحية **global**.
+XX بدون `global $x, $y;` ستكون $x و $y داخل الدالة متغيرات محلية جديدة فارغة، ولن تتغيّر $y العامة.
+REF: lec3-s16=JS variable scope
+
+@S 16|PHP Operators|BB
+| Operator | Name | Example | Result |
+| `+` | Addition | `$x + $y` | مجموع $x و $y |
+| `-` | Subtraction | `$x - $y` | الفرق |
+| `*` | Multiplication | `$x * $y` | حاصل الضرب |
+| `/` | Division | `$x / $y` | ناتج القسمة |
+| `%` | Modulus | `$x % $y` | باقي قسمة $x على $y |
+| `**` | Exponentiation | `$x ** $y` | رفع $x للأس $y |
+>BB `2 ** 3` = 8. هذا العامل غير موجود في جدول JavaScript في المحاضرة 3.
+
+@S 17|PHP Comparison Operators (1/2)|BW
+| Operator | Name | Example | Result |
+| `==` | Equal | `$x == $y` | true إذا كانت $x تساوي $y |
+| `===` | Identical | `$x === $y` | true إذا تساوتا **وكانتا من نفس النوع** |
+| `!=` | Not equal | `$x != $y` | true إذا لم تتساويا |
+| `<>` | Not equal | `$x <> $y` | true إذا لم تتساويا |
+| `!==` | Not identical | `$x !== $y` | true إذا لم تتساويا **أو** لم تكونا من نفس النوع |
+| `>` | Greater than | `$x > $y` | true إذا كانت $x أكبر |
+>BW `50 == "50"` → true، أما `50 === "50"` → false لأن الأول integer والثاني string.
+REF: lab5-q1=Lab 5 Ex1 (=== between 50 and "50")
+
+@S 18|PHP Comparison Operators (2/2)|BW
+| Operator | Name | Example | Result |
+| `<` | Less than | `$x < $y` | true إذا كانت $x أصغر |
+| `>=` | Greater than or equal to | `$x >= $y` | true إذا كانت أكبر أو تساوي |
+| `<=` | Less than or equal to | `$x <= $y` | true إذا كانت أصغر أو تساوي |
+| `<=>` | Spaceship | `$x <=> $y` | يُرجع عدداً **أقل من أو يساوي أو أكبر من صفر** حسب كون $x أصغر من أو تساوي أو أكبر من $y |
+
+@S 19|Initializing and Manipulating Arrays|IM
+- أسماء المصفوفات، كبقية المتغيرات، تبدأ بالرمز $.
+- على عكس لغات برمجة أخرى، إذا أُسندت قيمة لعنصر في مصفوفة **غير موجودة**، فإن المصفوفة **تُنشأ**.
+```php
+<?php
+$first[ 0 ] = "zero";
+$first[ 1 ] = "one";
+$first[ 2 ] = "two";
+print (gettype ($first[0] ) );
+print($first[ 1 ] <=>$first[ 2 ] ); ?>
+```
+{{sol المخرجات (مستنتجة وتم التحقق منها بتشغيل PHP)
+```out
+string-1
+```
+`gettype($first[0])` يطبع string. ثم "one" <=> "two": الحرف o يسبق t أبجدياً، فالنتيجة -1. يُطبعان متلاصقين.
+}}
+
+@S 20|Initializing and Manipulating Arrays (cont.)|IM
+- جملة for تطبع قيمة كل عنصر.
+- الدالة **count** تُرجع العدد الكلي للعناصر في المصفوفة.
+```php
+for ( $i = 0; $i < count( $first ); ++$i )
+print( "<p>Element $i is $first[$i] </p>" );
+```
+```out
+Element 0 is zero
+Element 1 is one
+Element 2 is two
+```
+- علامة **الهروب** (escape) هي الشرطة المائلة العكسية `\`.
+- جرّب: `print( "<p>Element \$i is $first[$i]</p>" );`
+```out
+Element $i is zero
+Element $i is one
+Element $i is two
+```
+~ `\$i` تعني "اطبع الرمز $ حرفياً ولا تستبدله بقيمة المتغير".
+
+@S 21|Initializing and Manipulating Arrays — array()|IM
+- طريقة ثانية لتهيئة المصفوفات باستخدام الدالة `array()`:
+```php
+$second = array( "zero", "one", 2, "three" );
+for ( $i = 0; $i < count( $second ); ++$i )
+print( "<p>Element $i is $second[$i]</p>");
+```
+```out
+Element 0 is zero
+Element 1 is one
+Element 2 is 2
+Element 3 is three
+```
+~ المصفوفة الواحدة في PHP يمكن أن تخلط أنواعاً (نصوص وعدد 2).
+
+@S 22|String Comparisons|BB
+- الدالة **strcmp** تقارن بين سلسلتين نصيتين.
+- تُرجع **-1** إذا كانت الأولى تسبق الثانية أبجدياً، و**0** إذا تساوتا، و**1** إذا كانت الأولى تأتي بعد الثانية.
+- bus تسبق car أبجدياً، و comparison تسبق compassion.
+```php
+print(strcmp("bus", "car"));
+```
+- يمكن أيضاً استخدام العوامل العلائقية (`==`, `!=`, `<`, `<=`, `>`, `>=`) لمقارنة النصوص.
+{{sol ناتج print(strcmp("bus", "car")) (تم التحقق بالتنفيذ)
+```out
+-1
+```
+}}
+REF: lab5-q4=Lab 5 Ex4 sorting with strcmp
+
+@S 23|String Comparisons — example|IM
+```php
+$fruits = array( "apple", "orange", "banana" );
+for ( $i = 0; $i < count( $fruits ); ++$i )
+{    if(strcmp( $fruits[ $i ], "banana" ) < 0 )
+print( "<p>" . $fruits[$i] . " is less than banana " );
+//OR you can use < operator
+if ( $fruits[ $i ] < "apple" )
+print( "and less than apple!</p>" );	}
+```
+{{sol المخرجات (مستنتجة وتم التحقق منها بتشغيل PHP)
+```out
+apple is less than banana
+```
+apple < banana فتُطبع الجملة. لا شيء أصغر من "apple" فلا تُطبع "and less than apple!". orange ليست أقل من banana، و banana تساويها (strcmp = 0).
+}}
+
+@S 24|String Processing with Regular Expressions|X
+- معالجة النصوص تتم عادة بـ**التعابير النمطية** (regular expressions).
+- هي سلسلة من الأحرف تعمل **كقوالب مطابقة أنماط** (pattern-matching templates) أو معايير بحث في النصوص والملفات النصية وقواعد البيانات.
+- الدالة **preg_match** تستخدم التعابير النمطية للبحث في نص عن نمط محدد.
+= Regular expression :: سلسلة أحرف تعمل كقالب بحث/مطابقة داخل النصوص.
+
+@S 25|String Processing with Regular Expressions — preg_match|IM
+```php
+$search = "Now is the time";
+if(preg_match( "/Now/", $search ) )
+print( "<p>'Now' was found.</p>" );
+```
+- استدعاء preg_match للبحث عن النمط 'Now' في المتغير $search.
+- `preg_match` تُرجع **1** إذا وُجد تطابق، و**0** إذا لم يوجد.
+- إذا وُجد النمط يُقيَّم **true** في السياق المنطقي، وإلا يُقيَّم **false**.
+```out
+'Now' was found.
+```
+
+@S 26|Character Classes|X
+- الأقواس المربعة التي تحيط بنمط من الأحرف تسمى **فئة أحرف** (character class)، مثل `[abc]`.
+- فئة الأحرف **تطابق دائماً حرفاً واحداً** من قائمة الأحرف المحددة.
+- جرّبها بنفسك: `https://www.tutorialrepublic.com/codelab.php?topic=php&file=match-a-pattern-against-a-string-using-regular-expression`
+
+@S 27|Character Classes — table|BE
+| RegExp | ماذا يفعل |
+| `[abc]` | يطابق أي حرف واحد من a أو b أو c |
+| `[^abc]` | يطابق أي حرف واحد **غير** a و b و c |
+| `[a-z]` | يطابق أي حرف واحد من a الصغيرة إلى z الصغيرة |
+| `[A-Z]` | يطابق أي حرف واحد من A الكبيرة إلى Z الكبيرة |
+| `[a-Z]` | يطابق أي حرف واحد من a الصغيرة إلى Z الكبيرة |
+| `[0-9]` | يطابق رقماً واحداً بين 0 و 9 |
+| `[a-z0-9]` | يطابق حرفاً واحداً بين a و z أو بين 0 و 9 |
+! الصف `[a-Z]` كما في الشريحة غير صالح عملياً في PCRE (ترتيب الحروف في ASCII يجعل a بعد Z فيُعطي خطأ "range out of order"). الطريقة الصحيحة لمطابقة كل الحروف هي `[a-zA-Z]`. كذلك الشريحة تكتب "from uppercase a to uppercase z" والمقصود A إلى Z.
+XX `^` داخل الأقواس `[^abc]` تعني "ليس"، أما خارجها `/^not/` فتعني "بداية النص".
+
+@S 28|Character classes (cont.)|BE
+| # | Expression | الوصف |
+| 1 | `[[:alpha:]]` | يطابق أي نص يحتوي أحرفاً أبجدية aA إلى zZ |
+| 2 | `[[:digit:]]` | يطابق أي نص يحتوي أرقاماً 0 إلى 9 |
+| 3 | `[[:alnum:]]` | يطابق أي نص يحتوي أحرفاً أبجدية رقمية aA إلى zZ و 0 إلى 9 |
+| 4 | `[[:space:]]` | يطابق أي نص يحتوي مسافة |
+
+@S 29|Repetition Quantifiers|X
+- **محددات التكرار** (Repetition Quantifiers): تعلّمنا في القسم السابق مطابقة حرف واحد بطرق متنوعة. لكن ماذا لو أردت مطابقة **أكثر من حرف**؟
+
+@S 30|Repetition Quantifiers — table|BE
+| RegExp | ماذا يفعل |
+| `p+` | يطابق **واحداً أو أكثر** من الحرف p |
+| `p*` | يطابق **صفراً أو أكثر** من الحرف p |
+| `p?` | يطابق **صفراً أو واحداً** من الحرف p |
+| `p{2}` | يطابق **بالضبط مرتين** الحرف p (apply لكن ليس paper) |
+| `p{2,3}` | يطابق **على الأقل مرتين ولا يزيد عن ثلاث** |
+| `p{2,}` | يطابق **مرتين أو أكثر** |
+| `p{,3}` | يطابق **ثلاث مرات على الأكثر** |
+! ملاحظة على مثال الشريحة "apply but not paper": `p{2}` يطابق "pp" في apply لأن فيها pp متتاليتين، و paper ليس فيها pp متتاليتان. كذلك `p{,3}` في PCRE لا يُفسَّر كمحدد في كثير من الإصدارات (يُعامل حرفياً)؛ الشائع `p{0,3}`. نُقل الجدول كما في الأصل.
+>DP `+` "على الأقل واحد" (زائد = أضف)، `*` "أي عدد حتى صفر" (نجمة = الكل)، `?` "ربما" (سؤال = قد يوجد وقد لا يوجد).
+
+@S 31|Pattern Modifiers|X
+- **معدِّل النمط** (pattern modifier) يسمح بالتحكم في طريقة معالجة المطابقة. تُوضع المعدّلات **مباشرة بعد** التعبير النمطي.
+| Modifier | ماذا يفعل |
+| `i` | يجعل المطابقة **غير حساسة لحالة الأحرف** (case-insensitive) |
+
+@S 32|preg_match arguments|IM
+- الدالة preg_match تأخذ وسيطين: نمط التعبير النمطي المراد البحث عنه، والنص المراد البحث فيه.
+- **الوسيط الثالث الاختياري** مصفوفة تُخزَّن فيها المطابقات.
+- يجب إحاطة التعبير النمطي **بمحدِّدات** (delimiters)، وعادة توضع الشرطة المائلة `/` في بداية النمط ونهايته.
+```php
+$a=“windoW";    $a=“%8windoW";    $a="ow";
+preg_match( "/\b([a-zA-Z]*ow)\b/i", $a, $x )
+```
+- يبحث عن أي كلمة **تنتهي** بـ 'ow'.
+- الحرف "i" بعد محدِّد النمط يعني بحثاً غير حساس لحالة الأحرف.
+! في الشريحة `$a=“windoW"` بعلامة تنصيص منحنية في البداية؛ ستسبب خطأ في PHP حقيقي.
+{{more هل تطابق القيم الثلاث؟ (شرح مولّد، تم التحقق منه بالتنفيذ)
+- "windoW": **تطابق** — المعدّل i يجعل W مثل w، والمطابقة "windoW".
+- "%8windoW": **لا تطابق** — الرقم 8 والحرف w كلاهما من أحرف الكلمة، فلا يوجد حدّ كلمة `\b` قبل w، والنمط لا يقبل أرقاماً داخل `[a-zA-Z]*`.
+- "ow": **تطابق** — الجزء `[a-zA-Z]*` يطابق صفر أحرف ثم "ow".
+}}
+
+@S 33|Word ending in "ow" — example|IM
+```php
+<?php
+$search = "windows is the time";
+if(preg_match( "/\b([a-zA-Z]*ow)\b/i", $search,$x ) )
+print( "<p> was found.</p>" . $x[0]);
+else print("not found"); ?>
+```
+{{sol المخرجات (مستنتجة وتم التحقق منها بتشغيل PHP)
+```out
+not found
+```
+الكلمة "windows" تنتهي بـ ows وليس ow، و `\b` بعد ow تتطلب نهاية الكلمة. لا توجد كلمة أخرى تنتهي بـ ow.
+}}
+
+@S 34|Example — /[m]/i|IM
+```php
+$search = "My Application";
+if(preg_match( "/[m]/i", $search, $match ) ){
+print( " was found." );
+print($match[0]);}
+else      print( " not found." );
+```
+{{sol المخرجات (مستنتجة وتم التحقق منها بتشغيل PHP)
+```out
+ was found.M
+```
+بسبب المعدّل i يطابق `[m]` الحرف M الكبير في "My"، و `$match[0]` يحتوي النص المطابق "M".
+}}
+
+@S 35|Word Boundaries|DS
+- حرف **حدود الكلمة** `\b` يساعد على البحث عن كلمات تبدأ و/أو تنتهي بنمط.
+- مثلاً `/\bcar/` يطابق الكلمات التي **تبدأ** بـ car: cart و carrot و cartoon، لكن لا يطابق oscar.
+- وبالمثل `/car\b/` يطابق الكلمات التي **تنتهي** بـ car: scar و oscar و supercar، لكن لا يطابق cart.
+
+@S 36|Words beginning with t|IM
+- النمط `/\b(t[[:alpha:]]+)\b/i` يطابق أي كلمة تبدأ بالحرف t يليه **حرف أو أكثر**. يطابق: The و tea.
+- لا يطابق: t و the5.
+- جرّب مع: `/\b (t[[:alpha:]]+)\b/i` — انتبه للمسافة!
+- النمط يستخدم فئة الأحرف `[[:alpha:]]` للتعرف على أي حرف — وهي تعادل `[a-zA-Z]`.
+>SM "t" وحدها لا تطابق لأن `+` تتطلب حرفاً واحداً على الأقل بعد t. و "the5" لا تطابق لأن 5 ليست حرفاً فلا يوجد `\b` بعد e.
+
+@S 37|Examples|BE
+| النمط | يطابق |
+| `He?llo` | Hllo و Hello |
+| `(He)?llo` | llo و Hello |
+| `Hello+` | Hello و Helloooooooo لكن ليس Hell |
+| `Abc{2}` | Abcc |
+| `gr[^io]s` | gras لكن ليس gris و gros و graas |
+| `Bla(bla)*` | Bla و Blablabla |
+>BE المحدد يطبق على العنصر الذي قبله مباشرة: في `He?llo` على e فقط، وفي `(He)?llo` على المجموعة He كاملة.
+
+@S 38|Example — gr[^io]{2}s|IM
+```php
+$search = "grabs is the time";
+if(preg_match( "/gr[^io]{2}s/i", $search , $x) )
+print( "<p> was found. $x[0]</p>" );
+else print("not found");
+```
+- جرّب أيضاً هذا النمط: `"/[d-u]{4}/`
+{{sol المخرجات (مستنتجة وتم التحقق منها بتشغيل PHP)
+```out
+was found. grabs
+```
+بعد gr يوجد حرفان ليسا i ولا o (هما a و b)، ثم s.
+
+ونتيجة تجربة النمط الإضافي `"/[d-u]{4}/"` على نفس النص (تم التحقق بالتنفيذ): يُرجع 1 والمطابقة **time** — أول 4 أحرف متتالية كلها بين d و u.
+}}
+
+@S 39|Form Processing|X
+- معرفة بيئة تنفيذ العميل مفيدة لمسؤولي الأنظمة الذين يريدون الوصول إلى معلومات خاصة بالعميل مثل:
+-- متصفح الويب لدى العميل،
+-- اسم الخادم، أو
+-- البيانات التي أرسلها العميل إلى الخادم.
+- إحدى طرق الحصول على هذه البيانات استخدام **مصفوفة فائقة العمومية** (superglobal array).
+- المصفوفات فائقة العمومية مصفوفات **ترابطية** (associative — الفهرس فيها نص) معرّفة مسبقاً في PHP، تحمل متغيرات مأخوذة من إدخال المستخدم أو البيئة أو خادم الويب، ويمكن الوصول إليها **من أي نطاق** متغيرات.
+= Superglobal array :: مصفوفة ترابطية معرّفة مسبقاً في PHP، متاحة في كل النطاقات، تحمل بيانات من المستخدم أو البيئة أو الخادم.
+= Associative array :: مصفوفة فهرسها نص (string) بدل رقم.
+
+@S 40|Superglobal arrays|X
+= $_SERVER :: بيانات عن الخادم الذي يعمل حالياً.
+= $_ENV :: بيانات عن بيئة العميل.
+= $_GET :: البيانات المرسلة إلى الخادم بطلب get.
+= $_POST :: البيانات المرسلة إلى الخادم بطلب post.
+= $_COOKIE :: البيانات الموجودة في cookies على حاسوب العميل.
+= $GLOBALS :: مصفوفة تحتوي كل المتغيرات العامة.
+! الشريحة تصف `$_ENV` بأنه "Data about the client’s environment"؛ في توثيق PHP يحتوي `$_ENV` متغيرات بيئة تشغيل PHP على الخادم. نُقل كما في المحاضرة.
+
+@S 41|Form Processing (cont.)|X
+- المصفوفات فائقة العمومية مفيدة للتحقق من إدخال المستخدم.
+- المصفوفتان `$_GET` و `$_POST` تسترجعان المعلومات المرسلة إلى الخادم بطلبات HTTP من نوع get و post.
+
+@S 42|Using PHP to Process HTML5 Forms|IM
+- نموذج HTML التالي يجمع معلومات لإضافة مستخدم إلى قائمة بريدية:
+```html form.html (part 1)
+<!DOCTYPE html>
+<html>
+<head>	<meta charset = "utf-8">
+<title>Sample Form</title>
+</head>
+```
+
+@S 43|Using PHP to Process HTML5 Forms (cont.)|IM
+```html form.html (part 2)
+<body>
+<h1>Registration Form</h1>
+<p>Please fill in all fields and click Register.</p>
+<form method = "post" action = "form.php">
+First name:<input type = "text" 	name = "fname">
+Last name:<input type = "text" 	name = "lname">
+Email:<input type = "text" name 	= "email">
+Phone:<input type = "text" name 	= "phone" placeholder = "00966xxxxxxxxx">
+```
+
+@S 44|Using PHP to Process HTML5 Forms — Publications|IM
+```html form.html (part 3)
+<h2>Publications</h2>
+<p>Which book would you like information about?</p>
+<select name = "book">
+<option>IT 201T Principles of Information and 	Technology Systems</option>
+<option>IT 221T Computer Networks 	Fundamentals</option>
+<option>IT 222T Communications and Networks 	Fundamentals</option>
+<option>IT 311T Information Security</option>
+</select>
+```
+
+@S 45|Using PHP to Process HTML5 Forms — Operating System|IM
+```html form.html (part 4)
+<h2>Operating System</h2>
+<p>Which operating system do you use?</p>
+<input type = "radio" name = "os" value = "Windows”   checked>Windows
+<input type = "radio" name = "os" value = "Mac OS X">Mac OS X
+<input type = "radio" name = "os" value = "Linux"> Linux
+<input type = "radio" name = "os" value = "Other">Other
+<input type = "submit" name = "submit" value ="Register">
+</form>
+</body> </html>
+```
+! `value = "Windows”` تنتهي بعلامة تنصيص منحنية في الشريحة؛ استبدلها بـ `"` عند التطبيق.
+
+@S 46|The form in the browser|ST
+IMG: لقطة النموذج في المتصفح: "Registration Form"، الحقول First name: Hala، Last name: Ahmed، Email: H.Ahmed@gmail.com، Phone: 00966 333555588؛ ثم Publications مع القائمة على "IT 311T Information Security"؛ ثم Operating System مع اختيار "Mac OS X"، وزر Register.
+
+@S 47|The action attribute|X
+- خاصية `action` للنموذج تشير إلى أنه عند نقر المستخدم زر Register (submit)، **ستُرسل بيانات النموذج إلى form.php** لمعالجتها.
+```html
+<form method = "post" action = "form.php">
+```
+
+@S 48|name/value pairs and $_POST|DS
+- نعطي اسماً **فريداً** (مثل email) لكل عنصر تحكم في النموذج.
+- عند النقر على Register يُرسل **اسم كل حقل وقيمته** إلى خادم الويب.
+- السكربت form.php يصل إلى قيمة كل حقل عبر المصفوفة فائقة العمومية `$_POST`، التي تحتوي أزواج مفتاح/قيمة (key/value) مقابلة لأزواج الاسم/القيمة للمتغيرات المرسلة.
+| key (name) | value |
+| fname | hala |
+| lname | ahmed |
+REF: lec1-s34=Only fields with name are sent
+
+@S 49|GET vs POST|BW
+- المصفوفة `$_GET` كانت ستحتوي أزواج المفتاح/القيمة هذه لو أُرسل النموذج بطريقة get.
+- بشكل عام، **get ليست آمنة مثل post**، لأن get تُلحق المعلومات **مباشرة بعنوان URL** المرئي للمستخدم.
+- form.php يعالج البيانات المرسلة من form.html ويُرسل كود HTML إلى العميل.
+| المقارنة | GET | POST |
+| مكان البيانات | ملحقة بعنوان URL (مرئية) | داخل جسم الطلب (غير ظاهرة في URL) |
+| المصفوفة في PHP | `$_GET` | `$_POST` |
+| الأمان | أقل أماناً | أكثر أماناً |
+REF: lab5-q6=Lab 5 Ex6 POST then GET, lec5-s24=CSRF via GET links
+
+@S 50|form.php — phone validation|IM
+```php form.php
+<html><body>
+<?php
+if (!preg_match( "/^00966[0-9]{9}$/", 	$_POST["phone"]))
+{
+die("<p >Invalid phone number.
+A valid phone number must be in the form 			00966xxxxxxxxx</p></body></html>" );
+}
+?>
+```
+- النمط: `^` بداية النص، ثم 00966 حرفياً، ثم **9 أرقام بالضبط** `[0-9]{9}`، ثم `$` نهاية النص.
+
+@S 51|die()|IM
+- الدالة `die()` **تطبع رسالة وتنهي** السكربت الحالي.
+```php
+$search="00966123456789";
+if (preg_match( "/^00966[0-9]{9}$/", 	$search))
+echo "valid";
+else echo "not valid";
+```
+>BB احسب: "00966123456789" = 00966 + "123456789" (9 أرقام) → **valid**. لاحظ أن الرقم في لقطة الشريحة 46 "00966 333555588" يحتوي مسافة، فلن يطابق النمط.
+```out
+valid
+```
+
+@S 52|form.php — displaying the data|IM
+```php form.php (cont.)
+<p>Hi
+<?php print( $_POST["fname"] ); ?>
+<?php print( $_POST["lname"] ); ?></p>
+<p>Thank you for completing the survey. You have 	been added to the
+<?php print( $_POST["book"] ); ?> </p>
+<p The following information has been saved in our database:</p>
+<p>First Name:<?php print( $_POST["fname"] ); 	?></p>
+<p>Last Name: <?php print( $_POST["lname"] ); 	?></p>
+```
+! السطر `<p The following information…` ينقصه `>` بعد p في الشريحة.
+
+@S 53|form.php — end|IM
+```php form.php (end)
+<p>Email:> <?php print( $_POST["email"] ); ?></p>
+<p>Phone:
+<?php print( $_POST["phone"] ); ?></p>
+<p>OS: <?php print( $_POST["os"] ); ?></p>
+<p >This is only a sample form.</p>
+</body>
+</html>
+```
+! `<p>Email:>` فيها `>` زائدة ستظهر كنص في الصفحة.
+
+@S 54|Output of form.php|ST
+IMG: لقطة النتيجة (عنوان التبويب "Form Validation"):
+```out
+Hi Hala Ahmed
+Thank you for completing the survey. You have been added to the
+IT 311T Information Security
+The following information has been saved in our database:
+First Name:Hala
+Last Name: Ahmed
+Email: H.Ahmed@gmail.com
+Phone: 00966 333555588
+OS: Mac OS X
+This is only a sample form.
+```
+! تناقض: الهاتف المعروض "00966 333555588" يحتوي مسافة، ووفق نمط الشريحة 50 `/^00966[0-9]{9}$/` كان يجب أن يرفضه `die()`. اللقطة على الأرجح من نسخة لم تتضمن التحقق.
+
+@S 55|Using Cookies|X
+- **ملف تعريف الارتباط** (cookie) قطعة معلومات **يخزّنها الخادم** في ملف نصي على **حاسوب العميل** للحفاظ على معلومات عن العميل أثناء جلسات التصفح وبينها.
+- يمكن لموقع استخدام cookies لتخزين الرمز البريدي للعميل لتقديم تقارير طقس وأخبار مخصصة لمنطقته.
+- يمكن للمواقع أيضاً استخدام cookies لتتبع معلومات عن نشاط العميل.
+- تحليل المعلومات المجمّعة عبر cookies يكشف شعبية المواقع أو المنتجات.
+= Cookie :: معلومة يخزّنها الخادم في ملف نصي على حاسوب العميل لحفظ معلومات عنه خلال الجلسات وبينها.
+
+@S 56|Cookies — intended uses|X
+كيف يُقصد استخدام cookies:
+= Session management :: إدارة الجلسات — مثلاً تتيح للمواقع التعرف على المستخدمين وتذكّر معلومات دخولهم وتفضيلاتهم.
+= Personalization :: التخصيص — الإعلانات المخصصة هي الطريقة الرئيسية؛ تشاهد عناصر أو أجزاء من الموقع، وتستخدم cookies هذه البيانات لبناء إعلانات موجّهة.
+= Tracking :: التتبع — مواقع التسوق تتبع العناصر التي شاهدها المستخدم سابقاً لتقترح سلعاً قد تعجبه، وتُبقي العناصر في سلة التسوق أثناء استمراره بالتسوق.
+
+@S 57|Using Cookies — security & privacy|BW
+- تخزّن المواقع cookies على الأقراص الصلبة للمستخدمين، ما يثير قضايا **أمن وخصوصية**.
+- يجب ألا تخزّن المواقع معلومات حرجة مثل **أرقام البطاقات الائتمانية أو كلمات المرور** في cookies، لأنها تُخزَّن عادة في ملفات نصية.
+- عدة ميزات في cookies تعالج مخاوف الأمن والخصوصية.
+- تخضع cookies للعديد من الأنظمة مثل **اللائحة العامة لحماية البيانات** General Data Protection Regulation (`GDPR`).
+REF: lec5-s14=Cryptographic failures (sensitive data)
+
+@S 58|Using Cookies — access and expiration|X
+- يستطيع الخادم الوصول **فقط** إلى cookies التي وضعها هو على العميل.
+- مثلاً: تطبيق ويب على www.w3schools.com لا يستطيع الوصول إلى cookies التي وضعها www.pearson.com.
+- للـ cookie **تاريخ انتهاء**؛ بعده يحذفها المتصفح.
+- المعلومات المخزنة في cookie **تُرسل مرة أخرى** إلى الخادم الذي أنشأها كلما طلب المستخدم صفحة من ذلك الخادم.
+
+@S 59|setcookie()|IM
+- الدالة `setcookie()` تأخذ **اسم** الـ cookie كوسيط أول، ثم **القيمة** المراد تخزينها.
+- الوسيط الثالث الاختياري يحدد **تاريخ انتهاء** الـ cookie. في هذا المثال نجعلها تنتهي بعد **شهر**.
+
+@S 60|Session vs persistent cookies|BW
+- بأخذ الوقت الحالي الذي تُرجعه الدالة `time()` وإضافة عدد ثواني الشهر، تنتهي الـ cookie بعد شهر.
+- إذا **لم يُحدد تاريخ انتهاء**، تستمر الـ cookie حتى نهاية الجلسة الحالية فقط، ويسمى هذا النوع **session cookie** (cookie الجلسة).
+- الـ cookie التي لها تاريخ انتهاء هي **persistent cookie** (cookie دائمة).
+| المقارنة | Session cookie | Persistent cookie |
+| تاريخ الانتهاء | غير محدد | محدد (مثل time() + 30 يوماً) |
+| مدة البقاء | حتى نهاية الجلسة | حتى تاريخ الانتهاء |
+
+@S 61|Cookie example|IM
+```php
+<?php
+$cookie_name = "user";
+$cookie_value = "John";
+setcookie($cookie_name, $cookie_value, time() + (86400 * 30) );
+// 86400 seconds = 1 day
+//in this example the cookie is persistent
+?>
+<html><body>
+<p>  reading the cookies</p>
+<?php
+    echo "Cookie " . $cookie_name . " is set!<br>";
+    echo "Value is: " . $_COOKIE["user"];
+?>
+</body> </html>
+```
+```out
+reading the cookies
+Cookie user is set!
+Value is: John
+```
+>BB `86400` ثانية = يوم واحد (24×60×60)، و `86400 * 30` = 2,592,000 ثانية = 30 يوماً.
+! مخرجات الشريحة مكتوبة "Cookie user is set / Value is John." بصيغة مختصرة. ملاحظة تقنية مولّدة: عند أول تحميل للصفحة لا تكون `$_COOKIE["user"]` متاحة بعد (تُرسل الـ cookie للخادم في الطلب التالي)، فتظهر القيمة عند إعادة التحميل.
+
+@S 62|Reading from a Database|IM
+- تقدّم PHP دعماً مدمجاً لقواعد بيانات كثيرة. أمثلتنا تستخدم **MySQL**.
+- كتابة `*` تعني استرجاع **كل الصفوف والأعمدة** من قاعدة البيانات.
+- `mysqli_connect(host, username, password)`
+| Parameter | الوصف |
+| `host` | اختياري. اسم المضيف أو عنوان IP |
+| `username` | اختياري. اسم مستخدم MySQL |
+| `password` | اختياري. كلمة مرور MySQL |
+REF: lab5-q7=Lab 5 Ex7 database
+
+@S 63|database.php — head and styles|IM
+```html database.php (part 1)
+<!DOCTYPE html>
+<html lang="en">
+<head>		<meta charset = "utf-8">
+<title>Search Results</title>
+<style type = "text/css">
+body { font-family: sans-serif;
+background-color: lightyellow; }
+table { background-color: lightblue;
+border-collapse: collapse;
+border: 1px solid gray; }
+td { padding: 5px; }
+tr:nth-child(odd) {
+background-color: white; }
+</style>                                             </head>
+```
+
+@S 64|database.php — connect and select DB|IM
+```php database.php (part 2)
+<body>
+<?php
+$query = "SELECT * FROM Titles";
+if ( !( $database = mysqli_connect( 					"localhost","root", "" ) ) )
+die( "Could not connect to database 				</body></html>" );
+if ( !mysqli_select_db( $database,"products") )
+die( "Could not open products database 				</body></html>" );
+```
+= Titles :: اسم الجدول.
+= products :: اسم قاعدة البيانات (DB).
+- `die(...)`: اطبع جملة وأنهِ السكربت.
+
+@S 65|Reading from a Database — query|IM
+```php database.php (part 3)
+if ( !( $result = mysqli_query( $database,$query 			) ) )
+{  print( "<p>Could not execute query!</p>" );
+die( mysqli_error($database) . 	"</body></html>" );  }
+mysqli_close( $database );
+?>
+```
+>CY الترتيب: connect ← select_db ← query ← (معالجة النتيجة) ← close.
+
+@S 66|Reading from a Database — fetch rows|IM
+```php database.php (part 4)
+<table>
+<caption>Results of "SELECT * FROM Titles"</caption>
+<?php
+while($row = mysqli_fetch_row( $result ) )
+{   print( "<tr>" );
+foreach ( $row as $key => $value )
+print( "<td>$value</td>" );
+print( "</tr>" );		                     }
+?>	</table>
+```
+- مثال: `$row[“title”]=“Visual basic concepts”` و `$row[“id”]=132152134`
+! المثال في الشريحة يستخدم مفاتيح نصية ("title"، "id")، لكن `mysqli_fetch_row` تُرجع مصفوفة بفهارس **رقمية** (0، 1، 2…). المفاتيح النصية تُرجعها `mysqli_fetch_assoc`. كما أن علامات التنصيص في المثال منحنية.
+
+@S 67|Reading from a Database — num rows|IM
+```php database.php (part 5)
+<p>Your search yielded
+<?php print(mysqli_num_rows( $result ) ) ?> results.</p>
+<p>Thank you for using our service</p>
+</body>
+</html>
+```
+- بنية الجدول: `id - Title - version - Year`
+= mysqli_num_rows() :: تُرجع عدد الصفوف في نتيجة الاستعلام.
+
+@S 68|Reading from a Database — output|ST
+IMG: لقطة النتيجة بخلفية lightyellow وجدول بصفوف متناوبة:
+| id | Title | version | Year |
+| 132152134 | Visual Basic Concepts | 5 | 2011 |
+| 132151421 | Visual C# 2010 | 4 | 2011 |
+| 132575663 | Object Oriented Programming | 3 | 2015 |
+| 132121360 | Android for Programmers | 3 | 2014 |
+| 132662361 | C++ Object oriented approach | 2 | 2018 |
+```out
+Your search yielded 5 results.
+Thank you for using our service
+```
+
+@S 69|Associative array|DS
+```php
+foreach ($_POST  as $a => $b)print($a)
+```
+- `$a`: الأسماء (names): fname, lname…
+- `$b`: القيم (values): hala, ahmed
+REF: lab5-q3=Lab 5 Ex3 foreach, lab5-q6=Lab 5 validation with foreach
+
+@S 70|Book Chapter / References|CA
+- Fundamentals of Web Development, 3rd edition — Randy Connolly, Ricardo Hoar, Pearson Education، الفصل 12.
+
+@S 71|THANK YOU|CA
+>CA المحاور: الصياغة والمتغيرات (8–15)، العوامل (16–18)، المصفوفات و strcmp (19–23)، التعابير النمطية (24–38)، النماذج و superglobals (39–54)، cookies (55–61)، قاعدة البيانات (62–69).

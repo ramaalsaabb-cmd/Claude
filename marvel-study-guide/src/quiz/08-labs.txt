@@ -1,0 +1,33 @@
+#lab1
+MCQ: في الحل الرسمي `<meta http-equiv="refresh" content="100" />` كل كم تُحدَّث الصفحة؟ | كل ثانية | *كل 100 ثانية | كل 100 ملي ثانية | مرة واحدة || content بالثواني؛ السؤال طلب كل ثانية (content="1"). || lab1-q1.7
+MCQ: حقل First Name بـ `size="50" maxlength="5"`. كم حرفاً يمكن كتابتها؟ | 50 | 45 | *5 | 55 || size للعرض المرئي و maxlength للحد الأقصى. || lab1-q2.3
+MCQ: في صف "Played" يمتد indoor على كم عموداً؟ | 2 | 3 | *4 | 5 || 1 (Played) + 1 (outdoor) + 4 = 6 أعمدة. || lab1-q1.10
+MCQ: ماذا يحدث عند إرسال نموذج Lab 1 Part 2 بلا action ولا method؟ | لا يُرسل | يُرسل بـ POST | *يُرسل بـ GET إلى نفس الصفحة وتظهر القيم في الرابط | خطأ || الافتراضي GET والصفحة نفسها. || lab1-q2.8
+TF: الحل الرسمي لـ Part 1 يبدأ بـ `<!DOCTYPE html>`. | F || الملف يبدأ مباشرة بـ `<html>`. || lab1-q1.1
+TF: `target=_blanck` يفتح الرابط في نافذة جديدة اسمها _blanck. | T || قيمة غير معروفة = اسم نافذة مخصّص. || lab1-q2.1
+#lab2
+MCQ: في الحل الرسمي لـ Q3 أي صندوق يظهر في الأعلى؟ | red | *blue | green | آخر صندوق في الكود || blue لديه z-index:3 (الأعلى). || lab2-q3
+MCQ: السؤال 2 يطلب حدود h3 من نوع: | solid | dotted | *dashed | double || الحل الرسمي كتب solid — تعارض. || lab2-q2
+TF: في `text-shadow: 2px 2px 8px Gray` القيمة 8px هي التمويه (blur). | T || horizontal vertical blur color. || lab2-q5
+TF: position: fixed يبقى العنصر في مكانه حتى عند تمرير الصفحة. | T || من Css_styles. || lab2-q6
+#lab3
+MCQ: لماذا لا تعمل change() في الملفات الكاملة الرسمية لـ Lab 3؟ | خطأ في اسم الدالة | *وسم `<script>` داخل external.js يسبب SyntaxError يعطّل الملف كله | الزر من نوع button | الفقرة بلا id || تم التحقق بفحص الملف. || lab3-q7
+MCQ: ما الفرق بين حلي Q6 الرسميين؟ | الأول يستخدم POST | *الأول بالاسم forms['f1']['n1'] والثاني بالفهرس forms[0][0] | الثاني يمنع الإرسال | لا فرق || كلاهما يقارن القيمة بـ "". || lab3-q6
+TF: الدالة validate في Lab 3 تمنع إرسال النموذج الفارغ. | F || لا يوجد return false؛ تُظهر التنبيه فقط. || lab3-q6
+#lab4
+MCQ: في Lab 4 Q1، ما فهرس عنصر email في getElementsByTagName("INPUT")؟ | 0 | 1 | 2 | *3 || text=0، submit=1، button=2، email=3. || lab4-q1
+MCQ: بعد ظهور اللون red (الفهرس 11) ومغادرة الفأرة، ما قيمة i؟ | 12 | 11 | *0 | undefined || (11+1) % 12 = 0 ← yellow. || lab4-q4
+TF: createCanvas تمسح الجدول القديم قبل إضافة صفوف جديدة. | F || تضيف صفوفاً تحت الموجودة (appendChild). || lab4-q2
+TF: z-index و transition من خصائص CSS. | T || transition في Q4، و z-index في Lab 2. || lab4-q4
+#lab5
+MCQ: ما الناتج الفعلي للسطر `print(var_dump($orange === $banana)."<br/>");` حيث $orange=50 و $banana="50"؟ | boolean | true | *bool(false) | 1 || الحل الرسمي كتب boolean — تم التحقق بالتنفيذ أنه bool(false). || lab5-q1
+MCQ: بعد `settype` المتتالية على "3.5 seconds" (double ثم integer ثم string) ما القيمة؟ | "3.5" | *"3" | "3.5 seconds" | 0 || 3.5 ← 3 ← "3". || lab5-q2
+MCQ: ما ناتج `preg_match("/\b(t[[:alpha:]]+)\b/i", ...)` على نص Lab 5؟ | 1 not | 1 it | *1 the | 0 || أول كلمة تبدأ بـ t: the. || lab5-q5
+MCQ: ما أول عنصر بعد ترتيب الحيوانات في Lab 5 Ex4؟ | bear | cat | *ape | zebra || ape, bear, cat, crocodile, giraffe, lion, tiger, zebra. || lab5-q4
+TF: `preg_match("/Sa*/", "Success...")` يُرجع 0 لأنه لا يوجد a بعد S. | F || * تعني صفراً أو أكثر، فيطابق S وحده ← 1 S. || lab5-q5
+TF: في GET تظهر بيانات النموذج في الرابط. | T || displayget.php?myname=... || lab5-q6
+#lab6
+MCQ: لماذا يكفي contact واحد في letter.xml؟ | لأن contact اختياري | *لأن + تعني واحداً أو أكثر | لأن DTD يتجاهله | لأن type غير موجود || contact+ ← واحد على الأقل. || lab6-q1
+MCQ: ما الذي يجب إضافته لـ letter.xml ليتحقق منه المحلّل مقابل letter.dtd؟ | `<?xml-stylesheet?>` | *`<!DOCTYPE letter SYSTEM "letter.dtd">` | xmlns | `<schema>` || الحل الرسمي لا يربط المستند بالـ DTD. || lab6-q1
+TF: `<flag>F</flag>` صالح حسب letter.dtd. | F || flag معرّف EMPTY ويُستخدم بالخاصية gender. || lab6-q1
+TF: في MathML نستخدم mrow في الحد العلوي 1−y لأن msubsup يتوقع ثلاثة أبناء بالضبط. | T || الأساس، المنخفض، المرتفع. || lab6-q2

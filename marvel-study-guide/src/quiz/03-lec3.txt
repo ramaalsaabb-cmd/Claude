@@ -1,0 +1,36 @@
+#lec3
+MCQ: ما أنواع البيانات الأولية (primitive) الثلاثة التي تعرّفها JavaScript حسب الشريحة؟ | object, array, function | *Numbers, Strings, Boolean | int, float, char | string, undefined, null || الشريحة: Numbers و Strings و Boolean، والنوع المركّب object. || lec3-s13
+MCQ: ماذا يُرجع `typeof ["Saab", "Volvo", "BMW"]`؟ | "array" | *"object" | "list" | "string" || المصفوفات كائنات: typeof يُرجع object. || lec3-s14
+MCQ: ما قيمة C إذا كان a=2 و b=3 في `C=(a > b) ? 100 : 200;`؟ | 100 | *200 | true | false || الشرط خاطئ فتُؤخذ القيمة بعد النقطتين. || lec3-s20
+MCQ: ما ناتج `7 % 3`؟ | 2 | *1 | 2.33 | 0 || % باقي القسمة: 7 = 2×3 + 1. || lec3-s19
+MCQ: ما الحدث الذي يقع عند تحريك الفأرة **فوق** عنصر؟ | onmouseout | onclick | *onmouseover | onchange || onmouseover فوق العنصر، و onmouseout عند الابتعاد. || lec3-s28
+MCQ: ما مخرجات تمرين الشريحة 24 لـ `typeof b == "String"` حيث b = "hello"؟ | B is String | *B is Numeric | خطأ | undefined || typeof يُرجع "string" بحرف صغير، فالمقارنة مع "String" خاطئة. || lec3-s24
+MCQ: ما الذي يمنع إرسال النموذج في دالة التحقق؟ | break | stop() | *return false | alert() || الدالة تُرجع false و onsubmit="return validateForm()". || lec3-s32
+MCQ: متغير معرّف بـ var داخل كتلة if، ماذا يحدث له بعد الكتلة؟ | يُحذف | *يبقى مرئياً | ReferenceError | يصبح const || var ليس له block scope (نطاق دالة أو عام). || lec3-s36
+MCQ: متى أُدخلت let إلى JavaScript؟ | 1995 | 2005 | *2015 | 2020 || حسب الشريحة: عام 2015. || lec3-s35
+MCQ: أي سطر يدرج ملف JavaScript خارجياً؟ | `<script href="a.js">` | *`<script src="a.js"></script>` | `<link src="a.js">` | `<js file="a.js">` || الخاصية src في وسم script. || lec3-s10
+MCQ: ما المكافئ لـ `x %= y`؟ | x = y % x | *x = x % y | x = x / y | x = %y || عامل الإسناد المركّب. || lec3-s40
+MCQ: أي طريقة تعرض الوسوم كنص حرفي ولا تفسّرها؟ | innerHTML | document.write | *textContent | alert || textContent يعرض النص كما هو. || lec3-s37
+TF: JavaScript ذات أنواع ديناميكية: نفس المتغير يمكن أن يحمل أنواعاً مختلفة. | T || x يمكن أن يكون undefined ثم number ثم string. || lec3-s14
+TF: المتغير المحلي يُخفي المتغير العام الذي يحمل نفس الاسم داخل الدالة. | T || المحلي له الأسبقية داخل جسم الدالة. || lec3-s16
+TF: `typeof` لمتغير غير معرّف يرمي ReferenceError. | F || typeof يُرجع "undefined" بأمان. || lab3-q5
+TF: let لها نطاق الكتلة (block scope). | T || المتغير مرئي داخل { } فقط. || lec3-s36
+TF: الحدث onload يقع عند انتهاء المتصفح من تحميل الصفحة. | T || من جدول Common HTML Events. || lec3-s28
+TF: من مزايا JavaScript زيادة التفاعل مع الخادم. | F || الميزة هي **تقليل** التفاعل مع الخادم (Less server interaction). || lec3-s4
+TF: `[1, 2] instanceof Object` تُرجع true. | T || المصفوفة نسخة من Object. || lab3-q5
+FC: أنواع JS الأولية || Numbers و Strings و Boolean (+ object نوع مركّب). || lec3-s13
+FC: typeof مقابل instanceof || typeof يُرجع اسم النوع كنص؛ instanceof يُرجع true إن كان الكائن نسخة من نوع معيّن. || lec3-s21
+FC: var مقابل let || var: نطاق دالة/عام (مرئي بعد الكتلة)؛ let: نطاق كتلة (منذ 2015). || lec3-s36
+FC: طرق المخرجات في JS || innerHTML، document.write()، window.alert(). || lec3-s12
+FC: العامل الثلاثي || `condition ? X : Y` — إن صح الشرط X وإلا Y. || lec3-s20
+FC: مزايا JavaScript || Less server interaction، Immediate feedback، Increased interactivity. || lec3-s4
+FC: نتائج typeof في Lab 3 || "John"→string، 3.14→number، غير معرّف→undefined، مصفوفة→object، دالة→function. || lab3-q5
+FC: onsubmit + return false || `onsubmit="return validate()"` والدالة تُرجع false لمنع الإرسال. || lec3-s32
+FILL: أكمل الدالة لتغيّر نص الفقرة ذات id="test" إلى النص المُمرَّر. || js || function change(_text){\n  document.____("test").____ = _text;\n} || document.getElementById("test").innerHTML = _text; || من Lab 3 Q3. || lab3-q3
+FILL: أكمل لتغيير حجم الخط إلى 30px وخلفية #ff5500. || js || el.style.____ = '30px';\nel.style.____ = '#ff5500'; || el.style.fontSize = '30px';\nel.style.background = '#ff5500'; || الأسماء بصيغة camelCase. || lab3-q4
+FILL: أكمل التحقق ليمنع إرسال النموذج إن كان الاسم فارغاً. || js || function validateForm() {\n  var x = document.forms[0][0].value;\n  if (x == "") {\n    alert("Name must be filled out");\n    ____;\n  }\n} || return false; || ومع `onsubmit="return validateForm()"`. || lec3-s32
+BUG: لماذا يظهر "SyntaxError: Unexpected token '<'" عند تحميل external.js؟ || js || <script>\nfunction validate(){\n  if(document.forms['f1']['n1'].value=="") alert("please");\n}\n</script> || ملف JS الخارجي لا يحتوي وسوم HTML؛ وسم `<script>` داخله خطأ صياغي يعطّل الملف كله. || function validate(){\n  if(document.forms['f1']['n1'].value=="") alert("please");\n} || lab3-q7
+BUG: اكتشف الخطأ في الزر. || html || <input type=button value='Try me' onclick="change(')"> || علامة تنصيص مفردة يتيمة داخل الاستدعاء = SyntaxError. || <input type=button value='Try me' onclick="change()"> || lab3-q1
+BUG: لماذا لا يتغير حجم الخط؟ || js || document.getElementById("test").style.font-size = '30px'; || في JS تُكتب الخاصية fontSize (camelCase)؛ الشرطة تُفهم كطرح. || document.getElementById("test").style.fontSize = '30px'; || lab3-q4
+PRAC: اكتب صفحة فيها فقرة id="test" وزرّان: الأول يغيّر النص إلى "success" والثاني إلى "the text from the second button"، مع دالة واحدة في ملف خارجي. || html || <!-- lab3.html -->\n<!DOCTYPE html>\n<html>\n<head><script src="external.js"></script></head>\n<body>\n<p id="test">Hello world</p>\n<button type="button" onclick="change('success')">try me</button>\n<input type=button value='try me' onclick="change('the text from the second button')">\n</body>\n</html>\n\n// external.js\nfunction change(_text){\n  document.getElementById("test").innerHTML = _text;\n} || مبني على الحل الرسمي بعد إزالة وسوم script من الملف الخارجي. || lab3-q7
+PRAC: اكتب ما يطبعه هذا الكود: `document.write(typeof 3.14 + "<br>" + typeof f + "<br>" + typeof x);` حيث f دالة و x غير معرّف. || txt || number\nfunction\nundefined || من Lab 3 Q5. || lab3-q5

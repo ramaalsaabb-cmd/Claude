@@ -1,0 +1,106 @@
+id: links
+kind: links
+badge: S.H.I.E.L.D. FILE • LINKS
+short: Links
+en: Connecting Lectures and Labs
+ar: ربط المحاضرات بالمعامل
+file: كل الملفات المرفقة
+hero: CA
+c1: #1b3a7a
+c2: #c8102e
+tag: كابتن أمريكا يجمع الفريق: كل سؤال معمل مربوط بالشرائح التي تشرح فكرته، مع خطة مراجعة نظرية + عملية.
+---
+>CA القاعدة: قبل حل أي سؤال معمل، اقرأ الشرائح المرتبطة به. وبعد قراءة أي شريحة، جرّب السؤال العملي المرتبط. كل الروابط أدناه قابلة للضغط.
+| المعمل | المحاضرة | الموضوع المشترك |
+| Lab 1 HTML | Lecture 1 HTML | الصفحة، الوسوم، القوائم، الجداول، الروابط، النماذج، HTML5 |
+| Lab 2 CSS | Lecture 2 CSS | inline/embedded/external، المحددات، box model، الخطوط |
+| Lab 3 JavaScript | Lecture 3 JS (+ Lecture 4) | الأحداث، الدوال، ملف خارجي، typeof، التحقق من النماذج |
+| Lab 4 DOM | Lecture 4 DOM (+ Lecture 3 CSS animation) | الوصول للعناصر، الخصائص، style، createElement، window، transition |
+| — (لا يوجد معمل) | Lecture 5 Security | نظري فقط؛ مرتبط بـ Lab 5 (SQL) و Lab 3 (innerHTML ← XSS) |
+| Lab 5 PHP | Lecture 6 PHP | الأنواع، المقارنة، المصفوفات، strcmp، regex، النماذج، MySQL |
+| Lab 6 XML | Lecture 7 XML | DTD، well-formed/valid، Schema، MathML |
+! لا يوجد ملف معمل مرفق للمحاضرة 5 (الأمن والأخلاقيات). روابطها أدناه إلى المعامل التي تظهر فيها نفس المخاطر.
+
+@S 1|Lab 1 HTML ↔ Lecture 1|IM
+| سؤال المعمل | الشرائح المرتبطة |
+| [[lab1-q1.1|Part1 Q1 الصفحة والاسم]] | [[lec1-s8|S8 هيكل المستند]]، [[lec1-s9|S9 جدول الوسوم]] |
+| [[lab1-q1.2|Part1 Q2 العنوان title]] | [[lec1-s13|S13 Title and style]] |
+| [[lab1-q1.3|Part1 Q3 عنوان h3]] | [[lec1-s9|S9 Headings]] |
+| [[lab1-q1.4|Part1 Q4 tooltip]] | [[lec1-s12|S12 Core Attributes (title)]] |
+| [[lab1-q1.5|Part1 Q5 أسماء و br]] | [[lec1-s10|S10 Line break]] |
+| [[lab1-q1.6|Part1 Q6 style أحمر]] | [[lec1-s13|S13 style]]، [[lec1-s14|S14 HEX]]، [[lec2-s22|L2 S22 Inline CSS]] |
+| [[lab1-q1.7|Part1 Q7 refresh]] | [[lec1-s19|S19 meta]]، [[lec1-s20|S20 meta attributes]] |
+| [[lab1-q1.8|Part1 Q8 keywords]] | [[lec1-s21|S21 meta example]] |
+| [[lab1-q1.9|Part1 Q9 قائمة متداخلة]] | [[lec1-s25|S25 Lists]]، [[lec1-s26|S26 ul]]، [[lec1-s27|S27 ol]]، [[lec1-s15|S15 Nested elements]] |
+| [[lab1-q1.10|Part1 Q10 جدول colspan]] | [[lec1-s23|S23 Tables]]، [[lec1-s24|S24 colspan/rowspan]] |
+| [[lab1-q2.1|Part2 Q1 رابط]] | [[lec1-s28|S28 Hyperlinks]] |
+| [[lab1-q2.2|Part2 Q2 صورة رابط]] | [[lec1-s22|S22 Images]]، [[lec1-s30|S30 Image links]] |
+| [[lab1-q2.3|Part2 Q3 النموذج]] | [[lec1-s31|S31 Forms]] → [[lec1-s35|S35 textarea]]، [[lec1-s38|S38 File]]، [[lec1-s43|S43 new input types]] |
+| [[lab1-q2.4|Part2 Q4 توسيع النموذج]] | [[lec1-s36|S36 checkbox/radio]]، [[lec1-s37|S37 select]]، [[lec1-s39|S39 buttons]] |
+| [[lab1-q2.5|Part2 Q5 روابط داخلية]] | [[lec1-s29|S29 Linking to a section]] |
+| [[lab1-q2.6|Part2 Q6 صوت]]، [[lab1-q2.7|Q7 فيديو]] | [[lec1-s44|S44 Audio and video]] |
+
+@S 2|Lab 2 CSS ↔ Lecture 2|ST
+| سؤال المعمل | الشرائح المرتبطة |
+| [[lab2-q1a|Q1(a) inline]] | [[lec2-s22|S22 Inline CSS]]، [[lec2-s30|S30 Fonts]] → [[lec2-s34|S34 Font Weight]] |
+| [[lab2-q1b|Q1(b) embedded]] | [[lec2-s19|S19 Embedded CSS]]، [[lec2-s20|S20 example]]، [[lec2-s11|S11 ID selectors]] |
+| [[lab2-q1c|Q1(c) external]] | [[lec2-s23|S23 External CSS]]، [[lec2-s24|S24 link attributes]]، [[lec2-s25|S25 example]] |
+| [[lab2-q2|Q2 نموذج التسجيل]] | [[lec2-s10|S10 Class selectors]]، [[lec2-s21|S21 Box model]]، [[lec2-s36|S36 Links (text-decoration)]] |
+| [[lab2-q3|Q3 z-index]] | [[lab2-q6|Css_styles: Positions]] (غير موجود في شرائح المحاضرة 2) |
+| [[lab2-q4|Css_styles: Borders]] | [[lec2-s21|S21 Box model]] |
+| [[lab2-q5|Css_styles: Texts]] | [[lec2-s35|S35 Shorthand]]، [[lec2-s36|S36 Links]] |
+! موضوعات position و z-index و background-image و text-shadow موجودة في ملفات المعمل فقط (Css_styles.docx) وليست في شرائح المحاضرة 2 المرفقة.
+
+@S 3|Lab 3 JavaScript ↔ Lecture 3 (and 4)|SM
+| سؤال المعمل | الشرائح المرتبطة |
+| [[lab3-q1|Q1 change()]] | [[lec3-s25|S25 Functions]]، [[lec3-s26|S26 Events]]، [[lec3-s27|S27 onclick example]]، [[lec3-s37|S37 textContent vs innerHTML]] |
+| [[lab3-q2|Q2 ملف خارجي]] | [[lec3-s10|S10 External JavaScript]]، [[lec3-s11|S11 (cont.)]]، [[lec3-s7|S7 Placement]] |
+| [[lab3-q3|Q3 معامل]] | [[lec3-s25|S25 Functions]] |
+| [[lab3-q4|Q4 style]] | [[lec3-s30|S30 JS can change CSS]]، [[lec4-s29|L4 S29 Changing HTML Style]] |
+| [[lab3-q5|Q5 typeof]] | [[lec3-s13|S13 Datatypes]]، [[lec3-s21|S21 Logical and Type operators]]، [[lec3-s22|S22 typeof/instanceof]]، [[lec3-s23|S23 Typeof]] |
+| [[lab3-q6|Q6 التحقق]] | [[lec3-s29|S29 onsubmit]]، [[lec3-s32|S32 Form Validation]]، [[lec4-s19|L4 S19 document.forms]] |
+| [[lab3-q1|Q1]] + innerHTML | [[lec5-s30|L5 S30 Dangerous JavaScript APIs]] — innerHTML مع مدخلات المستخدم = خطر XSS |
+
+@S 4|Lab 4 DOM ↔ Lecture 4|DS
+| سؤال المعمل | الشرائح المرتبطة |
+| [[lab4-q1|Q1 تغيير الخصائص]] | [[lec4-s13|S13–14 Finding elements]]، [[lec4-s16|S16 HTMLCollection]]، [[lec4-s28|S28 attribute value]]، [[lec4-s29|S29 style]] |
+| [[lab4-q2|Q2 الجدول الديناميكي]] | [[lec4-s23|S23 Create New elements]]، [[lec4-s24|S24–26 Exercise]]، [[lec4-s27|S27 Adding input]] |
+| [[lab4-q3|Q3 scrollBy]] | [[lec4-s38|S38 Object hierarchy]]، [[lec4-s41|S41 Window Methods]]، [[lec4-s43|S43 scrollBy]] |
+| [[lab4-q4|Q4 transition]] | [[lec3-s34|L3 S34 CSS animation]]، [[lec4-s31|S31–33 DOM Events]]، [[lec4-s34|S34 Assign events]] |
+
+@S 5|Lecture 5 Security ↔ Labs|BW
+| موضوع الأمن | أين يظهر في المعامل |
+| [[lec5-s15|A05 Injection]] / [[lec5-s17|SQL Injection]] | [[lab5-q7|Lab5 Ex7]] الاستعلام ثابت هنا، لكن لو أُدخلت قيمة من $_GET مباشرة في SQL لأصبح عرضة للحقن → [[lec5-s19|Prepared statements]] |
+| [[lec5-s26|XSS]] | [[lab5-q6|Lab5 Ex6]] يطبع `$_GET["myname"]` مباشرة في الصفحة دون تنقية → نفس نمط Reflected XSS. و [[lab3-q1|Lab3]] يستخدم innerHTML |
+| [[lec5-s22|CSRF]] | نماذج [[lab1-q2.3|Lab1]] و [[lab5-q6|Lab5]] بلا CSRF token |
+| [[lec5-s14|Cryptographic Failures]] | كلمة مرور [[lab1-q2.4|Lab1]] تُرسل بـ GET فتظهر في الرابط |
+| [[lec5-s12|Security Misconfiguration]] | [[lab5-q7|Lab5 Ex7]] يتصل بـ root بكلمة مرور فارغة (مقبول محلياً فقط) |
+! هذه الروابط **تحليل مُولَّد** يربط مفاهيم المحاضرة 5 بأكواد المعامل؛ ملفات المعامل نفسها لا تذكر الأمن.
+
+@S 6|Lab 5 PHP ↔ Lecture 6|BE
+| سؤال المعمل | الشرائح المرتبطة |
+| [[lab5-q1|Ex1 === والجمع]] | [[lec6-s12|S12 Data types]]، [[lec6-s16|S16 Operators]]، [[lec6-s17|S17–18 Comparison]] |
+| [[lab5-q2|Ex2 settype/casting]] | [[lec6-s13|S13 Converting]]، [[lec6-s14|S14 (cont.)]] |
+| [[lab5-q3|Ex3 foreach]] | [[lec6-s19|S19–21 Arrays]]، [[lec6-s69|S69 Associative array]] |
+| [[lab5-q4|Ex4 strcmp]] | [[lec6-s22|S22 String Comparisons]]، [[lec6-s23|S23 example]] |
+| [[lab5-q5|Ex5 preg_match]] | [[lec6-s24|S24–25 Regex]]، [[lec6-s26|S26–28 Character classes]]، [[lec6-s29|S29–30 Quantifiers]]، [[lec6-s35|S35 Word Boundaries]] |
+| [[lab5-q6|Ex6 POST/GET]] | [[lec6-s39|S39–41 Form Processing]]، [[lec6-s40|S40 Superglobals]]، [[lec6-s49|S49 GET vs POST]]، [[lec6-s51|S51 die()]] |
+| [[lab5-q7|Ex7 MySQL]] | [[lec6-s62|S62–68 Reading from a Database]] |
+
+@S 7|Lab 6 XML ↔ Lecture 7|SW
+| سؤال المعمل | الشرائح المرتبطة |
+| [[lab6-q1|Q1 letter.xml]] | [[lec7-s35|S35–36 letter.dtd (نفس الـ DTD!)]]، [[lec7-s37|S37–39 Defining elements]]، [[lec7-s40|S40–41 ATTLIST]]، [[lec7-s46|S46 EMPTY]] |
+| [[lab6-q1a|Q1(a) well-formed vs valid]] | [[lec7-s11|S11–12 Well-formed]]، [[lec7-s13|S13–15 Valid]]، [[lec7-s16|S16 مقارنة]] |
+| [[lab6-q1b|Q1(b) DTD vs Schema]] | [[lec7-s34|S34 DTD]]، [[lec7-s47|S47–49 Schema]]، [[lec7-s50|S50–51 مثال note]] |
+| [[lab6-q2|Q2 MathML]] | [[lec7-s54|S54–56 MathML]]، [[lec7-s57|S57–59 elements]]، [[lec7-s60|S60 Integral]] |
+
+@S 8|Theory + Practice revision plan|CA
+>CA خطة من 7 جولات — كل جولة: اقرأ الشرائح ← حل المعمل دون النظر للحل ← قارن ← اختبر نفسك في ساحة المعركة.
+>> **الجولة 1 — HTML:** المحاضرة 1 كاملة ← Lab 1 (الجزآن) ← أسئلة lec1 و lab1 في ساحة المعركة.
+>> **الجولة 2 — CSS:** المحاضرة 2 ← Lab 2 + ملخص Css_styles ← ارسم box model من الذاكرة.
+>> **الجولة 3 — JavaScript:** المحاضرة 3 ← Lab 3 ← احفظ جدول typeof.
+>> **الجولة 4 — DOM:** المحاضرة 4 ← Lab 4 ← تدرّب على عدّ فهارس getElementsByTagName.
+>> **الجولة 5 — Security:** المحاضرة 5 ← الشريحة 5 أعلاه (ربط الأمن بأكواد المعامل) ← جدول OWASP.
+>> **الجولة 6 — PHP:** المحاضرة 6 ← Lab 5 ← نفّذ أنماط regex الـ 12 ذهنياً.
+>> **الجولة 7 — XML:** المحاضرة 7 ← Lab 6 ← اكتب DTD لرسالة من الذاكرة.
+REF: battle=Final Battle, cards=Flashcards

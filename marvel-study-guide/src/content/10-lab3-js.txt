@@ -1,0 +1,266 @@
+id: lab3
+kind: lab
+badge: LAB 3 • DANGER ROOM
+short: Lab3 JS
+en: Lab 3: JavaScript
+ar: المعمل 3: JavaScript
+file: Lab3-javascript.docx + Lab3_JavaScript.pdf (الحل الرسمي)
+hero: SM
+c1: #b3121b
+c2: #1f4fbf
+tag: سبايدر مان يطلق شباك الأحداث: onclick ودالة change()، ملف JS خارجي، تمرير معاملات، تغيير الأنماط، typeof و instanceof، والتحقق من النموذج.
+---
+@H أهداف المعمل وأدواته
+- **الهدف:** ربط حدث onclick بدالة، تعديل محتوى عنصر بـ `getElementById(...).innerHTML`، نقل السكربت لملف خارجي، تمرير معامل (argument) للدالة، تغيير style بالجافاسكربت، فهم typeof/instanceof، والتحقق من نموذج.
+- **الأدوات:** محرر نصوص + متصفح. افتح **Developer Tools** (F12) ← تبويب **Console** لرؤية الأخطاء.
+- **ملفات:** `lab3.html` و `external.js` في نفس المجلد (من السؤال 2 فصاعداً).
+- **مصدر الحل:** `Lab3_JavaScript.pdf` (رسمي). نص الأسئلة من `Lab3-javascript.docx`.
+REF: lec3-s5=Embedding script code
+
+@Q 1|Q1 — Paragraph, button and change() function|SM
+SRC: Lab3-javascript.docx — Q1
+EN: Create a new html page
+EN: A paragraph with an id test, the included text is ‘hello world”
+EN: A button with type button, the text that appear inside the button is ‘try me”
+EN: Create an event that when you click on the button you call a function called “change()” %with no parameters
+EN: Write the a script defining the function ‘change()’ that will change the content of the previous paragraph to “Success”
+**الترجمة:**
+- أنشئ صفحة HTML جديدة.
+- فقرة لها id اسمه test، والنص بداخلها "hello world".
+- زر من النوع button، والنص الظاهر داخله "try me".
+- أنشئ حدثاً بحيث عند الضغط على الزر تُستدعى دالة اسمها "change()" بدون معاملات.
+- اكتب سكربتاً يعرّف الدالة change() التي تغيّر محتوى الفقرة السابقة إلى "Success".
+! نص السؤال يحتوي رموزاً زائدة/غير متطابقة: علامات تنصيص مختلطة (‘…” ) ورمز `%` قبل "with no parameters"، و"Write the a script". المقصود واضح رغم ذلك.
+```html الحل الرسمي — Question 1
+<h1>A Web Page</h1>
+<p id="test"> hello world </p>
+<button type="button" onclick="change()">Try me</button>
+Or
+
+<input type=button value='Try me' onclick="change(')">
+
+<script>
+function change() {
+document.getElementById("test").innerHTML = "Sucesss";
+}
+</script>
+
+</body>
+```
+@H شرح سطر بسطر
+- `<p id="test">` — الـ id هو "المقبض" الذي تمسك به الجافاسكربت العنصر.
+- `onclick="change()"` — عند الضغط تُنفّذ الدالة.
+- `Or` — طريقة بديلة لعمل الزر: `<input type=button value='Try me'>`.
+- `document.getElementById("test")` يُرجع عنصر الفقرة، و `.innerHTML = …` يستبدل محتواه.
+! الحل الرسمي يكتب النص "**Sucesss**" (خطأ إملائي) والسؤال يطلب "**Success**".
+! في البديل: `onclick="change(')"` — علامة تنصيص مفردة يتيمة داخل القوسين، فهذا **خطأ صياغي** (SyntaxError: unterminated string) ولن تعمل الدالة عند الضغط. الصحيح: `onclick="change()"`.
+! المقتطف الرسمي ينتهي بـ `</body>` دون وجود `<html>`, `<head>`, `<body>` افتتاحية في المقتطف (الصفحة الكاملة في آخر المعمل).
+```out
+(قبل الضغط)  hello world
+(بعد الضغط)  Sucesss      ← حسب الحل الرسمي (Success حسب السؤال)
+```
+XX `getElementByID` (حرف D كبير) — خطأ؛ الصحيح `getElementById`. وإذا كتبت id خاطئاً يُرجع `null` فيظهر TypeError عند `.innerHTML`.
+REF: lec3-s26=Events, lec3-s27=onclick example, lec4-s18=Changing HTML Elements
+
+@Q 2|Q2 — Move the JavaScript to an external file|IM
+SRC: Q2
+EN: transform the previous code in order to have the javascript in an external file
+**الترجمة:** حوّل الكود السابق بحيث تكون الجافاسكربت في ملف خارجي.
+>> انسخ محتوى السكربت (بدون وسمي `<script>` و `</script>`) إلى ملف خارجي اسمه `external.js`.
+>> أضف الكود التالي إلى قسم head في ملف HTML:
+```html الحل الرسمي — Question 2
+<script src=external.js> </script>
+```
+```js external.js (بعد السؤال 2)
+function change() {
+document.getElementById("test").innerHTML = "Sucesss";
+}
+```
+! الحل الرسمي يكتب "the hml file" — المقصود html file.
+XX ملف .js الخارجي **لا يحتوي** وسوم `<script>` — انظر الملف الكامل في نهاية المعمل (فيه هذا الخطأ بالضبط!).
+REF: lec3-s10=External JavaScript, lec3-s11=External JS (cont.)
+
+@Q 3|Q3 — Pass the displayed text as an argument|SM
+SRC: Q3 (الحل الرسمي يجمع السؤالين 3 و 4)
+EN: change the previous code in order to have the new displayed text as an argument of the function change(     )
+**الترجمة:** عدّل الكود السابق بحيث يكون النص الجديد المعروض **معاملاً** (argument) للدالة change().
+```html الحل الرسمي — Questions 3 and 4 (HTML)
+<p id="test"> hello world </p>
+<button type="button" onclick="change('success')">Try me</button>
+```
+```js الحل الرسمي — external.js (Q3 + Q4)
+function change(_text){
+document.getElementById("test").innerHTML = _text;
+document.getElementById("test").style.fontSize='30px';
+document.getElementById("test").style.background='#ff5500';
+document.getElementById("test").style.border='6px solid blue';
+}
+```
+- `_text` **معامل** (parameter) في التعريف؛ و `'success'` **وسيط** (argument) عند الاستدعاء. الشرطة السفلية جزء من الاسم فقط.
+- لاحظ: علامات تنصيص **مفردة** `'success'` داخل قيمة onclick المحاطة بعلامات **مزدوجة**.
+~ الآن الدالة مثل شبكتي: أرميها مع أي نص، وتلصقه في الفقرة!
+REF: lec3-s25=Functions
+
+@Q 4|Q4 — Style the paragraph from JavaScript|ST
+SRC: Q4
+EN: the style of the paragraph should be with font size 30px, background equal to #ff5500 and border : solid blue 6px
+**الترجمة:** يجب أن يكون نمط الفقرة: حجم الخط 30px، والخلفية #ff5500، والحدود: solid blue 6px.
+- الحل في نفس external.js أعلاه (Q3): الأسطر الثلاثة الأخيرة.
+| CSS | JavaScript |
+| `font-size` | `.style.fontSize` |
+| `background` | `.style.background` |
+| `border` | `.style.border` |
+>BW القاعدة: اسم الخاصية في JS = اسم CSS بعد حذف الشرطة وتكبير الحرف التالي (camelCase): font-size ← fontSize.
+```out
+(بعد الضغط على Try me)
+success   ← بخط 30px، خلفية برتقالية #ff5500، وحدود زرقاء متصلة 6px
+```
+XX `style.font-size = '30px'` خطأ في JS (تُفهم كعملية طرح)؛ استخدم `fontSize`.
+REF: lec3-s30=JS can change CSS style, lec4-s29=Changing HTML Style
+
+@Q 5|Q5 — Write the output (typeof / instanceof)|BB
+SRC: Q5
+EN: Write the output of the following code:
+**الترجمة:** اكتب مخرجات الكود التالي:
+```html
+<script>
+function f(){}
+let cars = ["Saab","Volvo","BMW"];
+document.write (typeof "John" +"<br>");
+document.write (typeof 3.14+"<br>");
+document.write (typeof someThingNotDeclared+"<br>");
+document.write (typeof cars+"<br>");
+document.write (typeof f +"<br>");
+document.write ( [1, 2] instanceof Object);
+</script>
+```
+{{sol الحل الرسمي — المخرجات
+```out
+string
+number
+undefined
+object
+function
+true
+```
+| السطر | التعبير | الناتج | السبب |
+| 4 | `typeof "John"` | string | نص بين علامتي تنصيص |
+| 5 | `typeof 3.14` | number | كل الأعداد (صحيحة وعشرية) نوعها number |
+| 6 | `typeof someThingNotDeclared` | undefined | typeof لا يرمي خطأ مع متغير غير معرّف |
+| 7 | `typeof cars` | object | المصفوفات كائنات في JS |
+| 8 | `typeof f` | function | الدوال لها نوع خاص في typeof |
+| 9 | `[1, 2] instanceof Object` | true | المصفوفة نسخة من Object (Array يرث من Object) |
+- عمليات الطرح/الجمع: `typeof "John" + "<br>"` تُحسب كـ `(typeof "John") + "<br>"` لأن typeof أعلى أولوية من +.
+- تم التحقق من هذه النتائج بالتنفيذ الفعلي.
+}}
+XX لو كتبت `someThingNotDeclared` **بدون** typeof لظهر ReferenceError؛ typeof وحده آمن.
+REF: lec3-s22=typeof and instanceof, lec3-s23=Typeof operator, lec3-s13=Datatypes
+
+@Q 6|Q6 — Form with a name validator|WV
+SRC: Q6
+EN: - Write a form where the user can enter a name
+EN: - write a validator to check if the user has actually entered a name
+**الترجمة:**
+- اكتب نموذجاً يستطيع المستخدم إدخال اسم فيه.
+- اكتب دالة تحقق (validator) تفحص هل أدخل المستخدم اسماً فعلاً.
+```html الحل الرسمي — Question 6 (form)
+<form id=f1 onsubmit="validate()">
+<input type=text name=n1>
+<input type=submit value=Send>
+</form>
+```
+```html الحل الرسمي — A first solution
+<script>
+function validate(){
+if(document.forms['f1']['n1'].value=="")
+alert ("please");
+}
+</script>
+```
+```html الحل الرسمي — A second solution
+<script>
+function validate2(){
+if(document.forms[0][0].value=="")
+alert ("please");
+}</script>
+```
+@H شرح الحلين
+- **الحل الأول:** `document.forms['f1']` النموذج ذو id="f1"، ثم `['n1']` الحقل ذو name="n1"، ثم `.value` القيمة المكتوبة. إذا كانت نصاً فارغاً `""` تظهر رسالة "please".
+- **الحل الثاني:** `document.forms[0]` أول نموذج في الصفحة، و `[0]` أول عنصر فيه (حقل النص). نفس الفكرة بالفهارس.
+! الحل الثاني اسمه `validate2` لكن النموذج يستدعي `validate()`؛ لاستخدامه يجب تعديل onsubmit إلى `validate2()`.
+! الدالة تُظهر التنبيه لكنها **لا تمنع إرسال النموذج** (لا يوجد `return false`). المحاضرة 3 (الشريحة 32) تستخدم الأسلوب الصحيح:
+```html تصحيح مقترح (مُولَّد — ليس من الحل الرسمي)
+<form id=f1 onsubmit="return validate()">
+<input type=text name=n1>
+<input type=submit value=Send>
+</form>
+<script>
+function validate(){
+  if(document.forms['f1']['n1'].value==""){
+    alert("please");
+    return false;   // يمنع الإرسال
+  }
+  return true;
+}
+</script>
+```
+XX حقل فيه مسافة واحدة " " يجتاز هذا التحقق لأنه ليس "" — يمكن استخدام `.value.trim()==""` (إضافة مُولَّدة).
+REF: lec3-s29=onsubmit Event, lec3-s32=Form Validation, lec4-s19=document.forms
+
+@Q 7|Complete official files — lab3.html + external.js|IM
+SRC: Lab3_JavaScript.pdf — lab3.html و "extrernal js"
+```html lab3.html — الحل الرسمي
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+<script src=external.js>
+</script>
+<p id="test">Hello world</p>
+<button type="button"onclick="change('success')"> try me </button>
+<input type=button value='try me' onclick="change('the text from the second button')">
+<form id=f1 onsubmit="validate()">
+<input type=text name=n1>
+<input type=submit value=Send>
+</form>
+</body>
+</html>
+```
+```js external.js — الحل الرسمي (كما ورد)
+function change(_text){
+document.getElementById("test").innerHTML = _text;
+document.getElementById("test").style.fontSize='30px';
+document.getElementById("test").style.background='#ff5500';
+document.getElementById("test").style.border='6px solid blue';
+}
+
+<script>
+function validate(){
+if(document.forms['f1']['n1'].value=="")
+alert ("please");
+}
+</script>
+```
+! **خطأ مهم في الحل الرسمي:** ملف external.js يحتوي وسمي `<script>` و `</script>`. ملف JS الخارجي يجب أن يحتوي كود JavaScript فقط، ووجود `<` يسبب **SyntaxError: Unexpected token '<'** (تم التحقق بفحص الملف). خطأ الصياغة يمنع تنفيذ **الملف كله**، أي أن change() أيضاً لن تُعرّف، وسيظهر عند الضغط "ReferenceError: change is not defined".
+```js external.js — النسخة المصححة (مُولَّدة: حذف وسمي script فقط)
+function change(_text){
+document.getElementById("test").innerHTML = _text;
+document.getElementById("test").style.fontSize='30px';
+document.getElementById("test").style.background='#ff5500';
+document.getElementById("test").style.border='6px solid blue';
+}
+
+function validate(){
+if(document.forms['f1']['n1'].value=="")
+alert ("please");
+}
+```
+- `<script src=external.js>` في body **قبل** الفقرة: يعمل هنا لأن الدوال لا تُنفّذ إلا عند الضغط (وعندها تكون الفقرة موجودة).
+- الزر الثاني يمرر نصاً مختلفاً 'the text from the second button' — نفس الدالة، وسيط مختلف.
+! سؤال 2 يطلب وضع `<script src>` في **head**، والملف الكامل يضعه في **body**. كلاهما يعمل هنا.
+! `type="button"onclick=` بدون مسافة بين الخاصيتين — المتصفحات تتسامح معه، لكنه غير صحيح في HTML.
+! عنوان الملف في الـ PDF مكتوب "extrernal js" (خطأ إملائي).
+>> ضع الملفين في مجلد واحد وافتح lab3.html.
+>> افتح Console (F12) — مع النسخة الرسمية سترى SyntaxError؛ مع النسخة المصححة لا أخطاء.
+>> اضغط الزرين، ثم جرّب إرسال النموذج فارغاً.
