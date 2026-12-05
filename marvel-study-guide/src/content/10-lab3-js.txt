@@ -8,7 +8,7 @@ file: Lab3-javascript.docx + Lab3_JavaScript.pdf (الحل الرسمي)
 hero: SM
 c1: #b3121b
 c2: #1f4fbf
-tag: سبايدر مان يطلق شباك الأحداث: onclick ودالة change()، ملف JS خارجي، تمرير معاملات، تغيير الأنماط، typeof و instanceof، والتحقق من النموذج.
+tag: onclick ودالة change()، ملف JS خارجي، تمرير معاملات، تغيير الأنماط، typeof و instanceof، والتحقق من النموذج.
 ---
 @H أهداف المعمل وأدواته
 - **الهدف:** ربط حدث onclick بدالة، تعديل محتوى عنصر بـ `getElementById(...).innerHTML`، نقل السكربت لملف خارجي، تمرير معامل (argument) للدالة، تغيير style بالجافاسكربت، فهم typeof/instanceof، والتحقق من نموذج.

@@ -341,3 +341,98 @@ body.nb-side .toc{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(3
 body.nb-side.tocopen .toc{transform:none}
 body.nb-side .tocbtn{display:inline-flex}
 body.nb-side .cover .in{grid-template-columns:minmax(0,1fr);min-height:0}
+
+/* ================= comic story layer ================= */
+/* issue covers: duo facing each other, villain lurking, sound-effect burst */
+.cover.story .stitle{font:clamp(30px,4.6vw,58px)/1 "Bangers",Impact,sans-serif;color:var(--gold);-webkit-text-stroke:2px var(--ink);text-shadow:4px 4px 0 var(--ink);letter-spacing:1.5px;direction:ltr;margin-top:10px}
+.cover.story .sduo{display:inline-block;font:17px/1.3 "Bangers","Lalezar",sans-serif;letter-spacing:1px;background:#fff;color:var(--ink);border:3px solid var(--ink);padding:4px 10px 2px;margin:6px 0 2px;box-shadow:3px 3px 0 var(--ink)}
+.cover.story h1{font-size:clamp(24px,3vw,36px);text-shadow:3px 3px 0 var(--ink)}
+.cover.story .logline{margin:0 0 8px;font-weight:700}
+.duo{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:120px}
+.duo svg{width:50%;height:auto;filter:drop-shadow(4px 4px 0 var(--ink))}
+.duo .d2{transform:scaleX(-1);margin-inline-start:-14%}
+.duo.big{min-height:320px;align-self:stretch}
+.duo.big svg.d1,.duo.big svg.d2{width:min(250px,46%);position:relative;z-index:2}
+.duo.big .dv{position:absolute;top:2%;inset-inline-start:2%;width:min(120px,24%);opacity:.95;z-index:1;filter:drop-shadow(3px 3px 0 var(--ink)) saturate(1.2)}
+.burst{position:absolute;top:4%;inset-inline-end:2%;z-index:3;font:clamp(24px,3vw,40px)/1 "Bangers",sans-serif;color:var(--red);background:var(--gold);padding:22px 18px;-webkit-text-stroke:1.5px var(--ink);transform:rotate(-10deg);direction:ltr;
+ clip-path:polygon(50% 0,61% 22%,85% 8%,78% 33%,100% 38%,80% 54%,96% 76%,70% 72%,64% 100%,50% 78%,34% 100%,30% 72%,4% 78%,20% 54%,0 38%,22% 33%,14% 8%,39% 22%)}
+/* Rogue × Gambit: ace-of-hearts playing card frame */
+.duo.big.cards{background:#fff;border:5px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);margin:6px;padding:28px 10px 0;background-image:radial-gradient(circle at 50% 60%,#ffc2dc 0 38%,transparent 39%)}
+.duo.big.cards::before,.duo.big.cards::after{content:"A\2665";position:absolute;font:34px/0.9 "Bangers",serif;color:var(--red);white-space:pre;text-align:center;width:30px}
+.duo.big.cards::before{top:10px;left:12px}.duo.big.cards::after{bottom:10px;right:12px;transform:rotate(180deg)}
+/* panels */
+.strip{margin:0 0 26px;border:5px solid var(--ink);background:var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.strip-h{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--gold);padding:6px 12px;border-bottom:4px solid var(--ink)}
+.strip-h span{font:22px/1 "Bangers",sans-serif;letter-spacing:1px;direction:ltr}
+.strip-h small{font-size:13px;font-weight:700}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:5px;background:var(--ink)}
+.cpanel{position:relative;margin:0;display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto 1fr;gap:8px 10px;padding:10px;min-height:150px;
+ background:radial-gradient(rgba(20,20,20,.16) 1.2px,transparent 1.6px) 0 0/7px 7px,linear-gradient(160deg,#fff7d6,#ffe39a);overflow:hidden}
+.cpanel:nth-child(2){background:radial-gradient(rgba(20,20,20,.16) 1.2px,transparent 1.6px) 0 0/7px 7px,linear-gradient(160deg,#dff3ff,#9fd6ff)}
+.cpanel:nth-child(3){background:radial-gradient(rgba(255,255,255,.18) 1.2px,transparent 1.6px) 0 0/7px 7px,linear-gradient(160deg,#3a2a52,#160e26)}
+.cpanel.vil,.cpanel:nth-child(3).vil{background:radial-gradient(rgba(255,255,255,.14) 1.2px,transparent 1.6px) 0 0/7px 7px,linear-gradient(160deg,#2a1020,#0b0610)}
+.cpanel .cap{grid-column:1/-1;justify-self:start;background:var(--gold);border:3px solid var(--ink);padding:3px 10px;font:700 14px/1.5 "Cairo",sans-serif;box-shadow:2px 2px 0 var(--ink);max-width:100%}
+.cpanel .art{grid-row:2;align-self:end;width:96px;height:112px;border:3px solid var(--ink);background:#fff;border-radius:50% 50% 8px 8px;overflow:hidden;box-shadow:3px 3px 0 var(--ink)}
+.cpanel .art svg{width:100%;height:100%;display:block}
+.cpanel .bubble{grid-row:2;align-self:center;position:relative;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:8px 13px;font:600 16px/1.7 "Cairo",sans-serif;box-shadow:3px 3px 0 var(--ink)}
+.cpanel .bubble::before{content:"";position:absolute;bottom:14px;inset-inline-start:-15px;border:9px solid transparent;border-inline-end:14px solid var(--ink)}
+.cpanel .bubble::after{content:"";position:absolute;bottom:17px;inset-inline-start:-9px;border:6px solid transparent;border-inline-end:10px solid #fff}
+.cpanel .bubble b{display:block;font:15px/1.2 "Lalezar",sans-serif}
+.cpanel.vil .bubble{background:#1b0d14;color:#ffe3ee;border-color:#ff3b7a;border-radius:6px;font-family:"JetBrains Mono","Cairo",monospace;font-size:14.5px}
+.cpanel.vil .bubble::after{border-inline-end-color:#1b0d14}
+.cpanel.vil .cap{background:#ff3b7a;color:#fff}
+/* story beat at the top of a slide */
+.cpanel.beat{border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);margin:0 0 18px;min-height:0}
+.cpanel.beat .art{width:80px;height:94px}
+.cpanel.beat{grid-template-columns:80px minmax(0,1fr)}
+/* ending */
+.strip.end{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:5px}
+.strip.end .tbc{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px;background:var(--red);color:#fff}
+.strip.end .tbc b{font:clamp(26px,3vw,38px)/1 "Bangers",sans-serif;letter-spacing:1px;direction:ltr;color:var(--gold);-webkit-text-stroke:1px var(--ink);text-shadow:3px 3px 0 var(--ink)}
+.strip.end .tbc span{font:700 16px/1.6 "Cairo",sans-serif}
+@media (max-width:700px){.strip.end{grid-template-columns:minmax(0,1fr)}.cpanel{grid-template-columns:70px minmax(0,1fr)}.cpanel .art{width:70px;height:82px}.duo.big{min-height:220px}}
+/* home: cards and cast list */
+.card .top .duo{height:100%;min-height:0;align-items:flex-end}
+.card .top .duo svg{width:48%}
+.card .ctitle{font:20px/1.05 "Bangers",sans-serif;letter-spacing:1px;direction:ltr;text-align:start;color:var(--c1)}
+.card .cduo{font:12px/1.4 "Bangers",sans-serif;letter-spacing:.8px;direction:ltr;text-align:start;color:#555;margin-bottom:4px}
+.castlist{display:grid;gap:12px}
+.castrow{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,2.2fr);gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:#fff;border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:10px 12px;border-inline-start:14px solid var(--c1)}
+.castrow:hover{transform:translate(-1px,-1px);box-shadow:7px 7px 0 var(--ink)}
+.castrow .ci{display:flex;flex-direction:column;gap:3px}
+.castrow .ci .issue{align-self:start;background:var(--ink);color:#fff;font:14px "Bangers",sans-serif;padding:3px 8px 1px;direction:ltr}
+.castrow .ci b{font:24px/1 "Bangers",sans-serif;letter-spacing:1px;direction:ltr;text-align:start;color:var(--c1)}
+.castrow .ci small{font-size:13px;color:#555}
+.castrow .cm{display:flex;flex-wrap:wrap;gap:8px}
+.castrow .m{display:flex;flex-direction:column;align-items:center;width:74px;font-size:12px;font-weight:700;text-align:center;line-height:1.3}
+.castrow .m svg{width:62px;height:62px;border:3px solid var(--ink);border-radius:50%;background:#fff;box-shadow:2px 2px 0 var(--ink)}
+.castrow .m.v svg{background:#1b0d14;border-color:#ff3b7a}
+.castrow .m i{font-style:normal}
+@media (max-width:700px){.castrow{grid-template-columns:minmax(0,1fr)}}
+
+/* per-issue page motif (behind everything) */
+body[data-motif]:not([data-motif=""]){background-color:var(--paper)}
+body[data-motif=web]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='none' stroke='%23141414' stroke-opacity='.09' stroke-width='1.2'%3E%3Cpath d='M0 0L160 160M160 0L0 160M80 0V160M0 80H160'/%3E%3Ccircle cx='80' cy='80' r='22'/%3E%3Ccircle cx='80' cy='80' r='46'/%3E%3Ccircle cx='80' cy='80' r='72'/%3E%3C/g%3E%3C/svg%3E")}
+body[data-motif=cards]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70'%3E%3Cpath d='M17 10l7 10-7 10-7-10z' fill='%23c2186b' fill-opacity='.10'/%3E%3Cpath d='M52 42c-4-6-12-2-8 4l8 8 8-8c4-6-4-10-8-4z' fill='%23c8102e' fill-opacity='.09'/%3E%3C/svg%3E")}
+body[data-motif=verse]{background-image:repeating-linear-gradient(115deg,rgba(255,79,176,.07) 0 14px,transparent 14px 40px,rgba(56,225,255,.08) 40px 52px,transparent 52px 90px)}
+body[data-motif=mystic]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='none' stroke='%23ff8a1a' stroke-opacity='.16' stroke-width='1.4'%3E%3Ccircle cx='70' cy='70' r='40'/%3E%3Ccircle cx='70' cy='70' r='30' stroke-dasharray='4 5'/%3E%3Cpath d='M70 30L104 90H36Z'/%3E%3Cpath d='M70 110L36 50H104Z'/%3E%3C/g%3E%3C/svg%3E")}
+body[data-motif=snow]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='%2323334f' fill-opacity='.14'%3E%3Ccircle cx='12' cy='18' r='2.2'/%3E%3Ccircle cx='60' cy='8' r='1.6'/%3E%3Ccircle cx='38' cy='50' r='2.6'/%3E%3Ccircle cx='80' cy='66' r='1.8'/%3E%3Ccircle cx='20' cy='78' r='1.5'/%3E%3C/g%3E%3Cpath d='M70 26l2.4 5 5.4.6-4 3.6 1.1 5.3-4.9-2.7-4.9 2.7 1.1-5.3-4-3.6 5.4-.6z' fill='%23c8102e' fill-opacity='.10'/%3E%3C/svg%3E")}
+body[data-motif=tech]{background-image:linear-gradient(rgba(123,92,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(123,92,255,.08) 1px,transparent 1px);background-size:26px 26px}
+body[data-motif=phoenix]{background-image:radial-gradient(circle at 85% 10%,rgba(255,178,26,.16),transparent 40%),radial-gradient(circle at 10% 90%,rgba(200,16,46,.10),transparent 45%),radial-gradient(rgba(20,20,20,.08) 1.1px,transparent 1.5px);background-size:auto,auto,9px 9px;background-attachment:fixed,fixed,scroll}
+/* cover backdrops per motif */
+.cover.story.web{background:radial-gradient(circle at 78% 28%,#fff3b0 0 9%,transparent 9.5%),linear-gradient(180deg,#0b1a44,#3a2a7a 60%,#c8102e)}
+.cover.story.cards{background:repeating-linear-gradient(45deg,#c2186b 0 18px,#7a0f45 18px 36px)}
+.cover.story.verse{background:linear-gradient(115deg,#141414 0 30%,#ff4fb0 30% 34%,#141414 34% 60%,#38e1ff 60% 63%,#1f1147 63%)}
+.cover.story.mystic{background:radial-gradient(circle at 75% 55%,#ff8a1a 0 6%,#b0124a 6% 26%,#2b0f45 26% 60%,#12062a 60%)}
+.cover.story.snow{background:radial-gradient(#ffffff 1.4px,transparent 1.8px) 0 0/22px 22px,linear-gradient(180deg,#0f1c2e,#3a4a66 70%,#c8102e)}
+.cover.story.tech{background:linear-gradient(rgba(123,92,255,.25) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(123,92,255,.25) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(160deg,#120a2a,#2b1460)}
+.cover.story.phoenix{background:radial-gradient(circle at 75% 60%,#ffe14a 0 8%,#ff8a1a 8% 22%,#c8102e 22% 46%,#3d0a1e 46%)}
+@media print{.strip,.cpanel.beat,.duo .burst{display:none!important}}
+/* cover composition: duo up front, villain looming behind them, burst in the corner */
+.duo.big{min-height:350px}
+.duo.big svg.d1,.duo.big svg.d2{width:58%;max-width:280px}
+.duo.big .d2{margin-inline-start:-20%}
+.duo.big .dv{top:0;left:50%;right:auto;inset-inline-start:auto;transform:translateX(-50%);width:40%;max-width:180px;z-index:1;opacity:.92}
+.burst{top:3%;left:0;right:auto;inset-inline-end:auto}
+.duo.big.cards{padding-top:34px}
+.duo.big.cards .dv{top:20%}

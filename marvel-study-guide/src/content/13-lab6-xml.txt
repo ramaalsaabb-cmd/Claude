@@ -8,7 +8,7 @@ file: Lab6_XML.docx (الأسئلة) + Lab6_XML.pdf (الحل الرسمي)
 hero: SW
 c1: #7a0c3a
 c2: #d6336c
-tag: سكارليت ويتش تكتب رسالة مطابقة لـ DTD، تفرّق بين well-formed و valid وبين DTD و Schema، وترسم تكاملاً بلغة MathML.
+tag: رسالة مطابقة لـ DTD، والتفريق بين well-formed و valid وبين DTD و Schema، ورسم تكامل بلغة MathML.
 ---
 @H أهداف المعمل وأدواته
 - **الهدف:** كتابة مستند XML يطابق DTD معطى، التحقق من صلاحيته، فهم الفروق النظرية (well-formed/valid و DTD/Schema)، وكتابة معادلة بلغة MathML.

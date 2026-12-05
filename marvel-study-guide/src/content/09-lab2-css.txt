@@ -8,7 +8,7 @@ file: lab2_CSS.docx + Lab2_CSS.pdf (الحل الرسمي) + Css_styles.docx (م
 hero: ST
 c1: #0b4fa8
 c2: #2a7de1
-tag: ستورم تتحكم في الطقس… والأنماط: Hello World بثلاث طرق (inline/embedded/external)، نموذج تسجيل بتنسيق خارجي، وثلاث صناديق متداخلة بـ z-index.
+tag: Hello World بثلاث طرق (inline/embedded/external)، نموذج تسجيل بتنسيق خارجي، وثلاث صناديق متداخلة بـ z-index.
 ---
 @H أهداف المعمل وأدواته
 - **الهدف:** تطبيق طرق إدراج CSS الثلاث (inline و embedded و external)، خصائص الخطوط والظلال، الحدود والهوامش والحشو، الخلفيات، التموضع (position) و z-index.

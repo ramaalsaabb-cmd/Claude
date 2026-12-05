@@ -8,7 +8,7 @@ file: chap7_XML.pptx
 hero: SW
 c1: #b0124a
 c2: #ff3b7a
-tag: سكارليت ويتش تعيد تشكيل البيانات: بنية مستند XML، القواعد الجيدة (well-formed) والصلاحية (valid)، أسماء العناصر، فضاءات الأسماء، DTD، XML Schema، و MathML. (63 شريحة)
+tag: بنية مستند XML، القواعد الجيدة (well-formed) والصلاحية (valid)، أسماء العناصر، فضاءات الأسماء، DTD، XML Schema، و MathML. (63 شريحة)
 ---
 @S 1|Faculty of Computer and Information Sciences|X
 كلية علوم الحاسب والمعلومات — قسم تقنية المعلومات. شريحة غلاف.

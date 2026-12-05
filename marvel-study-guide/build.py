@@ -32,7 +32,7 @@ def main():
     chapters = [load_chapter(p) for p in sorted((SRC / "content").glob("*.txt"))]
     quizzes = [p.read_text(encoding="utf-8") for p in sorted((SRC / "quiz").glob("*.txt"))]
     css = (SRC / "style.css").read_text(encoding="utf-8")
-    heroes = (SRC / "heroes.js").read_text(encoding="utf-8")
+    heroes = "\n".join((SRC / f).read_text(encoding="utf-8") for f in ("heroes.js", "heroes2.js", "story.js"))
     engine = (SRC / "engine.js").read_text(encoding="utf-8")
     shell = (SRC / "shell.html").read_text(encoding="utf-8")
     data = "window.CH=" + js_str(chapters) + ";\nwindow.QUIZ_SRC=" + js_str(quizzes) + ";"

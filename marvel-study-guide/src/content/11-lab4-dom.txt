@@ -8,7 +8,7 @@ file: Lab4_DOM.docx + Lab_4_DOM.pdf (الحل الرسمي) + LabDom-DynamicTabl
 hero: DS
 c1: #4b1d6e
 c2: #e0661b
-tag: دكتور سترينج يفتح بوابات DOM: تغيير الخصائص والأنماط، إنشاء جدول ديناميكي بـ createElement، التمرير بـ scrollBy، و transition مع مصفوفة ألوان.
+tag: تغيير الخصائص والأنماط، إنشاء جدول ديناميكي بـ createElement، التمرير بـ scrollBy، و transition مع مصفوفة ألوان.
 ---
 @H أهداف المعمل وأدواته
 - **الهدف:** الوصول للعناصر بـ getElementsByTagName و getElementById و getElementsByClassName، تعديل الخصائص (setAttribute و .type و .value)، تعديل style، إنشاء عناصر ديناميكياً (createElement و appendChild)، كائن window (scrollBy)، وأحداث الفأرة مع CSS transition.

@@ -8,7 +8,7 @@ file: chap1-HTML.pptx
 hero: IM
 c1: #c8102e
 c2: #e8475d
-tag: مهمة آيرون مان الأولى: بناء هيكل صفحة الويب — الوسوم (Tags)، الخصائص (Attributes)، الصور، الجداول، القوائم، الروابط، النماذج (Forms)، وميزات HTML5. (46 شريحة)
+tag: بناء هيكل صفحة الويب — الوسوم (Tags)، الخصائص (Attributes)، الصور، الجداول، القوائم، الروابط، النماذج (Forms)، وميزات HTML5. (46 شريحة)
 ---
 @S 1|Faculty of Computer and Information Sciences|X
 كلية علوم الحاسب والمعلومات — قسم تقنية المعلومات (Information Technology Department).
@@ -16,7 +16,7 @@ IMG: شريحة غلاف تحمل شعار الجامعة ورقم الشريح�
 
 @S 2|Web Systems and Technologies — IT 481 T — Lecture 1: HTML|X
 مقرر **أنظمة وتقنيات الويب** (Web Systems and Technologies)، رمز المقرر `IT 481 T`، المحاضرة الأولى: **HTML**.
->X مرحباً بكم في مدرسة إكزافيير. أول درس: اللغة التي تُبنى بها كل صفحة ويب.
+>X مرحباً بكم في العدد الأول. أول درس: اللغة التي تُبنى بها كل صفحة ويب.
 
 @S 3|Introduction|X
 - **اتحاد الشبكة العالمية** World Wide Web Consortium (`W3C`) هو مجتمع دولي يطوّر **معايير مفتوحة** (open standards) لضمان النمو طويل المدى للويب.
