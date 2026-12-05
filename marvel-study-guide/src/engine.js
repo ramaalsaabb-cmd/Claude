@@ -439,7 +439,7 @@ function bindChapter(ch) {
   const pg = $('#pager');
   $('#pm') && ($('#pm').onclick = () => { pageMode = !pageMode; document.body.classList.toggle('pagemode', pageMode); pg.style.display = pageMode ? 'flex' : 'none'; $('#pm').textContent = pageMode ? 'عرض كل اللوحات' : 'وضع الصفحات (لوحة بلوحة)'; if (pageMode) showPage(0); });
   if (pageMode) { document.body.classList.add('pagemode'); pg.style.display = 'flex'; showPage(0); }
-  $('#nbk') && ($('#nbk').onclick = () => openNotebook(ch));
+  $('#nbk') && ($('#nbk').onclick = () => openNotebook(ch.id));
   $('#pv') && ($('#pv').onclick = () => showPage(pageIdx - 1));
   $('#nx') && ($('#nx').onclick = () => showPage(pageIdx + 1));
   $('#rm') && ($('#rm').onclick = () => { const on = document.body.classList.toggle('reading'); try { if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => { }); else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => { }); } catch (e) { } });
@@ -493,7 +493,7 @@ document.addEventListener('click', e => {
   if (!e.target.closest('.srch') && !e.target.closest('#sres')) $('#sres').classList.remove('show');
 });
 document.addEventListener('keydown', e => {
-  if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) || document.body.classList.contains('nbopen')) return;
+  if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) || document.body.classList.contains('nb-full')) return;
   const fwd = e.key === 'ArrowLeft', back = e.key === 'ArrowRight'; // RTL: left = next
   if ($('#fc')) { if (fwd) $('#fn').click(); if (back) $('#fp').click(); if (e.key === ' ') { e.preventDefault(); $('#ff').click(); } return; }
   if (pageMode && curChapter) { if (fwd) showPage(pageIdx + 1); if (back) showPage(pageIdx - 1); }
@@ -605,30 +605,60 @@ const nbLocal = (ch, p) => { try { return JSON.parse(localStorage.getItem('it481
 
 document.body.insertAdjacentHTML('beforeend', `<div class="nb" id="nb" hidden role="dialog" aria-label="دفتر الملاحظات">
 <div class="nbbar">
- <b class="nbt" id="nbt"></b>
+ <b class="nbt">✍️</b><select id="nbch" aria-label="دفتر أي فصل">${LECS.concat(LABS).map(c => `<option value="${c.id}">${esc(c.short)}</option>`).join('')}</select>
+ <div class="grp" id="nblay"><button type="button" data-m="side" title="بجانب السلايدات">◧<span class="lbl"> جانبي</span></button><button type="button" data-m="bottom" title="أسفل السلايدات">⬓<span class="lbl"> سفلي</span></button><button type="button" data-m="full" title="ملء الشاشة">⛶<span class="lbl"> كامل</span></button></div>
+ <div class="grp"><button type="button" id="nbzo" aria-label="تصغير">－</button><button type="button" id="nbzi" aria-label="تكبير">＋</button></div>
  <div class="grp" id="nbpens">${PENS.map((c, i) => `<button type="button" class="sw${i ? '' : ' on'}" data-c="${c}" style="--c:${c}" aria-label="لون ${c}"></button>`).join('')}</div>
  <div class="grp" id="nbsize"><button type="button" data-s="2" aria-label="رفيع"><i style="width:5px;height:5px"></i></button><button type="button" data-s="3.5" class="on" aria-label="متوسط"><i style="width:9px;height:9px"></i></button><button type="button" data-s="6" aria-label="عريض"><i style="width:14px;height:14px"></i></button></div>
- <div class="grp" id="nbtool"><button type="button" data-t="pen" class="on">🖊️ قلم</button><button type="button" data-t="hl">🖍️ تظليل</button><button type="button" data-t="er">🧽 ممحاة</button></div>
+ <div class="grp" id="nbtool"><button type="button" data-t="pen" class="on" title="قلم">🖊️<span class="lbl"> قلم</span></button><button type="button" data-t="hl" title="تظليل">🖍️<span class="lbl"> تظليل</span></button><button type="button" data-t="er" title="ممحاة">🧽<span class="lbl"> ممحاة</span></button></div>
  <div class="grp"><button type="button" id="nbu" aria-label="تراجع">↶</button><button type="button" id="nbr" aria-label="إعادة">↷</button></div>
- <div class="grp"><button type="button" id="nbprev" aria-label="الصفحة السابقة">→</button><span id="nbpi"></span><button type="button" id="nbnext" aria-label="الصفحة التالية">←</button><button type="button" id="nbadd">＋ صفحة</button></div>
- <label class="grp po"><input type="checkbox" id="nbpo"> القلم فقط (تجاهل لمس اليد)</label>
- <div class="grp"><button type="button" id="nbclr">مسح الصفحة</button><button type="button" id="nbx" class="x">✕ إغلاق</button></div>
+ <div class="grp"><button type="button" id="nbprev" aria-label="الصفحة السابقة">→</button><span id="nbpi"></span><button type="button" id="nbnext" aria-label="الصفحة التالية">←</button><button type="button" id="nbadd" title="صفحة جديدة">📄<span class="lbl">＋ صفحة</span></button></div>
+ <label class="grp po" title="القلم فقط: لمس اليد يحرّك الصفحة ولا يرسم"><input type="checkbox" id="nbpo"> ✋<span class="lbl"> القلم فقط</span></label>
+ <div class="grp"><button type="button" id="nbclr" title="مسح الصفحة">🗑️</button><button type="button" id="nbx" class="x" title="إغلاق">✕<span class="lbl"> إغلاق</span></button></div>
  <span class="sync" id="nbs"></span>
 </div>
-<div class="nbscroll" id="nbsc"><canvas id="nbcv"></canvas></div></div>`);
+<div class="nbscroll" id="nbsc"><canvas id="nbcv"></canvas></div></div>
+<button type="button" class="nbfab" id="nbfab" aria-label="افتح دفتر الملاحظات">✍️<span>ملاحظاتي</span></button>`);
 
 function nbStatus(t, cls) { const el = $('#nbs'); el.textContent = t; el.className = 'sync ' + (cls || ''); }
-async function openNotebook(ch) {
+/* notebook UI state survives reloads: open?, layout, zoom, last chapter, last page per chapter */
+let NBUI = { open: false, mode: '', zoom: 1, ch: 'lec1', pg: {} };
+try { Object.assign(NBUI, JSON.parse(localStorage.getItem('it481-nbui') || '{}')); } catch (e) { }
+const saveUI = () => { try { localStorage.setItem('it481-nbui', JSON.stringify(NBUI)); } catch (e) { } };
+const autoMode = () => innerWidth < 700 ? 'bottom' : innerWidth >= innerHeight ? 'side' : 'bottom';
+const LAYOUTS = ['nb-side', 'nb-bottom', 'nb-full'];
+function nbLayout(mode) {
+  NBUI.mode = mode; saveUI();
+  const m = mode || autoMode(), cl = document.body.classList;
+  LAYOUTS.forEach(c => cl.toggle(c, c === 'nb-' + m));
+  $$('#nblay button').forEach(x => x.classList.toggle('on', x.dataset.m === m));
+  requestAnimationFrame(nbResize);
+}
+async function openNotebook(chId) {
+  const ch = byId(chId) || byId(NBUI.ch) || LECS[0];
   const box = $('#nb'); box.hidden = false; document.body.classList.add('nbopen');
+  NBUI.open = true; NBUI.ch = ch.id; saveUI();
+  if (NB && NB.ch && NB.ch !== ch.id) await nbFlush();
   NB = Object.assign(NB || { tool: 'pen', color: PENS[0], size: 3.5, penOnly: false, sawPen: false }, { ch: ch.id, short: ch.short, page: 1, strokes: [], undo: [], redo: [], dirty: false });
-  $('#nbt').textContent = `✍️ ${ch.short}`;
+  $('#nbch').value = ch.id;
   NB.cv = $('#nbcv'); NB.ctx = NB.cv.getContext('2d');
-  nbResize(); await nbLoad(1);
+  nbLayout(NBUI.mode);
+  nbResize(); await nbLoad(Math.min(NBUI.pg[ch.id] || 1, nbPages()));
+}
+async function closeNotebook() {
+  await nbFlush(); $('#nb').hidden = true;
+  const cl = document.body.classList; cl.toggle('nbopen', false); LAYOUTS.forEach(c => cl.toggle(c, false));
+  NBUI.open = false; saveUI();
+}
+/* follow the chapter being read: open lec7 -> lec7's notebook */
+function nbFollow() {
+  if ($('#nb').hidden || !curChapter || !(curChapter.kind === 'lecture' || curChapter.kind === 'lab') || (NB && NB.ch === curChapter.id)) return;
+  openNotebook(curChapter.id);
 }
 function nbPages() { return Math.max(1, (S.nb && S.nb[NB.ch]) || 1); }
 async function nbLoad(p) {
   await nbFlush();
-  NB.page = p; NB.undo = []; NB.redo = []; NB.loading = true;
+  NB.page = p; NB.undo = []; NB.redo = []; NB.loading = true; NBUI.pg[NB.ch] = p; saveUI();
   const loc = nbLocal(NB.ch, p);
   NB.strokes = loc ? loc.s : []; NB.t = loc ? loc.t : 0;
   $('#nbpi').textContent = `${p} / ${nbPages()}`; nbDraw();
@@ -645,8 +675,10 @@ async function nbLoad(p) {
 }
 function nbResize() {
   if (!NB) return;
-  const sc = $('#nbsc'); const cssW = Math.min(sc.clientWidth - 24, 1100);
+  const sc = $('#nbsc'); if (!sc.clientWidth) return;
+  const cssW = Math.max(240, Math.round(Math.min(sc.clientWidth - 24, 1100) * (NBUI.zoom || 1)));
   NB.scale = cssW / PW; const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  sc.classList.toggle('wide', cssW > sc.clientWidth - 24);
   NB.cv.style.width = cssW + 'px'; NB.cv.style.height = PH * NB.scale + 'px';
   NB.cv.width = Math.round(cssW * dpr); NB.cv.height = Math.round(PH * NB.scale * dpr);
   NB.cv.style.backgroundSize = `100% ${LINE * NB.scale}px, 100% 100%`;
@@ -654,7 +686,7 @@ function nbResize() {
   NB.ctx.setTransform(dpr * NB.scale, 0, 0, dpr * NB.scale, 0, 0);
   nbDraw();
 }
-window.addEventListener('resize', () => { if (NB && !$('#nb').hidden) nbResize(); });
+window.addEventListener('resize', () => { if (NB && !$('#nb').hidden) { if (!NBUI.mode) nbLayout(''); else nbResize(); } });
 function drawStroke(ctx, s, pts) {
   pts = pts || s._p || (s._p = dec(s.d));
   if (!pts.length) return;
@@ -699,13 +731,13 @@ function snapshot() { NB.undo.push(NB.strokes.slice()); if (NB.undo.length > 80)
 /* drawing input */
 (function bindPen() {
   const cv = $('#nbcv'), sc = $('#nbsc');
-  let cur = null, pts = null, panY = null, erasing = false;
+  let cur = null, pts = null, panY = null, panX = null, erasing = false;
   const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / NB.scale, (e.clientY - r.top) / NB.scale, e.pointerType === 'pen' ? (e.pressure || .5) : .5]; };
   const ignoreTouch = e => e.pointerType === 'touch' && (NB.penOnly || NB.sawPen);
   cv.addEventListener('pointerdown', e => {
     if (!NB || NB.loading) return;
     if (e.pointerType === 'pen' && !NB.sawPen) { NB.sawPen = true; $('#nbpo').checked = true; NB.penOnly = true; }
-    if (ignoreTouch(e)) { panY = e.clientY; return; } /* finger = scroll, pen = write */
+    if (ignoreTouch(e)) { panY = e.clientY; panX = e.clientX; return; } /* finger = scroll, pen = write */
     if (e.button > 0) return;
     e.preventDefault(); cv.setPointerCapture(e.pointerId);
     if (NB.tool === 'er') { snapshot(); erasing = true; eraseAt(pos(e)); return; }
@@ -714,7 +746,7 @@ function snapshot() { NB.undo.push(NB.strokes.slice()); if (NB.undo.length > 80)
   });
   cv.addEventListener('pointermove', e => {
     if (!NB) return;
-    if (panY !== null && e.pointerType === 'touch') { sc.scrollTop -= e.clientY - panY; panY = e.clientY; return; }
+    if (panY !== null && e.pointerType === 'touch') { sc.scrollTop -= e.clientY - panY; sc.scrollLeft -= e.clientX - panX; panY = e.clientY; panX = e.clientX; return; }
     if (erasing) { (e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).forEach(ev => eraseAt(pos(ev))); return; }
     if (!cur) return;
     e.preventDefault();
@@ -755,16 +787,22 @@ $('#nb').addEventListener('click', async e => {
   else if (b.id === 'nbprev') { if (NB.page > 1) { await nbLoad(NB.page - 1); $('#nbsc').scrollTop = 0; } }
   else if (b.id === 'nbnext') { if (NB.page < nbPages()) { await nbLoad(NB.page + 1); $('#nbsc').scrollTop = 0; } }
   else if (b.id === 'nbadd') { S.nb[NB.ch] = nbPages() + 1; save(); await nbLoad(nbPages()); $('#nbsc').scrollTop = 0; }
-  else if (b.id === 'nbx') { await nbFlush(); $('#nb').hidden = true; document.body.classList.remove('nbopen'); }
+  else if (b.id === 'nbx') await closeNotebook();
+  else if (b.dataset.m) nbLayout(b.dataset.m);
+  else if (b.id === 'nbzi' || b.id === 'nbzo') { NBUI.zoom = Math.max(.6, Math.min(2.5, Math.round(((NBUI.zoom || 1) * (b.id === 'nbzi' ? 1.25 : .8)) * 100) / 100)); saveUI(); nbResize(); }
 });
+$('#nbch').addEventListener('change', e => openNotebook(e.target.value));
+$('#nbfab').addEventListener('click', () => openNotebook(curChapter && (curChapter.kind === 'lecture' || curChapter.kind === 'lab') ? curChapter.id : NBUI.ch));
 $('#nbpo').addEventListener('change', e => { NB.penOnly = e.target.checked; if (!NB.penOnly) NB.sawPen = false; });
 document.addEventListener('keydown', e => {
   if (!NB || $('#nb').hidden) return;
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); $(e.shiftKey ? '#nbr' : '#nbu').click(); }
-  if (e.key === 'Escape') $('#nbx').click();
+  if (e.key === 'Escape' && document.body.classList.contains('nb-full')) closeNotebook();
 });
 
 window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', nbFollow);
 route();
 paintBookmark();
+if (NBUI.open) openNotebook(curChapter && (curChapter.kind === 'lecture' || curChapter.kind === 'lab') ? curChapter.id : NBUI.ch);
 }

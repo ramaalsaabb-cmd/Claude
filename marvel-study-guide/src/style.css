@@ -50,7 +50,7 @@ main{min-height:70vh}
 .panel{background:var(--paper2);border:var(--line);box-shadow:7px 7px 0 var(--ink);margin:0 0 30px;position:relative}
 .ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-bottom:var(--line);background:var(--gold)}
 .ph .num{font:22px/1 "Bangers",Impact,sans-serif;background:var(--ink);color:#fff;padding:6px 10px 4px;direction:ltr;letter-spacing:1px}
-.ph h2{margin:0;font:26px/1.15 "Bangers",Impact,sans-serif;letter-spacing:.6px;direction:ltr;unicode-bidi:isolate;flex:1;text-align:start}
+.ph h2{margin:0;font:26px/1.15 "Bangers",Impact,sans-serif;letter-spacing:.6px;direction:ltr;unicode-bidi:isolate;flex:1 1 260px;min-width:0;text-align:start}
 .ph .src{font-size:13px;direction:ltr;color:#3d3420;font-family:"JetBrains Mono",monospace}
 .pb{padding:16px 20px 18px}
 .pb>p{margin:.4em 0 .8em;max-width:78ch}
@@ -288,11 +288,12 @@ body.reading{font-size:19px}
 .sync:empty{display:none}
 .sync.bad{background:#ffd400;color:#141414}
 /* ===== pen notebook ===== */
-body.nbopen{overflow:hidden}
+body.nb-full{overflow:hidden}
 .nb{position:fixed;inset:0;z-index:200;background:#cfc6b2;display:flex;flex-direction:column}
 .nb[hidden]{display:none}
 .nbbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;background:var(--navy);color:#fff;border-bottom:4px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
-.nbt{font:20px/1 "Lalezar",sans-serif;color:var(--gold);margin-inline-end:4px}
+.nbt{font:20px/1 "Lalezar",sans-serif;color:var(--gold)}
+#nbch{font:16px "Lalezar","Cairo",sans-serif;min-height:44px;border:2px solid var(--ink);background:var(--gold);color:var(--ink);padding:0 8px}
 .nbbar .grp{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);padding:4px;border-radius:6px}
 .nbbar button{font:15px/1 "Cairo",sans-serif;font-weight:700;min-width:44px;min-height:44px;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:4px 8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .nbbar button.on{background:var(--gold);box-shadow:inset 0 0 0 2px var(--ink)}
@@ -303,9 +304,40 @@ body.nbopen{overflow:hidden}
 .nbbar .po{font:14px "Cairo",sans-serif;gap:6px;padding:4px 8px;min-height:44px}
 .nbbar .po input{width:22px;height:22px}
 .nbbar .x{background:var(--red)!important;color:#fff!important}
-.nbscroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px;display:flex;justify-content:center;align-items:flex-start}
+.nbscroll.wide{justify-content:flex-start}
+.nbscroll{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px;display:flex;justify-content:center;align-items:flex-start}
 #nbcv{display:block;flex:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);
  background-color:#fffdf6;background-image:linear-gradient(to bottom,transparent calc(100% - 1px),#9cc3e6 calc(100% - 1px)),linear-gradient(to right,transparent 72px,#e7a0a0 72px,#e7a0a0 74px,transparent 74px);background-repeat:repeat-y,no-repeat;cursor:crosshair}
 @media print{.nb,.bm-btn,.mbm,.sync,#nbk{display:none!important}.panel.bmk{outline:none}.panel.bmk::before{display:none}}
 .panel.unit{scroll-margin-top:120px}
 @media (max-width:1000px){.panel.unit{scroll-margin-top:175px}}
+
+/* notebook docked beside / under the slides */
+:root{--nbw:min(46vw,640px);--nbh:46vh}
+body.nb-side{padding-left:var(--nbw)}
+body.nb-side .nb{left:0;right:auto;width:var(--nbw);border-right:4px solid var(--ink);box-shadow:4px 0 0 var(--ink)}
+body.nb-bottom{padding-bottom:var(--nbh)}
+body.nb-bottom .nb{top:auto;height:var(--nbh);border-top:4px solid var(--ink);box-shadow:0 -4px 0 var(--ink)}
+body.nb-side .nb .lbl,body.nb-bottom .nb .lbl{display:none}
+body.nb-side .nbbar,body.nb-bottom .nbbar{gap:5px;padding:6px}
+body.nb-side .nbbar .grp,body.nb-bottom .nbbar .grp{padding:2px;gap:3px}
+body.nb-side .nbbar button,body.nb-bottom .nbbar button{min-width:40px;min-height:40px;padding:2px 6px}
+body.nb-side .nbbar .sw,body.nb-bottom .nbbar .sw{min-width:30px;width:30px;height:30px;min-height:30px}
+body.nb-side .nbscroll,body.nb-bottom .nbscroll{padding:8px}
+body.nb-side .sync#nbs,body.nb-bottom .sync#nbs{font-size:11px}
+.nbfab{position:fixed;bottom:18px;right:18px;z-index:150;display:flex;align-items:center;gap:6px;font:20px/1 "Lalezar","Cairo",sans-serif;background:var(--gold);color:var(--ink);border:4px solid var(--ink);border-radius:30px;padding:10px 16px 8px;min-height:56px;box-shadow:5px 5px 0 var(--ink);cursor:pointer}
+.nbfab span{font-size:17px}
+.nbfab:active{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+body.nbopen .nbfab{display:none}
+@media print{.nbfab{display:none!important}body.nb-side{padding:0}body.nb-bottom{padding:0}}
+/* slides column is narrower while the notebook is docked beside it: use the tablet layout */
+body.nb-side .wrap{grid-template-columns:minmax(0,1fr)}
+body.nb-side .mast{gap:8px;padding:6px 10px}
+body.nb-side .nav{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+body.nb-side .nav a{flex:none;font-size:15px;padding:8px 10px 6px}
+body.nb-side .srch{flex:1}body.nb-side .srch input{width:100%}
+body.nb-side .pbar,body.nb-side .ptxt{display:none}
+body.nb-side .toc{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(330px,88vw);max-height:none;z-index:70;transform:translateX(110%);transition:transform .2s}
+body.nb-side.tocopen .toc{transform:none}
+body.nb-side .tocbtn{display:inline-flex}
+body.nb-side .cover .in{grid-template-columns:minmax(0,1fr);min-height:0}

@@ -60,7 +60,7 @@ main{min-height:70vh}
 .panel{background:var(--paper2);border:var(--line);box-shadow:7px 7px 0 var(--ink);margin:0 0 30px;position:relative}
 .ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-bottom:var(--line);background:var(--gold)}
 .ph .num{font:22px/1 "Bangers",Impact,sans-serif;background:var(--ink);color:#fff;padding:6px 10px 4px;direction:ltr;letter-spacing:1px}
-.ph h2{margin:0;font:26px/1.15 "Bangers",Impact,sans-serif;letter-spacing:.6px;direction:ltr;unicode-bidi:isolate;flex:1;text-align:start}
+.ph h2{margin:0;font:26px/1.15 "Bangers",Impact,sans-serif;letter-spacing:.6px;direction:ltr;unicode-bidi:isolate;flex:1 1 260px;min-width:0;text-align:start}
 .ph .src{font-size:13px;direction:ltr;color:#3d3420;font-family:"JetBrains Mono",monospace}
 .pb{padding:16px 20px 18px}
 .pb>p{margin:.4em 0 .8em;max-width:78ch}
@@ -298,11 +298,12 @@ body.reading{font-size:19px}
 .sync:empty{display:none}
 .sync.bad{background:#ffd400;color:#141414}
 /* ===== pen notebook ===== */
-body.nbopen{overflow:hidden}
+body.nb-full{overflow:hidden}
 .nb{position:fixed;inset:0;z-index:200;background:#cfc6b2;display:flex;flex-direction:column}
 .nb[hidden]{display:none}
 .nbbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;background:var(--navy);color:#fff;border-bottom:4px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
-.nbt{font:20px/1 "Lalezar",sans-serif;color:var(--gold);margin-inline-end:4px}
+.nbt{font:20px/1 "Lalezar",sans-serif;color:var(--gold)}
+#nbch{font:16px "Lalezar","Cairo",sans-serif;min-height:44px;border:2px solid var(--ink);background:var(--gold);color:var(--ink);padding:0 8px}
 .nbbar .grp{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);padding:4px;border-radius:6px}
 .nbbar button{font:15px/1 "Cairo",sans-serif;font-weight:700;min-width:44px;min-height:44px;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:4px 8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .nbbar button.on{background:var(--gold);box-shadow:inset 0 0 0 2px var(--ink)}
@@ -313,12 +314,43 @@ body.nbopen{overflow:hidden}
 .nbbar .po{font:14px "Cairo",sans-serif;gap:6px;padding:4px 8px;min-height:44px}
 .nbbar .po input{width:22px;height:22px}
 .nbbar .x{background:var(--red)!important;color:#fff!important}
-.nbscroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px;display:flex;justify-content:center;align-items:flex-start}
+.nbscroll.wide{justify-content:flex-start}
+.nbscroll{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px;display:flex;justify-content:center;align-items:flex-start}
 #nbcv{display:block;flex:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);
  background-color:#fffdf6;background-image:linear-gradient(to bottom,transparent calc(100% - 1px),#9cc3e6 calc(100% - 1px)),linear-gradient(to right,transparent 72px,#e7a0a0 72px,#e7a0a0 74px,transparent 74px);background-repeat:repeat-y,no-repeat;cursor:crosshair}
 @media print{.nb,.bm-btn,.mbm,.sync,#nbk{display:none!important}.panel.bmk{outline:none}.panel.bmk::before{display:none}}
 .panel.unit{scroll-margin-top:120px}
 @media (max-width:1000px){.panel.unit{scroll-margin-top:175px}}
+
+/* notebook docked beside / under the slides */
+:root{--nbw:min(46vw,640px);--nbh:46vh}
+body.nb-side{padding-left:var(--nbw)}
+body.nb-side .nb{left:0;right:auto;width:var(--nbw);border-right:4px solid var(--ink);box-shadow:4px 0 0 var(--ink)}
+body.nb-bottom{padding-bottom:var(--nbh)}
+body.nb-bottom .nb{top:auto;height:var(--nbh);border-top:4px solid var(--ink);box-shadow:0 -4px 0 var(--ink)}
+body.nb-side .nb .lbl,body.nb-bottom .nb .lbl{display:none}
+body.nb-side .nbbar,body.nb-bottom .nbbar{gap:5px;padding:6px}
+body.nb-side .nbbar .grp,body.nb-bottom .nbbar .grp{padding:2px;gap:3px}
+body.nb-side .nbbar button,body.nb-bottom .nbbar button{min-width:40px;min-height:40px;padding:2px 6px}
+body.nb-side .nbbar .sw,body.nb-bottom .nbbar .sw{min-width:30px;width:30px;height:30px;min-height:30px}
+body.nb-side .nbscroll,body.nb-bottom .nbscroll{padding:8px}
+body.nb-side .sync#nbs,body.nb-bottom .sync#nbs{font-size:11px}
+.nbfab{position:fixed;bottom:18px;right:18px;z-index:150;display:flex;align-items:center;gap:6px;font:20px/1 "Lalezar","Cairo",sans-serif;background:var(--gold);color:var(--ink);border:4px solid var(--ink);border-radius:30px;padding:10px 16px 8px;min-height:56px;box-shadow:5px 5px 0 var(--ink);cursor:pointer}
+.nbfab span{font-size:17px}
+.nbfab:active{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+body.nbopen .nbfab{display:none}
+@media print{.nbfab{display:none!important}body.nb-side{padding:0}body.nb-bottom{padding:0}}
+/* slides column is narrower while the notebook is docked beside it: use the tablet layout */
+body.nb-side .wrap{grid-template-columns:minmax(0,1fr)}
+body.nb-side .mast{gap:8px;padding:6px 10px}
+body.nb-side .nav{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+body.nb-side .nav a{flex:none;font-size:15px;padding:8px 10px 6px}
+body.nb-side .srch{flex:1}body.nb-side .srch input{width:100%}
+body.nb-side .pbar,body.nb-side .ptxt{display:none}
+body.nb-side .toc{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(330px,88vw);max-height:none;z-index:70;transform:translateX(110%);transition:transform .2s}
+body.nb-side.tocopen .toc{transform:none}
+body.nb-side .tocbtn{display:inline-flex}
+body.nb-side .cover .in{grid-template-columns:minmax(0,1fr);min-height:0}
 
 </style>
 </head>
@@ -974,7 +1006,7 @@ function bindChapter(ch) {
   const pg = $('#pager');
   $('#pm') && ($('#pm').onclick = () => { pageMode = !pageMode; document.body.classList.toggle('pagemode', pageMode); pg.style.display = pageMode ? 'flex' : 'none'; $('#pm').textContent = pageMode ? 'عرض كل اللوحات' : 'وضع الصفحات (لوحة بلوحة)'; if (pageMode) showPage(0); });
   if (pageMode) { document.body.classList.add('pagemode'); pg.style.display = 'flex'; showPage(0); }
-  $('#nbk') && ($('#nbk').onclick = () => openNotebook(ch));
+  $('#nbk') && ($('#nbk').onclick = () => openNotebook(ch.id));
   $('#pv') && ($('#pv').onclick = () => showPage(pageIdx - 1));
   $('#nx') && ($('#nx').onclick = () => showPage(pageIdx + 1));
   $('#rm') && ($('#rm').onclick = () => { const on = document.body.classList.toggle('reading'); try { if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => { }); else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => { }); } catch (e) { } });
@@ -1028,7 +1060,7 @@ document.addEventListener('click', e => {
   if (!e.target.closest('.srch') && !e.target.closest('#sres')) $('#sres').classList.remove('show');
 });
 document.addEventListener('keydown', e => {
-  if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) || document.body.classList.contains('nbopen')) return;
+  if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) || document.body.classList.contains('nb-full')) return;
   const fwd = e.key === 'ArrowLeft', back = e.key === 'ArrowRight'; // RTL: left = next
   if ($('#fc')) { if (fwd) $('#fn').click(); if (back) $('#fp').click(); if (e.key === ' ') { e.preventDefault(); $('#ff').click(); } return; }
   if (pageMode && curChapter) { if (fwd) showPage(pageIdx + 1); if (back) showPage(pageIdx - 1); }
@@ -1140,30 +1172,60 @@ const nbLocal = (ch, p) => { try { return JSON.parse(localStorage.getItem('it481
 
 document.body.insertAdjacentHTML('beforeend', `<div class="nb" id="nb" hidden role="dialog" aria-label="دفتر الملاحظات">
 <div class="nbbar">
- <b class="nbt" id="nbt"></b>
+ <b class="nbt">✍️</b><select id="nbch" aria-label="دفتر أي فصل">${LECS.concat(LABS).map(c => `<option value="${c.id}">${esc(c.short)}</option>`).join('')}</select>
+ <div class="grp" id="nblay"><button type="button" data-m="side" title="بجانب السلايدات">◧<span class="lbl"> جانبي</span></button><button type="button" data-m="bottom" title="أسفل السلايدات">⬓<span class="lbl"> سفلي</span></button><button type="button" data-m="full" title="ملء الشاشة">⛶<span class="lbl"> كامل</span></button></div>
+ <div class="grp"><button type="button" id="nbzo" aria-label="تصغير">－</button><button type="button" id="nbzi" aria-label="تكبير">＋</button></div>
  <div class="grp" id="nbpens">${PENS.map((c, i) => `<button type="button" class="sw${i ? '' : ' on'}" data-c="${c}" style="--c:${c}" aria-label="لون ${c}"></button>`).join('')}</div>
  <div class="grp" id="nbsize"><button type="button" data-s="2" aria-label="رفيع"><i style="width:5px;height:5px"></i></button><button type="button" data-s="3.5" class="on" aria-label="متوسط"><i style="width:9px;height:9px"></i></button><button type="button" data-s="6" aria-label="عريض"><i style="width:14px;height:14px"></i></button></div>
- <div class="grp" id="nbtool"><button type="button" data-t="pen" class="on">🖊️ قلم</button><button type="button" data-t="hl">🖍️ تظليل</button><button type="button" data-t="er">🧽 ممحاة</button></div>
+ <div class="grp" id="nbtool"><button type="button" data-t="pen" class="on" title="قلم">🖊️<span class="lbl"> قلم</span></button><button type="button" data-t="hl" title="تظليل">🖍️<span class="lbl"> تظليل</span></button><button type="button" data-t="er" title="ممحاة">🧽<span class="lbl"> ممحاة</span></button></div>
  <div class="grp"><button type="button" id="nbu" aria-label="تراجع">↶</button><button type="button" id="nbr" aria-label="إعادة">↷</button></div>
- <div class="grp"><button type="button" id="nbprev" aria-label="الصفحة السابقة">→</button><span id="nbpi"></span><button type="button" id="nbnext" aria-label="الصفحة التالية">←</button><button type="button" id="nbadd">＋ صفحة</button></div>
- <label class="grp po"><input type="checkbox" id="nbpo"> القلم فقط (تجاهل لمس اليد)</label>
- <div class="grp"><button type="button" id="nbclr">مسح الصفحة</button><button type="button" id="nbx" class="x">✕ إغلاق</button></div>
+ <div class="grp"><button type="button" id="nbprev" aria-label="الصفحة السابقة">→</button><span id="nbpi"></span><button type="button" id="nbnext" aria-label="الصفحة التالية">←</button><button type="button" id="nbadd" title="صفحة جديدة">📄<span class="lbl">＋ صفحة</span></button></div>
+ <label class="grp po" title="القلم فقط: لمس اليد يحرّك الصفحة ولا يرسم"><input type="checkbox" id="nbpo"> ✋<span class="lbl"> القلم فقط</span></label>
+ <div class="grp"><button type="button" id="nbclr" title="مسح الصفحة">🗑️</button><button type="button" id="nbx" class="x" title="إغلاق">✕<span class="lbl"> إغلاق</span></button></div>
  <span class="sync" id="nbs"></span>
 </div>
-<div class="nbscroll" id="nbsc"><canvas id="nbcv"></canvas></div></div>`);
+<div class="nbscroll" id="nbsc"><canvas id="nbcv"></canvas></div></div>
+<button type="button" class="nbfab" id="nbfab" aria-label="افتح دفتر الملاحظات">✍️<span>ملاحظاتي</span></button>`);
 
 function nbStatus(t, cls) { const el = $('#nbs'); el.textContent = t; el.className = 'sync ' + (cls || ''); }
-async function openNotebook(ch) {
+/* notebook UI state survives reloads: open?, layout, zoom, last chapter, last page per chapter */
+let NBUI = { open: false, mode: '', zoom: 1, ch: 'lec1', pg: {} };
+try { Object.assign(NBUI, JSON.parse(localStorage.getItem('it481-nbui') || '{}')); } catch (e) { }
+const saveUI = () => { try { localStorage.setItem('it481-nbui', JSON.stringify(NBUI)); } catch (e) { } };
+const autoMode = () => innerWidth < 700 ? 'bottom' : innerWidth >= innerHeight ? 'side' : 'bottom';
+const LAYOUTS = ['nb-side', 'nb-bottom', 'nb-full'];
+function nbLayout(mode) {
+  NBUI.mode = mode; saveUI();
+  const m = mode || autoMode(), cl = document.body.classList;
+  LAYOUTS.forEach(c => cl.toggle(c, c === 'nb-' + m));
+  $$('#nblay button').forEach(x => x.classList.toggle('on', x.dataset.m === m));
+  requestAnimationFrame(nbResize);
+}
+async function openNotebook(chId) {
+  const ch = byId(chId) || byId(NBUI.ch) || LECS[0];
   const box = $('#nb'); box.hidden = false; document.body.classList.add('nbopen');
+  NBUI.open = true; NBUI.ch = ch.id; saveUI();
+  if (NB && NB.ch && NB.ch !== ch.id) await nbFlush();
   NB = Object.assign(NB || { tool: 'pen', color: PENS[0], size: 3.5, penOnly: false, sawPen: false }, { ch: ch.id, short: ch.short, page: 1, strokes: [], undo: [], redo: [], dirty: false });
-  $('#nbt').textContent = `✍️ ${ch.short}`;
+  $('#nbch').value = ch.id;
   NB.cv = $('#nbcv'); NB.ctx = NB.cv.getContext('2d');
-  nbResize(); await nbLoad(1);
+  nbLayout(NBUI.mode);
+  nbResize(); await nbLoad(Math.min(NBUI.pg[ch.id] || 1, nbPages()));
+}
+async function closeNotebook() {
+  await nbFlush(); $('#nb').hidden = true;
+  const cl = document.body.classList; cl.toggle('nbopen', false); LAYOUTS.forEach(c => cl.toggle(c, false));
+  NBUI.open = false; saveUI();
+}
+/* follow the chapter being read: open lec7 -> lec7's notebook */
+function nbFollow() {
+  if ($('#nb').hidden || !curChapter || !(curChapter.kind === 'lecture' || curChapter.kind === 'lab') || (NB && NB.ch === curChapter.id)) return;
+  openNotebook(curChapter.id);
 }
 function nbPages() { return Math.max(1, (S.nb && S.nb[NB.ch]) || 1); }
 async function nbLoad(p) {
   await nbFlush();
-  NB.page = p; NB.undo = []; NB.redo = []; NB.loading = true;
+  NB.page = p; NB.undo = []; NB.redo = []; NB.loading = true; NBUI.pg[NB.ch] = p; saveUI();
   const loc = nbLocal(NB.ch, p);
   NB.strokes = loc ? loc.s : []; NB.t = loc ? loc.t : 0;
   $('#nbpi').textContent = `${p} / ${nbPages()}`; nbDraw();
@@ -1180,8 +1242,10 @@ async function nbLoad(p) {
 }
 function nbResize() {
   if (!NB) return;
-  const sc = $('#nbsc'); const cssW = Math.min(sc.clientWidth - 24, 1100);
+  const sc = $('#nbsc'); if (!sc.clientWidth) return;
+  const cssW = Math.max(240, Math.round(Math.min(sc.clientWidth - 24, 1100) * (NBUI.zoom || 1)));
   NB.scale = cssW / PW; const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  sc.classList.toggle('wide', cssW > sc.clientWidth - 24);
   NB.cv.style.width = cssW + 'px'; NB.cv.style.height = PH * NB.scale + 'px';
   NB.cv.width = Math.round(cssW * dpr); NB.cv.height = Math.round(PH * NB.scale * dpr);
   NB.cv.style.backgroundSize = `100% ${LINE * NB.scale}px, 100% 100%`;
@@ -1189,7 +1253,7 @@ function nbResize() {
   NB.ctx.setTransform(dpr * NB.scale, 0, 0, dpr * NB.scale, 0, 0);
   nbDraw();
 }
-window.addEventListener('resize', () => { if (NB && !$('#nb').hidden) nbResize(); });
+window.addEventListener('resize', () => { if (NB && !$('#nb').hidden) { if (!NBUI.mode) nbLayout(''); else nbResize(); } });
 function drawStroke(ctx, s, pts) {
   pts = pts || s._p || (s._p = dec(s.d));
   if (!pts.length) return;
@@ -1234,13 +1298,13 @@ function snapshot() { NB.undo.push(NB.strokes.slice()); if (NB.undo.length > 80)
 /* drawing input */
 (function bindPen() {
   const cv = $('#nbcv'), sc = $('#nbsc');
-  let cur = null, pts = null, panY = null, erasing = false;
+  let cur = null, pts = null, panY = null, panX = null, erasing = false;
   const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / NB.scale, (e.clientY - r.top) / NB.scale, e.pointerType === 'pen' ? (e.pressure || .5) : .5]; };
   const ignoreTouch = e => e.pointerType === 'touch' && (NB.penOnly || NB.sawPen);
   cv.addEventListener('pointerdown', e => {
     if (!NB || NB.loading) return;
     if (e.pointerType === 'pen' && !NB.sawPen) { NB.sawPen = true; $('#nbpo').checked = true; NB.penOnly = true; }
-    if (ignoreTouch(e)) { panY = e.clientY; return; } /* finger = scroll, pen = write */
+    if (ignoreTouch(e)) { panY = e.clientY; panX = e.clientX; return; } /* finger = scroll, pen = write */
     if (e.button > 0) return;
     e.preventDefault(); cv.setPointerCapture(e.pointerId);
     if (NB.tool === 'er') { snapshot(); erasing = true; eraseAt(pos(e)); return; }
@@ -1249,7 +1313,7 @@ function snapshot() { NB.undo.push(NB.strokes.slice()); if (NB.undo.length > 80)
   });
   cv.addEventListener('pointermove', e => {
     if (!NB) return;
-    if (panY !== null && e.pointerType === 'touch') { sc.scrollTop -= e.clientY - panY; panY = e.clientY; return; }
+    if (panY !== null && e.pointerType === 'touch') { sc.scrollTop -= e.clientY - panY; sc.scrollLeft -= e.clientX - panX; panY = e.clientY; panX = e.clientX; return; }
     if (erasing) { (e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).forEach(ev => eraseAt(pos(ev))); return; }
     if (!cur) return;
     e.preventDefault();
@@ -1290,18 +1354,24 @@ $('#nb').addEventListener('click', async e => {
   else if (b.id === 'nbprev') { if (NB.page > 1) { await nbLoad(NB.page - 1); $('#nbsc').scrollTop = 0; } }
   else if (b.id === 'nbnext') { if (NB.page < nbPages()) { await nbLoad(NB.page + 1); $('#nbsc').scrollTop = 0; } }
   else if (b.id === 'nbadd') { S.nb[NB.ch] = nbPages() + 1; save(); await nbLoad(nbPages()); $('#nbsc').scrollTop = 0; }
-  else if (b.id === 'nbx') { await nbFlush(); $('#nb').hidden = true; document.body.classList.remove('nbopen'); }
+  else if (b.id === 'nbx') await closeNotebook();
+  else if (b.dataset.m) nbLayout(b.dataset.m);
+  else if (b.id === 'nbzi' || b.id === 'nbzo') { NBUI.zoom = Math.max(.6, Math.min(2.5, Math.round(((NBUI.zoom || 1) * (b.id === 'nbzi' ? 1.25 : .8)) * 100) / 100)); saveUI(); nbResize(); }
 });
+$('#nbch').addEventListener('change', e => openNotebook(e.target.value));
+$('#nbfab').addEventListener('click', () => openNotebook(curChapter && (curChapter.kind === 'lecture' || curChapter.kind === 'lab') ? curChapter.id : NBUI.ch));
 $('#nbpo').addEventListener('change', e => { NB.penOnly = e.target.checked; if (!NB.penOnly) NB.sawPen = false; });
 document.addEventListener('keydown', e => {
   if (!NB || $('#nb').hidden) return;
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); $(e.shiftKey ? '#nbr' : '#nbu').click(); }
-  if (e.key === 'Escape') $('#nbx').click();
+  if (e.key === 'Escape' && document.body.classList.contains('nb-full')) closeNotebook();
 });
 
 window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', nbFollow);
 route();
 paintBookmark();
+if (NBUI.open) openNotebook(curChapter && (curChapter.kind === 'lecture' || curChapter.kind === 'lab') ? curChapter.id : NBUI.ch);
 }
 
 </script>
